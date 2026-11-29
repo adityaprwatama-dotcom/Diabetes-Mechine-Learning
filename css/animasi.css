@@ -1,0 +1,25 @@
+/* Pendukung js/animasi.js (GSAP + ScrollTrigger untuk judul, Motion untuk kartu).
+   Semua aturan hanya berlaku bila <html> punya class "anim-aktif", yaitu saat library termuat
+   dan "kurangi gerakan" tidak aktif. Tanpa class itu, tampilan sama seperti sebelumnya. */
+
+/* Judul per kata: tiap kata dibungkus .kata (penutup) > .kata-isi (yang bergerak). */
+.anim-aktif .kata{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+.anim-aktif .kata-isi{display:inline-block;will-change:transform,opacity;transform-origin:0 100%}
+
+/* Animasi CSS lama "isi halaman muncul bertahap" diganti oleh Motion, supaya tidak dobel. */
+.anim-aktif .page.active>*{animation:none}
+
+/* Geser hover lama (properti translate) dimatikan karena hover kini diatur Motion lewat transform.
+   Bayangan dan warna saat hover tetap dari style.css. */
+.anim-aktif .stats article:hover,
+.anim-aktif .edu-card:hover,
+.anim-aktif .two-col .panel:hover,
+.anim-aktif .profile-grid .panel:hover,
+.anim-aktif .chart-grid .panel:hover{translate:none}
+.anim-aktif .page .panel,
+.anim-aktif .page .stats article,
+.anim-aktif .page .edu-card{will-change:transform,opacity}
+
+@media (prefers-reduced-motion: reduce){
+  .anim-aktif .kata-isi{transform:none!important;opacity:1!important}
+}

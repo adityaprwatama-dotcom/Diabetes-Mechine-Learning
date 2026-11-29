@@ -3,7 +3,7 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#087f69"><title>HealthCheck — Cek Risiko Diabetes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/landing.css"><link rel="stylesheet" href="css/asisten.css"><link rel="stylesheet" href="css/maskot-dokter.css"></head><body class="lp-buka">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/landing.css"><link rel="stylesheet" href="css/asisten.css"><link rel="stylesheet" href="css/maskot-dokter.css"><link rel="stylesheet" href="css/animasi.css"></head><body class="lp-buka">
 <!-- ===== Landing page (tampil pertama sebelum layar login). Gaya: css/landing.css, perilaku: js/landing.js ===== -->
 <div class="lp" id="landing">
 <div class="lp-progress" aria-hidden="true"><div class="lp-progress-isi" id="lpProgress"></div></div>
@@ -161,7 +161,15 @@
 <label>Gula darah (mg/dL)<input name="blood_glucose_level" type="number" min="40" max="600" placeholder="Lihat hasil pemeriksaan" required><small>Masukkan nilai dari glukometer, puskesmas, atau laboratorium.</small></label></div>
 <div class="bmi"><span>⌁</span><div><small>Indeks Massa Tubuh (BMI) terhitung</small><b id="bmiValue">—</b></div><small id="bmiStatus">Isi berat & tinggi badan</small></div>
 <div class="actions"><button class="btn primary" id="submitBtn" type="submit">Proses pemeriksaan →</button><button class="btn outline" type="reset">Reset form</button></div></form><div class="error" id="formError" hidden></div></article>
-<aside class="panel info"><div class="medical-art"><span>♥</span><i></i></div><p class="eyebrow">SEBELUM MEMULAI</p><h3>Pastikan data yang kamu masukkan sesuai.</h3><ul><li>Gunakan hasil pemeriksaan gula darah yang tersedia.</li><li>Masukkan berat dan tinggi badan terkini.</li><li>Jangan mengira-ngira data medis.</li></ul><div class="warning">Hasil prediksi hanya untuk edukasi dan skrining awal, bukan diagnosis medis.</div></aside></div>
+<aside class="panel info">
+<div class="cek-art" aria-hidden="true"><svg viewBox="0 0 260 130" role="presentation"><defs><linearGradient id="cekTetes" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7848d"/><stop offset="1" stop-color="#dc4b59"/></linearGradient></defs><path d="M130 18C130 18 99 56 99 79a31 31 0 0 0 62 0C161 56 130 18 130 18Z" fill="url(#cekTetes)"/></svg></div>
+<p class="eyebrow">SEBELUM MEMULAI</p><h3>Pastikan data yang kamu masukkan sesuai.</h3>
+<ol class="cek-langkah">
+<li><div><b>Gula darah</b><small>Pakai angka terbaru dari glukometer, puskesmas, atau laboratorium.</small></div></li>
+<li><div><b>Berat &amp; tinggi badan</b><small>Gunakan ukuran terkini agar BMI terhitung tepat.</small></div></li>
+<li><div><b>Isi apa adanya</b><small>Bila belum tahu, periksa dulu daripada mengira-ngira data medis.</small></div></li>
+</ol>
+</aside></div>
 <div class="panel result" id="resultPanel" hidden></div></section>
 
 <section class="page" id="riwayat"><div class="intro"><p class="eyebrow">CATATAN PEMERIKSAAN</p><h1>Riwayat Pemeriksaan</h1><p id="historyIntro">Hasil pemeriksaan yang tersimpan di akun Anda.</p></div><article class="panel"><div class="panel-head"><div><h3>Riwayat skrining</h3><p id="historyNote">Data disimpan di database HealthCheck dan terhubung dengan akun Anda.</p></div><button class="btn outline small" id="clearHistory">Hapus riwayat</button></div><div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Usia</th><th>Hasil</th><th>Skor model</th></tr></thead><tbody id="historyBody"><tr><td colspan="4" class="empty">Belum ada riwayat pemeriksaan.</td></tr></tbody></table></div></article></section>
@@ -220,7 +228,7 @@
 
 <section class="page" id="profil"><div class="intro"><p class="eyebrow">TENTANG APLIKASI</p><h1>Profil HealthCheck</h1><p>Kenali cara kerja HealthCheck, data yang dipakai, seberapa baik modelnya, dan batasannya.</p></div>
 <div class="prof-top">
-<article class="panel profile-card"><span class="profile-logo">✚</span><h2>HealthCheck</h2><p>Website skrining awal risiko diabetes berbasis machine learning. Dibuat sebagai Projek Akhir III untuk membantu masyarakat mengenali risiko diabetes lebih dini.</p><div class="meta"><span>Model</span><b>Logistic Regression</b><span>Dataset</span><b>Diabetes Prediction Dataset (Kaggle)</b><span>Backend</span><b>Python Flask + MySQL</b><span>Frontend</span><b>HTML, CSS, JavaScript</b></div><div class="api-status" id="apiStatus">Memeriksa koneksi API...</div></article>
+<article class="panel profile-card"><p class="eyebrow">PROFIL PENGGUNA</p><span class="profile-logo" id="profAvatar">?</span><h2 id="profNama">-</h2><p id="profEmail">-</p><div class="meta"><span>Peran</span><b id="profPeran">-</b><span>Jenis kelamin</span><b id="profGender">-</b><span>Usia</span><b id="profUsia">-</b><span>BMI</span><b id="profBmi">-</b><span>Gula darah</span><b id="profGula">-</b><span>Jumlah pemeriksaan</span><b id="profJumlah">0</b><span>Pemeriksaan terakhir</span><b id="profTerakhir">-</b></div><small class="prof-catatan" id="profCatatan">Memuat data diri...</small><div class="api-status" id="apiStatus">Memeriksa koneksi API...</div></article>
 <article class="panel"><p class="eyebrow">CARA KERJA</p><h3>Dari isian form sampai hasil</h3>
 <div class="step"><b>1</b><div><strong>Isi data diri</strong><p>Usia, jenis kelamin, berat dan tinggi badan, kadar gula darah, serta riwayat kesehatan.</p></div></div>
 <div class="step"><b>2</b><div><strong>Data dikirim ke API</strong><p>Server Flask menerima data dan hanya memprosesnya bila Anda sudah masuk ke akun.</p></div></div>
@@ -267,4 +275,5 @@
 <div class="error" id="adminError" hidden></div></section>
 <footer>© 2026 HealthCheck <span>Proyek edukasi · Bukan alat diagnosis medis</span></footer>
 </main></div>
-<script src="js/config.js"></script><script src="js/questions.js"></script><script src="js/landing.js"></script><script src="js/app.js"></script><script src="js/asisten.js"></script><script src="js/maskot-dokter.js"></script></body></html>
+<script src="js/config.js"></script><script src="js/questions.js"></script><script src="js/landing.js"></script><script src="js/app.js"></script><script src="js/asisten.js"></script><script src="js/maskot-dokter.js"></script>
+<script src="js/vendor/gsap.min.js"></script><script src="js/vendor/ScrollTrigger.min.js"></script><script src="js/vendor/motion.js"></script><script src="js/animasi.js"></script></body></html>

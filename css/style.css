@@ -225,3 +225,17 @@ tbody tr{transition:background .2s ease}tbody tr:hover{background:#f6fbf9}
 @media(max-width:1000px){.prof-top{grid-template-columns:1fr}.prof-metrics{grid-template-columns:1fr 1fr}}
 @media(max-width:740px){.profile-grid{grid-template-columns:1fr}}
 @media(max-width:420px){.prof-metrics{grid-template-columns:1fr}}
+
+/* ===== Kartu "Sebelum memulai" di Cek Risiko (hanya tampilan) ===== */
+.info{align-self:start;border:1px solid #dcefe6}
+.cek-art{height:150px;border-radius:16px;margin-bottom:18px;overflow:hidden;background:radial-gradient(circle at 20% 15%,#ffffff 0,transparent 45%),linear-gradient(140deg,#d4f1e4 0%,#e9f8f1 55%,#fdf1f1 100%);display:grid;place-items:center}
+.cek-art svg{width:100%;height:100%;max-width:300px}
+.info h3{font-family:Manrope,"DM Sans",sans-serif;font-size:17px;line-height:1.4;margin:6px 0 14px}
+.cek-langkah{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.cek-langkah li{display:block;padding:11px 14px;border-radius:12px;background:#fff;border:1px solid var(--line);transition:transform .2s,box-shadow .2s,border-color .2s}
+.cek-langkah li:hover{transform:translateX(3px);border-color:#bfe3d4;box-shadow:0 6px 16px #174d3c12}
+.cek-langkah b{display:block;font-size:13px;color:var(--ink);margin-bottom:2px}
+.cek-langkah small{display:block;font-size:12px;line-height:1.55;color:#6f857d}
+@media(prefers-reduced-motion:reduce){.cek-langkah li{transition:none}}
+.profile-card .eyebrow{text-align:left;margin-bottom:14px}
+.prof-catatan{display:block;text-align:left;font-size:11.5px;color:#8aa098;margin-top:14px;line-height:1.5}
