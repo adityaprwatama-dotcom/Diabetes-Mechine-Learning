@@ -118,20 +118,20 @@
 <aside class="sidebar" id="sidebar">
 <a class="brand" href="#beranda"><span class="brand-icon">✚</span><span><b>HealthCheck</b><small>DIABETES CARE</small></span></a>
 <p class="side-label">MENU UTAMA</p><nav>
-<a class="nav-link active" data-nav="beranda" href="#beranda"><i>⌂</i>Beranda</a>
-<a class="nav-link" data-nav="cek" href="#cek"><i>✚</i>Cek Risiko</a>
-<a class="nav-link" data-nav="riwayat" href="#riwayat"><i>◷</i>Riwayat</a>
-<a class="nav-link" data-nav="edukasi" href="#edukasi"><i>▤</i>Edukasi</a>
-<a class="nav-link" data-nav="asisten" href="#asisten"><i>✦</i>Tanya AI</a>
-<a class="nav-link" href="game.html"><i>▶</i>Main &amp; Belajar</a>
-<a class="nav-link" data-nav="profil" href="#profil"><i>◎</i>Profil</a>
-<a class="nav-link" data-nav="akun" href="#akun" id="navAkun"><i>⚿</i><span id="navAkunText">Akun saya</span></a>
-<a class="nav-link" data-nav="admin" href="#admin" id="navAdmin" hidden><i>▦</i>Dasbor Admin</a></nav>
+<a class="nav-link active" data-nav="beranda" href="#beranda"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9v11h13V9"/><path d="M10 20v-5.5h4V20"/></svg></i>Beranda</a>
+<a class="nav-link" data-nav="cek" href="#cek"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2.5-6 5 12 2.5-6h4"/></svg></i>Cek Risiko</a>
+<a class="nav-link" data-nav="riwayat" href="#riwayat"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3.5 4v4h4"/><path d="M12 7.5V12l3 2"/></svg></i>Riwayat</a>
+<a class="nav-link" data-nav="edukasi" href="#edukasi"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 5h6A3.5 3.5 0 0 1 12 8.5V20a2.5 2.5 0 0 0-2.5-2.5h-7z"/><path d="M21.5 5h-6A3.5 3.5 0 0 0 12 8.5V20a2.5 2.5 0 0 1 2.5-2.5h7z"/></svg></i>Edukasi</a>
+<a class="nav-link" data-nav="asisten" href="#asisten"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5a8 8 0 0 1-11.7 7.1L3.5 20l1.4-4.9a8 8 0 1 1 15.6-3.6z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg></i>Tanya AI</a>
+<a class="nav-link" href="game.html"><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><path d="M15 11.5h.01M17.5 14h.01"/></svg></i>Main &amp; Belajar</a>
+<a class="nav-link" data-nav="profil" href="#profil"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8h.01"/></svg></i>Profil</a>
+<a class="nav-link" data-nav="akun" href="#akun" id="navAkun"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg></i><span id="navAkunText">Akun saya</span></a>
+<a class="nav-link" data-nav="admin" href="#admin" id="navAdmin" hidden><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="9" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="5" rx="1.5"/><rect x="13.5" y="11.5" width="7" height="9" rx="1.5"/><rect x="3.5" y="15.5" width="7" height="5" rx="1.5"/></svg></i>Dasbor Admin</a></nav>
 <div class="side-user" id="sideUser" hidden><span class="avatar" id="sideAvatar">A</span><div><b id="sideNama">-</b><small id="sidePeran">-</small></div><button class="btn outline small" id="logoutBtn" type="button">Keluar</button></div>
 <div class="side-help"><span>✦</span><b>Jaga kesehatanmu</b><p>Kenali faktor risiko dan mulai langkah hidup lebih sehat.</p><a href="#edukasi">Baca tips kesehatan →</a></div>
 <div class="side-foot">● Sistem skrining siap digunakan</div></aside>
 <main class="main">
-<header class="topbar"><button class="mobile-menu" id="menuToggle">☰</button><div class="crumb">HealthCheck <span>/</span> <b id="pageName">Beranda</b></div><div class="top-right"><small id="todayLabel"></small><a class="avatar" id="topAvatar" href="#akun" title="Akun">?</a></div></header>
+<header class="topbar"><button class="mobile-menu" id="menuToggle" aria-label="Buka menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="crumb">HealthCheck <span>/</span> <b id="pageName">Beranda</b></div><div class="top-right"><small id="todayLabel"></small><a class="avatar" id="topAvatar" href="#akun" title="Akun">?</a></div></header>
 
 <section class="page active" id="beranda">
 <div class="welcome"><div><p class="eyebrow">● HEALTHY LIVING STARTS HERE</p><h1>Halo, selamat datang! <em>✦</em></h1><p>Kenali risiko diabetes lebih awal dan mulai jaga kesehatan dari sekarang.</p></div><span class="date-chip" id="dateText"></span></div>
@@ -172,7 +172,7 @@
 </aside></div>
 <div class="panel result" id="resultPanel" hidden></div></section>
 
-<section class="page" id="riwayat"><div class="intro"><p class="eyebrow">CATATAN PEMERIKSAAN</p><h1>Riwayat Pemeriksaan</h1><p id="historyIntro">Hasil pemeriksaan yang tersimpan di akun Anda.</p></div><article class="panel"><div class="panel-head"><div><h3>Riwayat skrining</h3><p id="historyNote">Data disimpan di database HealthCheck dan terhubung dengan akun Anda.</p></div><button class="btn outline small" id="clearHistory">Hapus riwayat</button></div><div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Usia</th><th>Hasil</th><th>Skor model</th></tr></thead><tbody id="historyBody"><tr><td colspan="4" class="empty">Belum ada riwayat pemeriksaan.</td></tr></tbody></table></div></article></section>
+<section class="page" id="riwayat"><div class="intro"><p class="eyebrow">CATATAN PEMERIKSAAN</p><h1>Riwayat Pemeriksaan</h1><p id="historyIntro">Hasil pemeriksaan yang tersimpan di akun Anda.</p></div><article class="panel tren-panel" id="trenPanel" hidden><div class="panel-head"><div><h3>Tren skor risiko model</h3><p>Skor dari pemeriksaan ke pemeriksaan (maksimal 20 terakhir). Skor model bukan peluang pasti.</p></div><div class="tren-legenda" aria-hidden="true"><span><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.5" class="tren-titik-rendah"/></svg>Risiko rendah</span><span><svg viewBox="0 0 12 12"><path d="M6 .8 11.2 6 6 11.2.8 6z" class="tren-titik-tinggi"/></svg>Risiko tinggi</span></div></div><div class="tren-wadah" id="trenGrafik"></div></article><article class="panel"><div class="panel-head"><div><h3>Riwayat skrining</h3><p id="historyNote">Data disimpan di database HealthCheck dan terhubung dengan akun Anda.</p></div><button class="btn outline small" id="clearHistory">Hapus riwayat</button></div><div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Usia</th><th>Hasil</th><th>Skor model</th></tr></thead><tbody id="historyBody"><tr><td colspan="4" class="empty">Belum ada riwayat pemeriksaan.</td></tr></tbody></table></div></article></section>
 
 <section class="page" id="edukasi"><div class="intro"><p class="eyebrow">KENALI & CEGAH</p><h1>Edukasi Kesehatan</h1><p>Informasi umum untuk membantu memahami diabetes dan kebiasaan hidup sehat. Klik kartu untuk membaca penjelasan lengkap.</p></div><div class="edu-grid">
 <article class="edu-card green" data-edu="kenali" role="button" tabindex="0" aria-expanded="false" aria-controls="eduDetail"><em class="edu-arrow" aria-hidden="true">→</em><span>♡</span><small>01 / KENALI</small><h3>Apa itu diabetes?</h3><p>Diabetes adalah kondisi ketika kadar glukosa dalam darah terlalu tinggi karena gangguan produksi atau kerja insulin.</p><b class="edu-more">Baca selengkapnya</b></article>
@@ -276,4 +276,4 @@
 <footer>© 2026 HealthCheck <span>Proyek edukasi · Bukan alat diagnosis medis</span></footer>
 </main></div>
 <script src="js/config.js"></script><script src="js/questions.js"></script><script src="js/landing.js"></script><script src="js/app.js"></script><script src="js/asisten.js"></script><script src="js/maskot-dokter.js"></script>
-<script src="js/vendor/gsap.min.js"></script><script src="js/vendor/ScrollTrigger.min.js"></script><script src="js/vendor/motion.js"></script><script src="js/animasi.js"></script></body></html>
+<script src="js/vendor/motion.js"></script><script src="js/animasi.js"></script></body></html>

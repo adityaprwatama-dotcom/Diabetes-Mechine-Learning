@@ -1,24 +1,26 @@
 /* Animasi tampilan dasbor HealthCheck (hanya tampilan; tidak mengubah logika, form, atau algoritma).
-   - GSAP + ScrollTrigger: judul (h1/h2/h3) dipecah per kata, kata muncul bergantian saat judul masuk layar.
-   - Motion (motion.dev): kartu masuk dengan efek pegas saat terlihat, terangkat sedikit saat di-hover.
-   Halaman di website ini hanya disembunyikan/ditampilkan (class "active"), jadi animasi dipasang ulang
+   Memakai satu library saja: Motion (motion.dev, js/vendor/motion.js). GSAP + ScrollTrigger tidak dipakai lagi (2026-11-30).
+   - Judul utama halaman (h1) dipecah per kata, kata muncul bergantian. Hanya SEKALI per halaman, supaya
+     tidak terasa lambat saat sering berpindah menu.
+   - Kartu masuk dengan efek pegas saat terlihat (setiap kali halaman dibuka).
+   - Efek terangkat saat di-hover hanya untuk kartu yang memang bisa diklik (kartu Edukasi).
+   Halaman di website ini hanya disembunyikan/ditampilkan (class "active"), jadi animasi kartu dipasang ulang
    setiap kali menu berganti. Bila "kurangi gerakan" aktif atau library gagal dimuat, tidak ada yang berubah. */
 (() => {
-  const gsap = window.gsap, ScrollTrigger = window.ScrollTrigger, Motion = window.Motion;
-  if (!gsap || !ScrollTrigger || !Motion) return;
+  const Motion = window.Motion;
+  if (!Motion) return;
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  gsap.registerPlugin(ScrollTrigger);
   document.documentElement.classList.add("anim-aktif");
 
-  const { animate, inView } = Motion;
+  const { animate, inView, stagger } = Motion;
   const bisaHover = matchMedia("(hover: hover)").matches;
 
-  // Judul yang dianimasikan. Dilewati: judul ber-id (teksnya diisi js/app.js), judul kartu Edukasi
-  // (sudah dipecah per huruf oleh js/app.js), isi hasil cek, dan detail Edukasi yang tersembunyi.
-  const JUDUL = ".page h1, .page h2, .page h3";
-  const LEWATI = "[id], .edu-card *, #resultPanel *, .edu-detail *, .result *";
+  // Judul yang dianimasikan: h1 halaman. Dilewati judul ber-id (teksnya diisi js/app.js).
+  const JUDUL = ".page h1";
+  const LEWATI = "[id]";
   const KARTU = ".panel:not(#resultPanel):not(.edu-detail), .stats article, .edu-card, .hero";
-  const TANPA_HOVER = ".hero, .form-panel, .chat-panel, .asisten-panel";
+  const BISA_KLIK = ".edu-card";
+  const MULUS = [0.215, 0.61, 0.355, 1];   // sama dengan "power3.out" yang dipakai sebelumnya
 
   /* ---------- pecah judul per kata (tag di dalamnya seperti <em>/<br> tetap) ---------- */
   function pecahKata(el) {
@@ -43,20 +45,19 @@
     telusuri(el);
   }
 
-  let pemicu = [], hentiKartu = [];
+  const sudahJudul = new WeakSet();   // judul yang sudah pernah dianimasikan
+  let hentiKartu = [];
 
   function pasangJudul(halaman) {
     halaman.querySelectorAll(JUDUL).forEach(h => {
-      if (h.matches(LEWATI) || h.closest("[hidden]")) return;
+      if (h.matches(LEWATI) || h.closest("[hidden]") || sudahJudul.has(h)) return;
+      sudahJudul.add(h);
       pecahKata(h);
-      const kata = h.querySelectorAll(".kata-isi");
+      const kata = [...h.querySelectorAll(".kata-isi")];
       if (!kata.length) return;
-      gsap.set(kata, { yPercent: 110, opacity: 0, rotate: 4 });
-      const tl = gsap.to(kata, {
-        yPercent: 0, opacity: 1, rotate: 0, duration: 0.7, ease: "power3.out", stagger: 0.07, paused: true,
-      });
-      pemicu.push(ScrollTrigger.create({ trigger: h, start: "top 92%", once: true, onEnter: () => tl.play() }));
-      pemicu.push({ kill: () => tl.kill() });
+      animate(kata,
+        { transform: ["translateY(110%) rotate(4deg)", "translateY(0%) rotate(0deg)"], opacity: [0, 1] },
+        { duration: 0.7, ease: MULUS, delay: stagger(0.07) });
     });
   }
 
@@ -73,11 +74,11 @@
     });
   }
 
-  // Hover kartu (dipasang sekali per elemen)
+  // Hover hanya untuk kartu yang bisa diklik (dipasang sekali per elemen)
   function pasangHover() {
     if (!bisaHover) return;
-    document.querySelectorAll(".page " + KARTU.split(", ").join(", .page ")).forEach(k => {
-      if (k.dataset.hoverMotion || k.matches(TANPA_HOVER)) return;
+    document.querySelectorAll(".page " + BISA_KLIK).forEach(k => {
+      if (k.dataset.hoverMotion) return;
       k.dataset.hoverMotion = "1";
       const pegas = { type: "spring", stiffness: 320, damping: 20 };
       k.addEventListener("mouseenter", () => animate(k, { y: -6, scale: 1.015 }, pegas));
@@ -86,14 +87,12 @@
   }
 
   function mulaiHalaman() {
-    pemicu.forEach(p => p.kill()); pemicu = [];
     hentiKartu.forEach(h => h && h()); hentiKartu = [];
     const halaman = document.querySelector(".page.active");
     if (!halaman || document.getElementById("appShell")?.hidden) return;
     pasangJudul(halaman);
     pasangKartu(halaman);
     pasangHover();
-    requestAnimationFrame(() => ScrollTrigger.refresh());
   }
 
   // Jalankan ulang saat menu berganti (class "active" pindah) atau saat website tampil setelah login.
@@ -105,6 +104,5 @@
   document.querySelectorAll(".page").forEach(p => pengamat.observe(p, { attributes: true, attributeFilter: ["class"] }));
   const shell = document.getElementById("appShell");
   if (shell) pengamat.observe(shell, { attributes: true, attributeFilter: ["hidden"] });
-  addEventListener("load", () => ScrollTrigger.refresh());
   jadwal();
 })();

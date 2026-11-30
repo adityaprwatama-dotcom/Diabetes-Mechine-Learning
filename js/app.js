@@ -30,20 +30,48 @@
   const pesanKoneksi = ex => (ex.message || "").includes("Failed to fetch")
     ? "Tidak dapat terhubung ke API. Pastikan python app.py berjalan pada port 8000." : ex.message;
 
+  /* ---------- notifikasi kecil (toast) ---------- */
+  // Muncul di pojok kanan bawah (tengah bawah di HP), hilang sendiri; klik untuk menutup. Teks selalu lewat textContent.
+  const wadahToast = document.createElement("div");
+  wadahToast.className = "toast-wadah"; wadahToast.setAttribute("role", "status"); wadahToast.setAttribute("aria-live", "polite");
+  document.body.appendChild(wadahToast);
+  const IKON_TOAST = {
+    ok: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16 9.7"/></svg>',
+    galat: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg>',
+  };
+  function toast(teks, jenis = "ok") {
+    const t = document.createElement("div");
+    t.className = "toast " + jenis;
+    t.innerHTML = IKON_TOAST[jenis] || IKON_TOAST.ok;
+    const isi = document.createElement("span"); isi.textContent = teks; t.appendChild(isi);
+    wadahToast.appendChild(t);
+    while (wadahToast.children.length > 3) wadahToast.firstElementChild.remove();
+    const tutup = () => { if (t.classList.contains("keluar")) return; t.classList.add("keluar"); setTimeout(() => t.remove(), 250); };
+    t.addEventListener("click", tutup);
+    setTimeout(tutup, jenis === "galat" ? 6000 : 3500);
+  }
+
   /* ---------- navigasi ---------- */
+  // Pindah halaman dengan transisi halus (View Transitions API) bila browser mendukung dan "kurangi gerakan" tidak aktif.
+  const bisaTransisi = () => typeof document.startViewTransition === "function" && !matchMedia("(prefers-reduced-motion: reduce)").matches;
   function page(id) {
     if (!akun) return;   // belum masuk: tetap di layar login
     if (!document.getElementById(id) || !document.getElementById(id).classList.contains("page")) id = "beranda";
     if (id === "admin" && akun.peran !== "admin") id = "beranda";
     if (akun.wajib_ganti_sandi) id = "akun";   // sandi sementara dari admin: wajib diganti dulu
-    $$(".page").forEach(x => x.classList.toggle("active", x.id === id));
-    $$("[data-nav]").forEach(x => x.classList.toggle("active", x.dataset.nav === id));
-    $("#pageName").textContent = NAMA_HALAMAN[id] || "Beranda";
+    const ganti = () => {
+      $$(".page").forEach(x => x.classList.toggle("active", x.id === id));
+      $$("[data-nav]").forEach(x => x.classList.toggle("active", x.dataset.nav === id));
+      $("#pageName").textContent = NAMA_HALAMAN[id] || "Beranda";
+      $("#sidebar").classList.remove("open");
+      if (akun.wajib_ganti_sandi) {   // langsung tunjukkan form ganti sandi
+        setTimeout(() => { $("#sandiPanel").scrollIntoView({ behavior: "smooth", block: "center" }); $("#sandiForm [name=password_lama]").focus({ preventScroll: true }); }, 50);
+      } else window.scrollTo({ top: 0, behavior: "instant" });
+      if (id === "riwayat") gambarTren();
+    };
+    const pindah = document.querySelector(".page.active")?.id !== id && !$("#appShell").hidden;
+    if (pindah && bisaTransisi()) document.startViewTransition(ganti); else ganti();
     history.replaceState(null, "", "#" + id);
-    $("#sidebar").classList.remove("open");
-    if (akun.wajib_ganti_sandi) {   // langsung tunjukkan form ganti sandi
-      setTimeout(() => { $("#sandiPanel").scrollIntoView({ behavior: "smooth", block: "center" }); $("#sandiForm [name=password_lama]").focus({ preventScroll: true }); }, 50);
-    } else window.scrollTo({ top: 0, behavior: "smooth" });
     if (id === "riwayat") muatRiwayat();
     if (id === "admin") muatAdmin();
   }
@@ -89,10 +117,111 @@
   /* ---------- riwayat ---------- */
   const pill = label => `<span class="pill ${label === "Risiko tinggi" ? "high" : "low"}">${esc(label)}</span>`;
 
+  // Tampilan kosong yang ramah: ikon, penjelasan, dan tombol menuju Cek Risiko.
+  const RIWAYAT_KOSONG = `<tr><td colspan="4" class="empty"><div class="kosong">
+    <span class="kosong-ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1"/><path d="M8.5 11h7M8.5 15h4.5"/></svg></span>
+    <b>Belum ada riwayat pemeriksaan</b>
+    <p>Setelah Anda melakukan Cek Risiko, hasilnya disimpan di database pada akun Anda dan tampil di sini.</p>
+    <button type="button" class="btn primary small" data-ke-cek>Mulai cek risiko →</button></div></td></tr>`;
+
+  // Kerangka abu-abu (skeleton) selama data dimuat.
+  const kerangka = (kolom, baris) => Array.from({ length: baris }, () =>
+    `<tr class="kerangka-baris" aria-hidden="true">${Array.from({ length: kolom }, (_, i) => `<td><span class="kerangka" style="width:${[70, 45, 55, 35, 60, 40, 50][i % 7]}%"></span></td>`).join("")}</tr>`).join("");
+
+  let riwayatDimuat = false;   // sudah pernah berhasil dimuat sejak masuk? (direset saat keluar)
+
+  /* ---------- grafik tren skor (halaman Riwayat) ---------- */
+  // Satu garis (skor risiko model per pemeriksaan, urut waktu). Titik: lingkaran = Risiko rendah, belah ketupat = Risiko tinggi
+  // (bentuk berbeda supaya tidak hanya mengandalkan warna). Sorot/tab + panah kiri-kanan untuk membaca tiap titik; data lengkap di tabel.
+  let riwayatTerakhir = [];
+  const NS = "http://www.w3.org/2000/svg";
+  const svgEl = (tag, attr = {}) => { const e = document.createElementNS(NS, tag); for (const k in attr) e.setAttribute(k, attr[k]); return e; };
+  const BULAN = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+  const tanggalPendek = w => { const [y, m, d] = String(w).split(" ")[0].split("-"); return d ? `${+d} ${BULAN[+m - 1] || m}` : String(w); };
+  const persen = p => Math.round(p * 100) + "%";
+
+  function gambarTren() {
+    const data = riwayatTerakhir.slice(0, 20).reverse();   // API mengirim terbaru dulu; grafik dari lama ke baru
+    const panel = $("#trenPanel"), wadah = $("#trenGrafik");
+    panel.hidden = data.length < 2;
+    wadah.textContent = "";
+    if (panel.hidden || !wadah.clientWidth) return;   // halaman belum terlihat: digambar saat Riwayat dibuka
+
+    const W = wadah.clientWidth, H = 210, k = { l: 42, r: 18, t: 16, b: 30 };
+    const n = data.length, lebar = W - k.l - k.r, tinggi = H - k.t - k.b;
+    const x = i => k.l + (i * lebar) / (n - 1);
+    const y = v => k.t + tinggi * (1 - v);
+    const awal = data[0], akhir = data[n - 1];
+    const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, class: "tren-svg", role: "img", tabindex: "0" });
+    svg.setAttribute("aria-label", `Grafik tren skor risiko model untuk ${n} pemeriksaan, dari ${persen(awal.probability)} (${awal.date}) sampai ${persen(akhir.probability)} (${akhir.date}). Tekan panah kiri atau kanan untuk membaca tiap titik. Data lengkap ada di tabel di bawah.`);
+
+    [0, 0.25, 0.5, 0.75, 1].forEach(v => {   // garis bantu samar + label sumbu Y
+      svg.appendChild(svgEl("line", { x1: k.l, x2: W - k.r, y1: y(v), y2: y(v), class: v === 0 ? "tren-dasar" : "tren-grid" }));
+      const t = svgEl("text", { x: k.l - 8, y: y(v) + 4, "text-anchor": "end", class: "tren-sumbu" }); t.textContent = v * 100 + "%"; svg.appendChild(t);
+    });
+    (n > 6 ? [0, Math.floor((n - 1) / 2), n - 1] : [0, n - 1]).forEach(i => {   // label tanggal: awal, (tengah), akhir
+      const t = svgEl("text", { x: x(i), y: H - 8, "text-anchor": i === 0 ? "start" : i === n - 1 ? "end" : "middle", class: "tren-sumbu" });
+      t.textContent = tanggalPendek(data[i].date); svg.appendChild(t);
+    });
+    svg.appendChild(svgEl("path", { d: data.map((r, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(r.probability).toFixed(1)}`).join(" "), class: "tren-garis" }));
+    const silang = svgEl("line", { y1: k.t, y2: k.t + tinggi, class: "tren-silang", visibility: "hidden" });
+    svg.appendChild(silang);
+    const titik = data.map((r, i) => {
+      const cx = x(i), cy = y(r.probability);
+      const el = r.label === "Risiko tinggi"
+        ? svgEl("path", { d: `M${cx} ${cy - 6}L${cx + 6} ${cy}L${cx} ${cy + 6}L${cx - 6} ${cy}Z`, class: "tren-titik tren-titik-tinggi" })
+        : svgEl("circle", { cx, cy, r: 4.5, class: "tren-titik tren-titik-rendah" });
+      svg.appendChild(el); return el;
+    });
+    // Label langsung hanya untuk nilai terakhir (bukan di setiap titik)
+    const yAkhir = y(akhir.probability), lbl = svgEl("text", { x: x(n - 1) - 10, y: yAkhir < k.t + 18 ? yAkhir + 20 : yAkhir - 11, "text-anchor": "end", class: "tren-nilai" });
+    lbl.textContent = persen(akhir.probability); svg.appendChild(lbl);
+
+    const tip = document.createElement("div"), tipNilai = document.createElement("b"), tipKet = document.createElement("span");
+    tip.className = "tren-tip"; tip.hidden = true; tip.append(tipNilai, tipKet);
+    let pilih = -1;
+    const tunjuk = i => {
+      titik.forEach((t, j) => t.classList.toggle("aktif", j === i));
+      pilih = i;
+      if (i < 0) { tip.hidden = true; silang.setAttribute("visibility", "hidden"); return; }
+      const r = data[i];
+      silang.setAttribute("x1", x(i)); silang.setAttribute("x2", x(i)); silang.setAttribute("visibility", "visible");
+      tipNilai.textContent = persen(r.probability);
+      tipKet.textContent = `${r.label} · ${r.date}`;
+      tip.hidden = false;
+      tip.style.left = Math.min(Math.max(x(i), 90), W - 90) + "px";
+      tip.style.top = y(r.probability) + "px";
+      tip.classList.toggle("bawah", y(r.probability) < 70);
+    };
+    const area = svgEl("rect", { x: k.l - 14, y: 0, width: lebar + 28, height: H, class: "tren-area" });
+    area.addEventListener("pointermove", e => {
+      const b = svg.getBoundingClientRect(), px = (e.clientX - b.left) * (W / b.width);
+      tunjuk(Math.max(0, Math.min(n - 1, Math.round(((px - k.l) / lebar) * (n - 1)))));
+    });
+    area.addEventListener("pointerleave", () => { if (document.activeElement !== svg) tunjuk(-1); });
+    svg.addEventListener("focus", () => tunjuk(n - 1));
+    svg.addEventListener("blur", () => tunjuk(-1));
+    svg.addEventListener("keydown", e => {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        tunjuk(Math.max(0, Math.min(n - 1, (pilih < 0 ? n - 1 : pilih) + (e.key === "ArrowRight" ? 1 : -1))));
+      } else if (e.key === "Escape") tunjuk(-1);
+    });
+    svg.appendChild(area);
+    wadah.append(svg, tip);
+  }
+  let tundaTren;
+  addEventListener("resize", () => {
+    clearTimeout(tundaTren);
+    tundaTren = setTimeout(() => { if ($("#riwayat").classList.contains("active")) gambarTren(); }, 150);
+  });
+
   function tampilkanRiwayat(baris) {
+    riwayatTerakhir = baris;
+    gambarTren();
     $("#historyBody").innerHTML = baris.length
       ? baris.map(x => `<tr><td>${esc(x.date)}</td><td>${esc(x.age)} tahun</td><td>${pill(x.label)}</td><td>${Math.round(x.probability * 100)}%</td></tr>`).join("")
-      : '<tr><td colspan="4" class="empty">Belum ada riwayat pemeriksaan.</td></tr>';
+      : RIWAYAT_KOSONG;
     $("#totalChecks").textContent = baris.length;
     isiProfil(baris[0]);
   }
@@ -112,8 +241,11 @@
 
   async function muatRiwayat() {
     if (!akun || akun.wajib_ganti_sandi) return tampilkanRiwayat([]);
+    // Kerangka hanya saat pertama kali dimuat setelah masuk (supaya tabel tidak berkedip saat dimuat ulang).
+    if (!riwayatDimuat) $("#historyBody").innerHTML = kerangka(4, 3);
     try {
       const d = await panggil("/riwayat");
+      riwayatDimuat = true;
       tampilkanRiwayat(d.riwayat.map(r => ({ date: r.waktu, age: r.input.age, label: r.label, probability: r.skor, input: r.input })));
     } catch (ex) {
       $("#historyBody").innerHTML = `<tr><td colspan="4" class="empty">${esc(pesanKoneksi(ex))}</td></tr>`;
@@ -121,9 +253,12 @@
     }
   }
 
+  $("#historyBody").addEventListener("click", e => { if (e.target.closest("[data-ke-cek]")) page("cek"); });
+
   $("#clearHistory").addEventListener("click", async () => {
     if (!confirm("Hapus seluruh riwayat pemeriksaan di akun Anda (database)?")) return;
-    try { await panggil("/riwayat", { method: "DELETE" }); } catch (ex) { alert(pesanKoneksi(ex)); }
+    try { await panggil("/riwayat", { method: "DELETE" }); toast("Riwayat Anda sudah dihapus dari database."); }
+    catch (ex) { toast(pesanKoneksi(ex), "galat"); }
     muatRiwayat();
   });
 
@@ -160,17 +295,18 @@
       gender: f.get("gender"), age: +f.get("age"), hypertension: +f.get("hypertension"), heart_disease: +f.get("heart_disease"),
       smoking_history: f.get("smoking_history"), bmi: n, blood_glucose_level: +f.get("blood_glucose_level"),
     };
-    btn.disabled = true; btn.textContent = "Memproses data...";
+    btn.disabled = true; btn.textContent = "Memproses data..."; btn.classList.add("memuat");
     try {
       const out = await panggil("/predict", { method: "POST", body: data });
       showResult(out);
+      if (out.tersimpan) toast("Hasil disimpan ke riwayat akun Anda (database).");
       muatRiwayat();
       $("#resultPanel").scrollIntoView({ behavior: "smooth", block: "center" });
     } catch (ex) {
       err.textContent = pesanKoneksi(ex); err.hidden = false;
       if (ex.status === 401) cekSesi();   // sesi habis atau akun dinonaktifkan: kembali ke layar login
     } finally {
-      btn.disabled = false; btn.textContent = "Proses pemeriksaan →";
+      btn.disabled = false; btn.textContent = "Proses pemeriksaan →"; btn.classList.remove("memuat");
     }
   });
 
@@ -182,11 +318,35 @@
     return `<div class="result-section"><p class="eyebrow">FAKTOR YANG PALING MENAIKKAN SKOR</p>${daftarFaktor}<small class="factor-hint">Dihitung dari model, dibandingkan dengan rata-rata data latih dan dengan kondisi tanpa riwayat penyakit atau merokok.</small></div>${daftarSaran}`;
   }
 
+  // Angka skor naik dari 0 bersamaan dengan batang skor (CSS: jeda 0,25 dtk, durasi 1,1 dtk).
+  // Hanya tampilan: angka akhir selalu sama persis dengan skor dari API.
+  function hitungNaik(elAngka, akhir) {
+    if (!elAngka) return;
+    const teksAkhir = akhir.toFixed(1) + "%";
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { elAngka.textContent = teksAkhir; return; }
+    const jeda = 250, lama = 1100, mulai = performance.now();
+    elAngka.textContent = "0.0%";
+    const langkah = now => {
+      if (!elAngka.isConnected) return;
+      const t = Math.min(1, Math.max(0, (now - mulai - jeda) / lama));
+      const halus = 1 - Math.pow(1 - t, 3);
+      elAngka.textContent = t < 1 ? (akhir * halus).toFixed(1) + "%" : teksAkhir;
+      if (t < 1) requestAnimationFrame(langkah);
+    };
+    requestAnimationFrame(langkah);
+  }
+
   function showResult(r) {
     const high = r.label === "Risiko tinggi", p = Math.max(0, Math.min(100, +r.probability * 100)), el = $("#resultPanel");
     const simpan = r.tersimpan ? "Hasil ini tersimpan di database pada akun Anda." : "Hasil ini belum tersimpan ke database (database tidak terhubung).";
+    // Ikon lencana: segitiga peringatan (tinggi) atau centang dalam lingkaran (rendah).
+    const ikon = high
+      ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 4.2 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 4.2a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4.5M12 17h.01"/></svg>'
+      : '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16 9.7"/></svg>';
+    const kelas = high ? "high" : "low";
     el.hidden = false;
-    el.innerHTML = `<div class="result-top"><span class="result-badge ${high ? "high" : "low"}">${high ? "!" : "✓"}</span><div><p class="eyebrow">HASIL SKRINING AWAL</p><h3>${esc(r.label)}</h3><p>Skor keluaran model: ${p.toFixed(1)}%</p></div></div><div class="scorebar"><div class="scorefill" style="width:${p}%"></div></div><div class="scorecaption"><span>Skor model</span><b>${p.toFixed(1)}%</b></div>${detail(r)}<p class="save-note" id="saveNote">${esc(simpan)}</p><div class="result-note">${esc(r.disclaimer || "Hasil ini merupakan skrining awal, bukan diagnosis medis. Konsultasikan dengan dokter.")}</div><div class="actions"><button class="btn primary" id="seeHistory">Lihat riwayat →</button><button class="btn outline" id="newCheck">Cek kembali</button></div>`;
+    el.innerHTML = `<div class="result-top"><span class="result-badge ${kelas}">${ikon}</span><div><p class="eyebrow">HASIL SKRINING AWAL</p><h3>${esc(r.label)}</h3><p>Skor keluaran model: ${p.toFixed(1)}%</p></div></div><div class="scorebar ${kelas}"><div class="scorefill" style="width:${p}%"></div></div><div class="scorecaption"><span>Skor model</span><b class="skor-angka ${kelas}">${p.toFixed(1)}%</b></div>${detail(r)}<p class="save-note" id="saveNote">${esc(simpan)}</p><div class="result-note">${esc(r.disclaimer || "Hasil ini merupakan skrining awal, bukan diagnosis medis. Konsultasikan dengan dokter.")}</div><div class="actions"><button class="btn primary" id="seeHistory">Lihat riwayat →</button><button class="btn outline" id="newCheck">Cek kembali</button></div>`;
+    hitungNaik(el.querySelector(".skor-angka"), p);
     $("#seeHistory").onclick = () => page("riwayat");
     $("#newCheck").onclick = () => { $("#riskForm").reset(); el.hidden = true; page("cek"); };
   }
@@ -219,7 +379,7 @@
   // Saat keluar: hapus data orang sebelumnya dari layar, supaya pengguna berikutnya tidak melihatnya.
   function bersihkanTampilan() {
     $("#riskForm").reset(); $("#resultPanel").hidden = true; $("#resultPanel").innerHTML = ""; $("#formError").hidden = true;
-    tampilkanRiwayat([]);
+    tampilkanRiwayat([]); riwayatDimuat = false;
     dipilih = null; $("#adminHistory").hidden = true; $("#ahBody").innerHTML = "";
     $("#userBody").innerHTML = '<tr><td colspan="7" class="empty">Memuat...</td></tr>';
     semuaPengguna = []; $("#cariPengguna").value = ""; $("#cariInfo").textContent = "";
@@ -263,15 +423,16 @@
 
   async function kirimAuth(form, path, body) {
     const btn = form.querySelector("button[type=submit]"), teks = btn.textContent;
-    authError(""); btn.disabled = true; btn.textContent = "Memproses...";
+    authError(""); btn.disabled = true; btn.textContent = "Memproses..."; btn.classList.add("memuat");
     try {
       akun = (await panggil(path, { method: "POST", body })).pengguna;
       form.reset(); $("#gateStatus").hidden = true; tampilkanAkun();
       page(akun.peran === "admin" ? "admin" : "beranda");
+      toast(path === "/auth/daftar" ? `Akun berhasil dibuat. Selamat datang, ${akun.nama}!` : `Selamat datang kembali, ${akun.nama}!`);
     } catch (ex) {
       authError(pesanKoneksi(ex));
     } finally {
-      btn.disabled = false; btn.textContent = teks;
+      btn.disabled = false; btn.textContent = teks; btn.classList.remove("memuat");
     }
   }
 
@@ -300,7 +461,7 @@
     sandiPesan("", "");
     if (f.get("password_baru") !== f.get("password_baru2")) return sandiPesan("Kata sandi baru dan ulangi kata sandi baru tidak sama.", "");
     if (f.get("password_baru") === f.get("password_lama")) return sandiPesan("Kata sandi baru harus berbeda dari kata sandi lama.", "");
-    btn.disabled = true; btn.textContent = "Menyimpan...";
+    btn.disabled = true; btn.textContent = "Menyimpan..."; btn.classList.add("memuat");
     try {
       const wajibTadi = akun?.wajib_ganti_sandi;
       const d = await panggil("/auth/ganti-sandi", { method: "POST", body: { password_lama: f.get("password_lama"), password_baru: f.get("password_baru") } });
@@ -310,13 +471,14 @@
       sandiPesan(pesanKoneksi(ex), "");
       if (ex.status === 401) cekSesi();
     } finally {
-      btn.disabled = false; btn.textContent = "Simpan kata sandi baru";
+      btn.disabled = false; btn.textContent = "Simpan kata sandi baru"; btn.classList.remove("memuat");
     }
   });
 
   async function keluar() {
     try { await panggil("/auth/keluar", { method: "POST" }); } catch { /* tetap keluar di tampilan */ }
     akun = null; tampilkanAkun(); window.scrollTo(0, 0);
+    toast("Anda sudah keluar dari HealthCheck.");
   }
   $("#logoutBtn").addEventListener("click", keluar);
   $("#logoutBtn2").addEventListener("click", keluar);
@@ -327,6 +489,9 @@
   async function muatAdmin() {
     if (akun?.peran !== "admin") return;
     adminError("");
+    // Kerangka saat pertama dimuat (angka statistik dan grafik lewat CSS #admin.memuat, tabel lewat baris kerangka).
+    const pertama = !semuaPengguna.length;
+    if (pertama) { $("#admin").classList.add("memuat"); $("#userBody").innerHTML = kerangka(7, 4); }
     try {
       const [s, u, g] = await Promise.all([panggil("/admin/statistik"), panggil("/admin/pengguna"), panggil("/admin/grafik")]);
       $("#stPengguna").textContent = s.pengguna;
@@ -342,7 +507,10 @@
       else { dipilih = null; $("#adminHistory").hidden = true; }
     } catch (ex) {
       adminError(pesanKoneksi(ex));
+      if (pertama) $("#userBody").innerHTML = '<tr><td colspan="7" class="empty">Data pengguna tidak dapat dimuat.</td></tr>';
       if (ex.status === 401 || ex.status === 403) cekSesi();
+    } finally {
+      $("#admin").classList.remove("memuat");
     }
   }
 
@@ -418,24 +586,26 @@ Kata sandi lama tidak berlaku lagi. Pastikan yang meminta benar-benar pemilik ak
       if (ketik === null) return;
       if (ketik.trim().toLowerCase() !== x.email) return adminError("Email yang diketik tidak sama. Akun tidak dihapus.");
       try { await panggil(`/admin/pengguna/${x.id}`, { method: "DELETE", body: { konfirmasi_email: ketik.trim() } }); } catch (ex) { return adminError(pesanKoneksi(ex)); }
+      toast(`Akun "${x.nama}" beserta riwayatnya sudah dihapus.`);
       return muatAdmin();
     }
     if (b.dataset.status) {
       const aktif = b.dataset.aktif === "1";
       if (!aktif && !confirm("Nonaktifkan akun ini? Pengguna tidak akan bisa masuk.")) return;
-      try { await panggil(`/admin/pengguna/${b.dataset.status}`, { method: "PATCH", body: { aktif } }); } catch (ex) { adminError(pesanKoneksi(ex)); }
+      try { await panggil(`/admin/pengguna/${b.dataset.status}`, { method: "PATCH", body: { aktif } }); toast(aktif ? "Akun diaktifkan kembali." : "Akun dinonaktifkan."); }
+      catch (ex) { adminError(pesanKoneksi(ex)); }
       muatAdmin();
     }
   });
   $("#ahBody").addEventListener("click", async e => {
     const b = e.target.closest("button[data-hapus]");
     if (!b || !confirm("Hapus riwayat ini?")) return;
-    try { await panggil(`/admin/riwayat/${b.dataset.hapus}`, { method: "DELETE" }); } catch (ex) { adminError(pesanKoneksi(ex)); }
+    try { await panggil(`/admin/riwayat/${b.dataset.hapus}`, { method: "DELETE" }); toast("Riwayat dihapus."); } catch (ex) { adminError(pesanKoneksi(ex)); }
     muatAdmin();
   });
   $("#ahHapusSemua").addEventListener("click", async () => {
     if (!dipilih || !confirm("Hapus SEMUA riwayat pengguna ini?")) return;
-    try { await panggil(`/admin/pengguna/${dipilih}/riwayat`, { method: "DELETE" }); } catch (ex) { adminError(pesanKoneksi(ex)); }
+    try { await panggil(`/admin/pengguna/${dipilih}/riwayat`, { method: "DELETE" }); toast("Semua riwayat pengguna ini sudah dihapus."); } catch (ex) { adminError(pesanKoneksi(ex)); }
     muatAdmin();
   });
   $("#adminRefresh").addEventListener("click", muatAdmin);
@@ -459,6 +629,7 @@ Kata sandi lama tidak berlaku lagi. Pastikan yang meminta benar-benar pemilik ak
       a.href = url; a.download = `riwayat_healthcheck_${new Date().toISOString().slice(0, 10)}.csv`;
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
+      toast("File CSV riwayat sedang diunduh.");
     } catch (ex) { adminError(pesanKoneksi(ex)); }
     finally { btn.disabled = false; btn.textContent = "Unduh CSV"; }
   });
