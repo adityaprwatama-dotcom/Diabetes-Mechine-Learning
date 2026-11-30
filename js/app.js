@@ -8,7 +8,7 @@
   const $ = s => document.querySelector(s);
   const $$ = s => document.querySelectorAll(s);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const NAMA_HALAMAN = { beranda: "Beranda", cek: "Cek Risiko", riwayat: "Riwayat", edukasi: "Edukasi", profil: "Profil", akun: "Akun", admin: "Dasbor Admin" };
+  const NAMA_HALAMAN = { beranda: "Beranda", cek: "Cek Risiko", riwayat: "Riwayat", edukasi: "Edukasi", asisten: "Tanya AI", profil: "Profil", akun: "Akun", admin: "Dasbor Admin" };
   let akun = null;   // pengguna yang sedang login, atau null
 
   let dipilih = null;   // (admin) pengguna yang riwayatnya sedang dibuka
@@ -94,13 +94,27 @@
       ? baris.map(x => `<tr><td>${esc(x.date)}</td><td>${esc(x.age)} tahun</td><td>${pill(x.label)}</td><td>${Math.round(x.probability * 100)}%</td></tr>`).join("")
       : '<tr><td colspan="4" class="empty">Belum ada riwayat pemeriksaan.</td></tr>';
     $("#totalChecks").textContent = baris.length;
+    isiProfil(baris[0]);
+  }
+
+  // Kartu "Profil pengguna" (halaman Profil): data diri dari pemeriksaan terakhir.
+  function isiProfil(terakhir) {
+    const inp = terakhir?.input || {}, ada = v => v !== undefined && v !== null && v !== "";
+    const gender = { Female: "Perempuan", Male: "Laki-laki" }[inp.gender];
+    $("#profGender").textContent = gender || "-";
+    $("#profUsia").textContent = ada(inp.age) ? `${inp.age} tahun` : "-";
+    $("#profBmi").textContent = ada(inp.bmi) ? Number(inp.bmi).toFixed(1) : "-";
+    $("#profGula").textContent = ada(inp.blood_glucose_level) ? `${inp.blood_glucose_level} mg/dL` : "-";
+    $("#profJumlah").textContent = $("#totalChecks").textContent;
+    $("#profTerakhir").textContent = terakhir?.date || "-";
+    $("#profCatatan").textContent = terakhir ? "Data diri diambil dari pemeriksaan terakhir Anda." : "Belum ada pemeriksaan. Data diri akan tampil setelah Anda melakukan Cek Risiko.";
   }
 
   async function muatRiwayat() {
     if (!akun || akun.wajib_ganti_sandi) return tampilkanRiwayat([]);
     try {
       const d = await panggil("/riwayat");
-      tampilkanRiwayat(d.riwayat.map(r => ({ date: r.waktu, age: r.input.age, label: r.label, probability: r.skor })));
+      tampilkanRiwayat(d.riwayat.map(r => ({ date: r.waktu, age: r.input.age, label: r.label, probability: r.skor, input: r.input })));
     } catch (ex) {
       $("#historyBody").innerHTML = `<tr><td colspan="4" class="empty">${esc(pesanKoneksi(ex))}</td></tr>`;
       if (ex.status === 401) cekSesi();
@@ -188,17 +202,18 @@
     $("#sideUser").hidden = !masuk;
     $("#navAdmin").hidden = !admin;
     $("#topAvatar").textContent = inisial;
-    if (!masuk) bersihkanTampilan();
+    if (!masuk) { bersihkanTampilan(); ["#profAvatar", "#profNama", "#profEmail", "#profPeran"].forEach(s => $(s).textContent = "-"); }
     if (masuk) {
-      $("#sideAvatar").textContent = $("#akunAvatar").textContent = inisial;
-      $("#sideNama").textContent = $("#akunNama").textContent = akun.nama;
-      $("#akunEmail").textContent = akun.email;
-      $("#sidePeran").textContent = $("#akunPeran").textContent = admin ? "Admin" : "Pengguna";
+      $("#sideAvatar").textContent = $("#akunAvatar").textContent = $("#profAvatar").textContent = inisial;
+      $("#sideNama").textContent = $("#akunNama").textContent = $("#profNama").textContent = akun.nama;
+      $("#akunEmail").textContent = $("#profEmail").textContent = akun.email;
+      $("#sidePeran").textContent = $("#akunPeran").textContent = $("#profPeran").textContent = admin ? "Admin" : "Pengguna";
       $("#sandiWajib").hidden = !akun.wajib_ganti_sandi;
       $("#sandiPanel").classList.toggle("wajib", !!akun.wajib_ganti_sandi);
       $("#sandiLamaHint").textContent = akun.wajib_ganti_sandi ? "Isi dengan kata sandi sementara dari admin." : "Kata sandi yang Anda pakai untuk masuk.";
     }
     muatRiwayat();
+    document.dispatchEvent(new CustomEvent("hc:akun", { detail: { masuk } }));   // untuk js/landing.js
   }
 
   // Saat keluar: hapus data orang sebelumnya dari layar, supaya pengguna berikutnya tidak melihatnya.
