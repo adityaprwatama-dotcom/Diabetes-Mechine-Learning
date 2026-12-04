@@ -222,6 +222,42 @@ s, d, _ = a("GET", "/admin/pengguna")
 cek("61. Daftar pengguna admin memuat tanda sandi sementara (tanpa password_hash)",
     s == 200 and all("wajib_ganti_sandi" in x for x in d["pengguna"]) and "password_hash" not in json.dumps(d))
 
+# ---------------- kendali data pribadi: unduh data saya & hapus akun saya, 2026-12-01
+s, _, _ = mentah(Klien(), "/riwayat/ekspor.csv"); cek("62. Tamu tidak bisa mengunduh data", s == 401)
+DATA = {"nama": "=1+1 Uji Data", "email": "data" + DOMAIN, "password": "sandiData123", "setuju": True}
+ud = Klien(); ud("POST", "/auth/daftar", DATA)
+ud("POST", "/predict", SEHAT); ud("POST", "/predict", {**SEHAT, "age": 62, "hypertension": 1, "blood_glucose_level": 220, "bmi": 33})
+s, teks, h = mentah(ud, "/riwayat/ekspor.csv")
+baris_csv = teks.lstrip("﻿").splitlines()
+ke_header = next((i for i, b in enumerate(baris_csv) if b.startswith("waktu;gender;age;bmi")), None)
+cek("63. Pengguna mengunduh CSV datanya sendiri (2 pemeriksaan, header benar, BOM, tidak di-cache)",
+    s == 200 and teks.startswith("﻿") and h.get("Content-Type", "").startswith("text/csv") and "no-store" in h.get("Cache-Control", "")
+    and ke_header is not None and len(baris_csv) - ke_header - 1 == 2,
+    f"{len(baris_csv)} baris, header di baris {ke_header}")
+cek("64. CSV data saya hanya berisi akun sendiri (tidak ada email pengguna lain) dan aman dari rumus Excel",
+    ("data" + DOMAIN) in teks and USER["email"] not in teks and SANDI["email"] not in teks and "nama;'=1+1 Uji Data" in teks)
+s, d, _ = ud("DELETE", "/auth/akun", {"password": DATA["password"]})
+cek("65. Hapus akun tanpa centang 'paham' ditolak", s == 400, d.get("error"))
+s, d, _ = ud("DELETE", "/auth/akun", {"password": "salah12345", "paham": True})
+ada = db.ambil("SELECT COUNT(*) AS n FROM users WHERE email=%s", (DATA["email"],), satu=True)["n"]
+cek("66. Hapus akun dengan kata sandi salah ditolak (akun tetap ada)", s == 400 and ada == 1, d.get("error"))
+s, d, _ = Klien()("DELETE", "/auth/akun", {"password": DATA["password"], "paham": True}); cek("67. Tamu tidak bisa menghapus akun", s == 401)
+s, d, _ = a("DELETE", "/auth/akun", {"password": ADMIN_SANDI, "paham": True})
+ada = db.ambil("SELECT COUNT(*) AS n FROM users WHERE email=%s", (ADMIN_EMAIL,), satu=True)["n"]
+cek("68. Admin tidak bisa menghapus akunnya sendiri lewat website", s == 403 and ada == 1, d.get("error"))
+did = db.ambil("SELECT id FROM users WHERE email=%s", (DATA["email"],), satu=True)["id"]
+s, d, _ = ud("DELETE", "/auth/akun", {"password": DATA["password"], "paham": True})
+sisa_u = db.ambil("SELECT COUNT(*) AS n FROM users WHERE id=%s", (did,), satu=True)["n"]
+sisa_r = db.ambil("SELECT COUNT(*) AS n FROM riwayat WHERE user_id=%s", (did,), satu=True)["n"]
+cek("69. Pengguna menghapus akunnya sendiri (akun dan riwayat hilang dari database)", s == 200 and sisa_u == 0 and sisa_r == 0, d.get("pesan"))
+s, d, _ = ud("GET", "/auth/saya"); s2, _, _ = ud("GET", "/riwayat")
+cek("70. Setelah hapus akun, sesi berakhir", d["masuk"] is False and s2 == 401)
+s, d, _ = Klien()("POST", "/auth/masuk", {"email": DATA["email"], "password": DATA["password"]})
+cek("71. Akun yang dihapus tidak bisa masuk lagi", s == 401, d.get("error"))
+k3 = Klien(); k3("POST", "/auth/daftar", {**DATA, "email": "data2" + DOMAIN})
+kode = [k3("DELETE", "/auth/akun", {"password": f"tebak{i}xx", "paham": True})[0] for i in range(6)]
+cek("72. Hapus akun dibatasi setelah 5 kali sandi salah", kode[:5] == [400] * 5 and kode[5] == 429, kode)
+
 bersihkan()
 sisa =db.ambil("SELECT COUNT(*) AS n FROM users WHERE email LIKE %s", ("%" + DOMAIN,), satu=True)["n"]
 print(f"\nAkun uji dibersihkan (sisa: {sisa}).")

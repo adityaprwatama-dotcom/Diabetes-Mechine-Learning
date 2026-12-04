@@ -172,7 +172,7 @@
 </aside></div>
 <div class="panel result" id="resultPanel" hidden></div></section>
 
-<section class="page" id="riwayat"><div class="intro"><p class="eyebrow">CATATAN PEMERIKSAAN</p><h1>Riwayat Pemeriksaan</h1><p id="historyIntro">Hasil pemeriksaan yang tersimpan di akun Anda.</p></div><article class="panel tren-panel" id="trenPanel" hidden><div class="panel-head"><div><h3>Tren skor risiko model</h3><p>Skor dari pemeriksaan ke pemeriksaan (maksimal 20 terakhir). Skor model bukan peluang pasti.</p></div><div class="tren-legenda" aria-hidden="true"><span><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.5" class="tren-titik-rendah"/></svg>Risiko rendah</span><span><svg viewBox="0 0 12 12"><path d="M6 .8 11.2 6 6 11.2.8 6z" class="tren-titik-tinggi"/></svg>Risiko tinggi</span></div></div><div class="tren-wadah" id="trenGrafik"></div></article><article class="panel"><div class="panel-head"><div><h3>Riwayat skrining</h3><p id="historyNote">Data disimpan di database HealthCheck dan terhubung dengan akun Anda.</p></div><button class="btn outline small" id="clearHistory">Hapus riwayat</button></div><div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Usia</th><th>Hasil</th><th>Skor model</th></tr></thead><tbody id="historyBody"><tr><td colspan="4" class="empty">Belum ada riwayat pemeriksaan.</td></tr></tbody></table></div></article></section>
+<section class="page" id="riwayat"><div class="intro"><p class="eyebrow">CATATAN PEMERIKSAAN</p><h1>Riwayat Pemeriksaan</h1><p id="historyIntro">Hasil pemeriksaan yang tersimpan di akun Anda.</p></div><article class="panel tren-panel" id="trenPanel" hidden><div class="panel-head"><div><h3>Tren skor risiko model</h3><p>Skor dari pemeriksaan ke pemeriksaan (maksimal 20 terakhir). Skor model bukan peluang pasti.</p></div><div class="tren-legenda" aria-hidden="true"><span><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.5" class="tren-titik-rendah"/></svg>Risiko rendah</span><span><svg viewBox="0 0 12 12"><path d="M6 .8 11.2 6 6 11.2.8 6z" class="tren-titik-tinggi"/></svg>Risiko tinggi</span></div></div><div class="tren-wadah" id="trenGrafik"></div></article><article class="panel"><div class="panel-head"><div><h3>Riwayat skrining</h3><p id="historyNote">Data disimpan di database HealthCheck dan terhubung dengan akun Anda.</p></div><button class="btn outline small" id="clearHistory">Hapus riwayat</button></div><div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Usia</th><th>Hasil</th><th>Skor model</th><th><span class="sr-only">Aksi</span></th></tr></thead><tbody id="historyBody"><tr><td colspan="5" class="empty">Belum ada riwayat pemeriksaan.</td></tr></tbody></table></div></article></section>
 
 <section class="page" id="edukasi"><div class="intro"><p class="eyebrow">KENALI & CEGAH</p><h1>Edukasi Kesehatan</h1><p>Informasi umum untuk membantu memahami diabetes dan kebiasaan hidup sehat. Klik kartu untuk membaca penjelasan lengkap.</p></div><div class="edu-grid">
 <article class="edu-card green" data-edu="kenali" role="button" tabindex="0" aria-expanded="false" aria-controls="eduDetail"><em class="edu-arrow" aria-hidden="true">→</em><span>♡</span><small>01 / KENALI</small><h3>Apa itu diabetes?</h3><p>Diabetes adalah kondisi ketika kadar glukosa dalam darah terlalu tinggi karena gangguan produksi atau kerja insulin.</p><b class="edu-more">Baca selengkapnya</b></article>
@@ -246,12 +246,12 @@
 </div></article>
 <div class="profile-grid prof-bottom">
 <article class="panel"><p class="eyebrow">BATASAN SISTEM</p><h3>Gunakan hasil dengan bijak</h3><ul class="prof-list"><li>HealthCheck <b>bukan alat diagnosis</b>. Skor model bukan peluang pasti seseorang menderita diabetes.</li><li>Model tidak memakai HbA1c dan hasil lab lain, sehingga ketepatannya terbatas.</li><li>Kadar gula darah yang diisi sangat memengaruhi hasil. Gunakan hasil pengukuran yang benar.</li><li>Untuk memastikan kondisi kesehatan, lakukan pemeriksaan laboratorium dan konsultasi dengan dokter.</li></ul></article>
-<article class="panel"><p class="eyebrow">PRIVASI DATA</p><h3>Data Anda tetap milik Anda</h3><ul class="prof-list"><li>Hasil pemeriksaan hanya disimpan bila Anda menyetujuinya saat mendaftar.</li><li>Riwayat tersimpan di akun Anda dan dapat dihapus kapan saja.</li><li>Kata sandi disimpan dalam bentuk hash (terenkripsi satu arah), bukan teks asli.</li><li>Website ini berjalan secara lokal untuk keperluan proyek, bukan layanan kesehatan resmi.</li></ul></article>
+<article class="panel"><p class="eyebrow">PRIVASI DATA</p><h3>Data Anda tetap milik Anda</h3><ul class="prof-list"><li>Hasil pemeriksaan hanya disimpan bila Anda menyetujuinya saat mendaftar.</li><li>Riwayat tersimpan di akun Anda. Anda dapat mengunduhnya (CSV), menghapusnya, atau menghapus akun beserta seluruh datanya dari halaman Akun.</li><li>Kata sandi disimpan dalam bentuk hash (terenkripsi satu arah), bukan teks asli.</li><li>Website ini berjalan secara lokal untuk keperluan proyek, bukan layanan kesehatan resmi.</li></ul></article>
 </div></section>
 
 <section class="page" id="akun"><div class="intro"><p class="eyebrow">AKUN PENGGUNA</p><h1 id="akunJudul">Akun saya</h1><p>Informasi akun yang sedang Anda pakai.</p></div>
 <div class="profile-grid" id="accountBox" hidden><article class="panel profile-card"><span class="profile-logo" id="akunAvatar">A</span><h2 id="akunNama">-</h2><p id="akunEmail">-</p><div class="meta"><span>Peran</span><b id="akunPeran">-</b><span>Riwayat</span><b>Tersimpan di database</b></div><div class="actions center"><a class="btn outline" href="#riwayat">Lihat riwayat</a><button class="btn primary" type="button" id="logoutBtn2">Keluar</button></div></article>
-<article class="panel"><p class="eyebrow">PRIVASI</p><h3>Data Anda</h3><p>Setiap hasil cek risiko disimpan di database bersama tanggal dan data isian. Anda dapat menghapus seluruh riwayat dari halaman Riwayat.</p></article>
+<article class="panel"><p class="eyebrow">PRIVASI</p><h3>Data Anda</h3><p>Setiap hasil cek risiko disimpan di database bersama tanggal dan data isian. Anda dapat menghapus seluruh riwayat dari halaman Riwayat, serta mengunduh data atau menghapus akun dari panel <b>Data saya</b> di bawah.</p></article>
 <article class="panel sandi-panel" id="sandiPanel"><p class="eyebrow">KEAMANAN</p><h3>Ganti kata sandi</h3>
 <div class="sandi-wajib" id="sandiWajib" role="alert" hidden><b>Anda masuk dengan kata sandi sementara dari admin.</b> Buat kata sandi baru dulu sebelum memakai fitur lain.</div>
 <form id="sandiForm" class="auth-form"><div class="fields one">
@@ -259,7 +259,17 @@
 <label>Kata sandi baru<input name="password_baru" type="password" autocomplete="new-password" minlength="8" maxlength="128" required><small>Minimal 8 karakter, berbeda dari sandi lama.</small></label>
 <label>Ulangi kata sandi baru<input name="password_baru2" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></label></div>
 <div class="actions"><button class="btn primary" type="submit" id="sandiBtn">Simpan kata sandi baru</button></div></form>
-<div class="error" id="sandiError" role="alert" hidden></div><div class="success" id="sandiInfo" role="status" hidden></div></article></div></section>
+<div class="error" id="sandiError" role="alert" hidden></div><div class="success" id="sandiInfo" role="status" hidden></div></article>
+<article class="panel data-panel" id="dataPanel"><p class="eyebrow">DATA SAYA</p><h3>Unduh atau hapus data Anda</h3>
+<p>Unduh seluruh riwayat pemeriksaan Anda sebagai file CSV (bisa dibuka di Excel). File hanya berisi data akun Anda sendiri.</p>
+<div class="actions"><button class="btn outline" type="button" id="unduhDataBtn">Unduh data saya (CSV)</button></div>
+<div class="zona-bahaya" id="hapusAkunZona"><h4>Hapus akun</h4><p>Akun dan <b>seluruh riwayat pemeriksaan</b> dihapus permanen dari database. Tindakan ini tidak dapat dibatalkan. Unduh data Anda dulu bila masih ingin menyimpannya.</p>
+<form id="hapusAkunForm" class="auth-form"><div class="fields one">
+<label>Kata sandi Anda<input name="password" type="password" autocomplete="current-password" required><small>Untuk memastikan yang menghapus benar-benar Anda.</small></label></div>
+<label class="cek-paham"><input type="checkbox" name="paham" required> Saya paham akun dan seluruh riwayat akan dihapus permanen.</label>
+<div class="actions"><button class="btn danger" type="submit" id="hapusAkunBtn">Hapus akun saya</button></div></form>
+<div class="error" id="hapusAkunError" role="alert" hidden></div></div>
+<p class="admin-note" id="hapusAkunAdmin" hidden>Akun admin tidak dapat dihapus dari website.</p></article></div></section>
 
 <section class="page" id="admin"><div class="intro"><p class="eyebrow">KHUSUS ADMIN</p><h1>Dasbor Admin</h1><p>Statistik pemeriksaan dan pengelolaan pengguna.</p></div>
 <div class="stats" id="adminStats">
@@ -275,5 +285,6 @@
 <div class="error" id="adminError" hidden></div></section>
 <footer>© 2026 HealthCheck <span>Proyek edukasi · Bukan alat diagnosis medis</span></footer>
 </main></div>
+<div class="lembar-cetak" id="lembarCetak"></div>
 <script src="js/config.js"></script><script src="js/questions.js"></script><script src="js/landing.js"></script><script src="js/app.js"></script><script src="js/asisten.js"></script><script src="js/maskot-dokter.js"></script>
 <script src="js/vendor/motion.js"></script><script src="js/animasi.js"></script></body></html>

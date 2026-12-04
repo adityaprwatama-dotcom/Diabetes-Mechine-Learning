@@ -25,7 +25,7 @@ Riwayat keputusan, metrik, desain Figma, dan daftar tugas: @docs/KONTEKS.md
 
 ## Teknologi
 - Frontend: HTML, CSS, JavaScript biasa (tanpa framework). Nama website: "HealthCheck" (sudah diputuskan). Tampilan: dasbor dengan menu samping, warna hijau, font DM Sans dan Manrope (Google Fonts).
-- Backend: Flask + flask-cors, port 8000. Endpoint `GET /health`, `POST /predict`; login/riwayat/admin di `auth.py` (`/auth/*`, `/riwayat`, `/admin/*`, termasuk `/admin/grafik`, `/admin/ekspor.csv`, `DELETE /admin/pengguna/<id>`); Tanya AI di `asisten.py` (`POST /asisten/chat`, Groq). Sesi cookie HttpOnly SameSite=Lax; CORS hanya untuk `CORS_ORIGINS` di `.env` (default 127.0.0.1:5500 dan localhost:5500).
+- Backend: Flask + flask-cors, port 8000. Endpoint `GET /health`, `POST /predict`; login/riwayat/admin di `auth.py` (`/auth/*` termasuk `DELETE /auth/akun` hapus akun sendiri, `/riwayat` dan `/riwayat/ekspor.csv` unduh data sendiri, `/admin/*`, termasuk `/admin/grafik`, `/admin/ekspor.csv`, `DELETE /admin/pengguna/<id>`); Tanya AI di `asisten.py` (`POST /asisten/chat`, Groq). Sesi cookie HttpOnly SameSite=Lax; CORS hanya untuk `CORS_ORIGINS` di `.env` (default 127.0.0.1:5500 dan localhost:5500).
 - Database: MySQL/MariaDB 10.4 dari XAMPP (`C:\xampp`), database `healthcheck` (tabel `users`, `riwayat`, lihat `schema.sql`), user MySQL `healthcheck` (bukan root). Karena wajib login, website TIDAK bisa dipakai bila MySQL mati (login dan cek risiko menjawab 503 dengan pesan jelas).
 - Model: scikit-learn Pipeline (OneHotEncoder + StandardScaler + LogisticRegression) disimpan sebagai `model_diabetes.pkl`; daftar fitur di `fitur.json`.
 - Live Server VS Code di port 5500.
@@ -52,7 +52,7 @@ buat_admin.py              membuat akun admin (kata sandi diketik tersembunyi)
 train_model_dpd.py         pelatihan model
 banding_model.py           perbandingan Logistic Regression dengan 5 algoritma lain (tidak menyimpan model)
 test_api.py                uji API prediksi (butuh MySQL; memakai akun uji sementara yang dihapus otomatis)
-test_auth.py               uji login/riwayat/admin/keamanan (61 pengecekan, butuh MySQL; akun uji @uji.healthcheck.local dihapus otomatis)
+test_auth.py               uji login/riwayat/admin/keamanan/data pribadi (72 pengecekan, butuh MySQL; akun uji @uji.healthcheck.local dihapus otomatis)
 test_asisten.py            uji Tanya AI (15 pengecekan; MySQL, login, dan Groq dipalsukan, tidak memakai kuota)
 docs/SRS_HealthCheck.docx  dokumen SRS (versi 1.3, 2026-11-24)
 requirements.txt           daftar library dengan versi terkunci

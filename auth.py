@@ -231,6 +231,55 @@ def hapus_riwayat_saya(u):
     return jsonify({"pesan": f"{n} riwayat dihapus.", "dihapus": n})
 
 
+# ------------------------------------------------------------------ kendali data pribadi (2026-12-01)
+KOLOM_CSV_SAYA = ["waktu", "gender", "age", "bmi", "blood_glucose_level", "hypertension",
+                  "heart_disease", "smoking_history", "skor", "label"]
+
+
+@bp.get("/riwayat/ekspor.csv")
+@wajib_login
+def ekspor_csv_saya(u):
+    """Unduh data saya: hanya riwayat milik akun yang sedang masuk."""
+    rows = db.ambil("SELECT waktu, input, skor, label FROM riwayat WHERE user_id=%s ORDER BY waktu DESC, id DESC", (u["id"],))
+    buf = io.StringIO()
+    tulis = csv.writer(buf, delimiter=";")
+    tulis.writerow(["nama", sel_aman(u["nama"])])
+    tulis.writerow(["email", sel_aman(u["email"])])
+    tulis.writerow([])
+    tulis.writerow(KOLOM_CSV_SAYA)
+    for r in rows:
+        x = json.loads(r["input"])
+        tulis.writerow([sel_aman(v) for v in [r["waktu"].strftime("%Y-%m-%d %H:%M"), x.get("gender"), x.get("age"), x.get("bmi"),
+                        x.get("blood_glucose_level"), x.get("hypertension"), x.get("heart_disease"),
+                        x.get("smoking_history"), float(r["skor"]), r["label"]]])
+    nama_file = f"data_saya_healthcheck_{datetime.date.today().isoformat()}.csv"
+    return Response("﻿" + buf.getvalue(), mimetype="text/csv; charset=utf-8",
+                    headers={"Content-Disposition": f'attachment; filename="{nama_file}"', "Cache-Control": "no-store"})
+
+
+@bp.delete("/auth/akun")
+@wajib_login
+def hapus_akun_saya(u):
+    """Hapus akun sendiri beserta seluruh riwayat (ON DELETE CASCADE). Wajib kata sandi. Admin tidak boleh (agar admin tidak habis)."""
+    if u["peran"] == "admin":
+        return galat("Akun admin tidak dapat dihapus dari website.", 403)
+    d = data_json()
+    kunci = f"hapus|{u['id']}"
+    gagal = [t for t in _gagal.get(kunci, []) if time.time() - t < JEDA_DETIK]
+    if len(gagal) >= MAKS_GAGAL:
+        return galat("Terlalu banyak percobaan gagal. Coba lagi 15 menit lagi.", 429)
+    if d.get("paham") is not True:
+        return galat("Centang pernyataan bahwa penghapusan tidak dapat dibatalkan.")
+    baris = db.ambil("SELECT password_hash FROM users WHERE id=%s", (u["id"],), satu=True)
+    if not baris or not check_password_hash(baris["password_hash"], str(d.get("password", ""))):
+        _gagal[kunci] = gagal + [time.time()]
+        return galat("Kata sandi salah. Akun tidak dihapus.")
+    db.ubah("DELETE FROM users WHERE id=%s", (u["id"],))
+    _gagal.pop(kunci, None)
+    session.clear()
+    return jsonify({"pesan": "Akun dan seluruh riwayat Anda sudah dihapus."})
+
+
 # ------------------------------------------------------------------ admin
 @bp.get("/admin/statistik")
 @wajib_admin

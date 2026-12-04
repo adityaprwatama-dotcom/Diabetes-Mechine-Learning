@@ -118,7 +118,7 @@
   const pill = label => `<span class="pill ${label === "Risiko tinggi" ? "high" : "low"}">${esc(label)}</span>`;
 
   // Tampilan kosong yang ramah: ikon, penjelasan, dan tombol menuju Cek Risiko.
-  const RIWAYAT_KOSONG = `<tr><td colspan="4" class="empty"><div class="kosong">
+  const RIWAYAT_KOSONG = `<tr><td colspan="5" class="empty"><div class="kosong">
     <span class="kosong-ikon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1"/><path d="M8.5 11h7M8.5 15h4.5"/></svg></span>
     <b>Belum ada riwayat pemeriksaan</b>
     <p>Setelah Anda melakukan Cek Risiko, hasilnya disimpan di database pada akun Anda dan tampil di sini.</p>
@@ -220,7 +220,7 @@
     riwayatTerakhir = baris;
     gambarTren();
     $("#historyBody").innerHTML = baris.length
-      ? baris.map(x => `<tr><td>${esc(x.date)}</td><td>${esc(x.age)} tahun</td><td>${pill(x.label)}</td><td>${Math.round(x.probability * 100)}%</td></tr>`).join("")
+      ? baris.map((x, i) => `<tr><td>${esc(x.date)}</td><td>${esc(x.age)} tahun</td><td>${pill(x.label)}</td><td>${Math.round(x.probability * 100)}%</td><td class="sel-aksi"><button type="button" class="btn outline small" data-cetak="${i}" aria-label="Cetak hasil pemeriksaan ${esc(x.date)}">${IKON_CETAK}Cetak</button></td></tr>`).join("")
       : RIWAYAT_KOSONG;
     $("#totalChecks").textContent = baris.length;
     isiProfil(baris[0]);
@@ -242,18 +242,69 @@
   async function muatRiwayat() {
     if (!akun || akun.wajib_ganti_sandi) return tampilkanRiwayat([]);
     // Kerangka hanya saat pertama kali dimuat setelah masuk (supaya tabel tidak berkedip saat dimuat ulang).
-    if (!riwayatDimuat) $("#historyBody").innerHTML = kerangka(4, 3);
+    if (!riwayatDimuat) $("#historyBody").innerHTML = kerangka(5, 3);
     try {
       const d = await panggil("/riwayat");
       riwayatDimuat = true;
       tampilkanRiwayat(d.riwayat.map(r => ({ date: r.waktu, age: r.input.age, label: r.label, probability: r.skor, input: r.input })));
     } catch (ex) {
-      $("#historyBody").innerHTML = `<tr><td colspan="4" class="empty">${esc(pesanKoneksi(ex))}</td></tr>`;
+      $("#historyBody").innerHTML = `<tr><td colspan="5" class="empty">${esc(pesanKoneksi(ex))}</td></tr>`;
       if (ex.status === 401) cekSesi();
     }
   }
 
-  $("#historyBody").addEventListener("click", e => { if (e.target.closest("[data-ke-cek]")) page("cek"); });
+  $("#historyBody").addEventListener("click", e => {
+    if (e.target.closest("[data-ke-cek]")) return page("cek");
+    const b = e.target.closest("[data-cetak]"), x = b && riwayatTerakhir[+b.dataset.cetak];
+    if (x) cetak({ waktu: x.date, input: x.input, skor: x.probability, label: x.label, dariRiwayat: true });
+  });
+
+  /* ---------- cetak / simpan PDF ("bawa ke dokter") ---------- */
+  // Lembar cetak diisi ke #lembarCetak lalu window.print(). Saat mencetak, CSS @media print hanya menampilkan lembar ini.
+  // Hanya tampilan: angka skor/label sama persis dengan dari API atau database.
+  const IKON_CETAK = '<svg class="ikon-cetak" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3.5h10V8"/><rect x="3.5" y="8" width="17" height="8.5" rx="2"/><path d="M7 14h10v6.5H7z"/></svg>';
+  const teksPilihan = (nama, nilai) => {
+    const o = [...$$(`#riskForm [name="${nama}"] option`)].find(x => x.value === String(nilai));
+    return o ? o.textContent : (nilai ?? "-");
+  };
+  // Desimal pakai titik, sama dengan tampilan website dan isian form (contoh 30.5).
+  const angka = (v, des = 1) => (v === undefined || v === null || v === "" || isNaN(+v) ? "-" : String(Math.round(+v * 10 ** des) / 10 ** des));
+  let hasilTerakhir = null;   // hasil Cek Risiko yang sedang tampil (untuk tombol cetak di kartu hasil)
+
+  function cetak({ waktu, input = {}, berat, tinggi, skor, label, faktor, rekomendasi, disclaimer, dariRiwayat }) {
+    const p = Math.max(0, Math.min(100, +skor * 100)), tinggiRisiko = label === "Risiko tinggi";
+    const ya = v => (+v === 1 ? "Ya" : +v === 0 ? "Tidak" : "-");
+    const baris = [
+      ["Jenis kelamin", teksPilihan("gender", input.gender)],
+      ["Usia", input.age != null ? `${angka(input.age, 0)} tahun` : "-"],
+      ...(berat ? [["Berat badan", `${angka(berat)} kg`]] : []),
+      ...(tinggi ? [["Tinggi badan", `${angka(tinggi)} cm`]] : []),
+      ["Indeks Massa Tubuh (BMI)", angka(input.bmi)],
+      ["Kadar gula darah", input.blood_glucose_level != null ? `${angka(input.blood_glucose_level)} mg/dL` : "-"],
+      ["Riwayat hipertensi", ya(input.hypertension)],
+      ["Riwayat penyakit jantung", ya(input.heart_disease)],
+      ["Riwayat merokok", teksPilihan("smoking_history", input.smoking_history)],
+    ];
+    const daftar = (judul, isi, tag) => isi?.length ? `<section><h3>${judul}</h3><${tag}>${isi.map(t => `<li>${esc(t)}</li>`).join("")}</${tag}></section>` : "";
+    const dicetak = new Date().toLocaleString("id-ID", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" });
+    $("#lembarCetak").innerHTML = `
+      <header><div class="lc-merek"><span>✚</span><div><b>HealthCheck</b><small>Hasil skrining awal risiko diabetes</small></div></div>
+        <div class="lc-meta"><span>Nama</span><b>${esc(akun?.nama || "-")}</b><span>Waktu pemeriksaan</span><b>${esc(waktu)}</b></div></header>
+      <section class="lc-hasil ${tinggiRisiko ? "tinggi" : "rendah"}"><div><small>Hasil</small><b>${esc(label)}</b></div>
+        <div><small>Skor risiko model</small><b>${p.toFixed(1)}%</b></div></section>
+      <p class="lc-kecil">Skor risiko model bukan peluang pasti seseorang menderita diabetes.</p>
+      <section><h3>Data yang diisi</h3><table>${baris.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join("")}</table></section>
+      ${daftar("Faktor yang paling menaikkan skor", (faktor || []).map(f => f.teks), "ol")}
+      ${daftar("Rekomendasi umum", rekomendasi, "ul")}
+      ${dariRiwayat ? '<p class="lc-kecil">Dicetak dari Riwayat. Faktor dan rekomendasi hanya tersedia pada cetakan langsung setelah pemeriksaan, karena yang disimpan di database hanya data isian, skor, dan hasil.</p>' : ""}
+      <div class="lc-disclaimer"><b>Bukan diagnosis.</b> ${esc(disclaimer || "Hasil ini merupakan skrining awal, bukan diagnosis medis. Konsultasikan dengan dokter dan lakukan pemeriksaan laboratorium untuk memastikan.")}</div>
+      <footer>Dicetak dari HealthCheck pada ${esc(dicetak)} · Proyek edukasi (Projek Akhir III), bukan layanan kesehatan resmi.</footer>`;
+    const judulLama = document.title;
+    document.title = `HealthCheck_hasil_${String(waktu).slice(0, 10).replace(/[^0-9-]/g, "") || "cek"}`;   // nama file PDF bawaan
+    document.body.classList.add("mencetak");   // aturan @media print hanya berlaku saat tombol Cetak dipakai (bukan Ctrl+P biasa)
+    addEventListener("afterprint", () => { document.title = judulLama; document.body.classList.remove("mencetak"); }, { once: true });
+    window.print();
+  }
 
   $("#clearHistory").addEventListener("click", async () => {
     if (!confirm("Hapus seluruh riwayat pemeriksaan di akun Anda (database)?")) return;
@@ -298,6 +349,10 @@
     btn.disabled = true; btn.textContent = "Memproses data..."; btn.classList.add("memuat");
     try {
       const out = await panggil("/predict", { method: "POST", body: data });
+      const t = new Date(), dua = v => String(v).padStart(2, "0");
+      hasilTerakhir = { waktu: `${t.getFullYear()}-${dua(t.getMonth() + 1)}-${dua(t.getDate())} ${dua(t.getHours())}:${dua(t.getMinutes())}`,
+        input: data, berat: +$("#weight").value, tinggi: +$("#height").value, skor: out.probability, label: out.label,
+        faktor: out.faktor, rekomendasi: out.rekomendasi, disclaimer: out.disclaimer };
       showResult(out);
       if (out.tersimpan) toast("Hasil disimpan ke riwayat akun Anda (database).");
       muatRiwayat();
@@ -345,8 +400,9 @@
       : '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.7 2.7L16 9.7"/></svg>';
     const kelas = high ? "high" : "low";
     el.hidden = false;
-    el.innerHTML = `<div class="result-top"><span class="result-badge ${kelas}">${ikon}</span><div><p class="eyebrow">HASIL SKRINING AWAL</p><h3>${esc(r.label)}</h3><p>Skor keluaran model: ${p.toFixed(1)}%</p></div></div><div class="scorebar ${kelas}"><div class="scorefill" style="width:${p}%"></div></div><div class="scorecaption"><span>Skor model</span><b class="skor-angka ${kelas}">${p.toFixed(1)}%</b></div>${detail(r)}<p class="save-note" id="saveNote">${esc(simpan)}</p><div class="result-note">${esc(r.disclaimer || "Hasil ini merupakan skrining awal, bukan diagnosis medis. Konsultasikan dengan dokter.")}</div><div class="actions"><button class="btn primary" id="seeHistory">Lihat riwayat →</button><button class="btn outline" id="newCheck">Cek kembali</button></div>`;
+    el.innerHTML = `<div class="result-top"><span class="result-badge ${kelas}">${ikon}</span><div><p class="eyebrow">HASIL SKRINING AWAL</p><h3>${esc(r.label)}</h3><p>Skor keluaran model: ${p.toFixed(1)}%</p></div></div><div class="scorebar ${kelas}"><div class="scorefill" style="width:${p}%"></div></div><div class="scorecaption"><span>Skor model</span><b class="skor-angka ${kelas}">${p.toFixed(1)}%</b></div>${detail(r)}<p class="save-note" id="saveNote">${esc(simpan)}</p><div class="result-note">${esc(r.disclaimer || "Hasil ini merupakan skrining awal, bukan diagnosis medis. Konsultasikan dengan dokter.")}</div><div class="actions"><button class="btn primary" id="seeHistory">Lihat riwayat →</button><button class="btn outline" type="button" id="cetakHasil">${IKON_CETAK}Cetak / simpan PDF</button><button class="btn outline" id="newCheck">Cek kembali</button></div>`;
     hitungNaik(el.querySelector(".skor-angka"), p);
+    $("#cetakHasil").onclick = () => { if (hasilTerakhir) cetak(hasilTerakhir); };
     $("#seeHistory").onclick = () => page("riwayat");
     $("#newCheck").onclick = () => { $("#riskForm").reset(); el.hidden = true; page("cek"); };
   }
@@ -369,6 +425,7 @@
       $("#akunEmail").textContent = $("#profEmail").textContent = akun.email;
       $("#sidePeran").textContent = $("#akunPeran").textContent = $("#profPeran").textContent = admin ? "Admin" : "Pengguna";
       $("#sandiWajib").hidden = !akun.wajib_ganti_sandi;
+      $("#hapusAkunZona").hidden = admin; $("#hapusAkunAdmin").hidden = !admin;   // admin tidak bisa menghapus akunnya dari website
       $("#sandiPanel").classList.toggle("wajib", !!akun.wajib_ganti_sandi);
       $("#sandiLamaHint").textContent = akun.wajib_ganti_sandi ? "Isi dengan kata sandi sementara dari admin." : "Kata sandi yang Anda pakai untuk masuk.";
     }
@@ -385,6 +442,7 @@
     semuaPengguna = []; $("#cariPengguna").value = ""; $("#cariInfo").textContent = "";
     $("#chartHarian").innerHTML = ""; $("#chartRasio").innerHTML = "";
     $("#sandiForm").reset(); sandiPesan("", ""); tutupSandiSementara();
+    hasilTerakhir = null; $("#lembarCetak").innerHTML = ""; $("#hapusAkunForm").reset(); $("#hapusAkunError").hidden = true;
     $("#lupaNote").hidden = true; $("#lupaBtn").setAttribute("aria-expanded", "false");
     history.replaceState(null, "", location.pathname + location.search);
   }
@@ -482,6 +540,44 @@
   }
   $("#logoutBtn").addEventListener("click", keluar);
   $("#logoutBtn2").addEventListener("click", keluar);
+
+  /* ---------- data saya: unduh CSV & hapus akun sendiri (halaman Akun) ---------- */
+  $("#unduhDataBtn").addEventListener("click", async () => {
+    const btn = $("#unduhDataBtn"), teks = btn.textContent;
+    btn.disabled = true; btn.textContent = "Menyiapkan..."; btn.classList.add("memuat");
+    try {
+      const r = await fetch(API + "/riwayat/ekspor.csv", { credentials: "include" });
+      if (!r.ok) { let d = {}; try { d = await r.json(); } catch { /* kosong */ } throw Object.assign(new Error(d.error || "Gagal mengunduh data."), { status: r.status }); }
+      const url = URL.createObjectURL(await r.blob()), a = document.createElement("a");
+      a.href = url; a.download = `data_saya_healthcheck_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      toast("File CSV data Anda sedang diunduh.");
+    } catch (ex) {
+      toast(pesanKoneksi(ex), "galat");
+      if (ex.status === 401) cekSesi();
+    } finally {
+      btn.disabled = false; btn.textContent = teks; btn.classList.remove("memuat");
+    }
+  });
+
+  $("#hapusAkunForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const form = e.currentTarget, f = new FormData(form), btn = $("#hapusAkunBtn"), err = $("#hapusAkunError");
+    err.hidden = true;
+    if (!confirm("Hapus akun dan SELURUH riwayat Anda secara permanen? Tindakan ini tidak dapat dibatalkan.")) return;
+    btn.disabled = true; btn.textContent = "Menghapus..."; btn.classList.add("memuat");
+    try {
+      const d = await panggil("/auth/akun", { method: "DELETE", body: { password: f.get("password"), paham: f.get("paham") === "on" } });
+      akun = null; tampilkanAkun(); window.scrollTo(0, 0);
+      toast(d.pesan || "Akun Anda sudah dihapus.");
+    } catch (ex) {
+      err.textContent = pesanKoneksi(ex); err.hidden = false;
+      if (ex.status === 401) cekSesi();
+    } finally {
+      btn.disabled = false; btn.textContent = "Hapus akun saya"; btn.classList.remove("memuat");
+    }
+  });
 
   /* ---------- dasbor admin ---------- */
   const adminError = t => { $("#adminError").textContent = t; $("#adminError").hidden = !t; };
