@@ -518,3 +518,44 @@ tbody tr.kerangka-baris:hover{background:none}
 @media(max-width:740px){.topbar .mobile-menu{height:38px;padding:0 13px 0 10px}.crumb{margin-left:10px}}
 @media(max-width:380px){.topbar .mobile-menu span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.topbar .mobile-menu{padding:0 10px}}
 @media(prefers-reduced-motion:reduce){.sidebar,.sidebar.open,.sidebar-latar,.sidebar-latar.tampil{transition:none}}
+
+/* ===== Latar bergerak (2026-12-04) =====
+   Hiasan di belakang halaman setelah login: gumpalan gradasi lembut yang melayang, garis detak jantung (EKG)
+   yang melintas, dan ikon kesehatan transparan (tetes gula darah, hati, plus, daun, apel) yang naik pelan.
+   Hanya transform/opacity (ringan). Kartu tetap putih sehingga teks tidak terganggu. Diam bila "kurangi gerakan",
+   tidak ikut tercetak. Landing page dan layar Masuk punya latarnya sendiri. */
+.shell{position:relative;isolation:isolate}
+.latar-gerak{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:linear-gradient(160deg,#f1faf5 0%,#eaf6f0 45%,#f4f8ef 100%)}
+.lg-blob{position:absolute;border-radius:50%;filter:blur(46px);opacity:.75;will-change:transform}
+.lg-blob.b1{width:58vmax;height:58vmax;left:-16vmax;top:-22vmax;background:radial-gradient(closest-side,#bfe9d6,transparent);animation:lgArusA 26s ease-in-out infinite alternate}
+.lg-blob.b2{width:64vmax;height:64vmax;right:-22vmax;bottom:-28vmax;background:radial-gradient(closest-side,#a8dcc6,transparent);animation:lgArusB 32s ease-in-out infinite alternate}
+.lg-blob.b3{width:40vmax;height:40vmax;right:6vmax;top:-14vmax;background:radial-gradient(closest-side,#fff0c2,transparent);opacity:.7;animation:lgArusC 22s ease-in-out infinite alternate}
+.lg-blob.b4{width:36vmax;height:36vmax;left:22vmax;bottom:-12vmax;background:radial-gradient(closest-side,#d3f0e6,transparent);animation:lgArusA 29s ease-in-out -8s infinite alternate-reverse}
+@keyframes lgArusA{to{transform:translate3d(9vmax,7vmax,0) scale(1.1)}}
+@keyframes lgArusB{to{transform:translate3d(-8vmax,-6vmax,0) scale(1.12)}}
+@keyframes lgArusC{to{transform:translate3d(-7vmax,8vmax,0) scale(.9)}}
+/* garis detak jantung */
+.lg-ekg{position:absolute;left:0;top:58%;width:100%;height:120px;overflow:visible}
+.lg-ekg path{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.lg-ekg .dasar{stroke:#087f69;stroke-width:1.5;opacity:.08}
+.lg-ekg .nadi{stroke:#087f69;stroke-width:2.5;opacity:.28;stroke-dasharray:.16 .84;stroke-dashoffset:1;animation:lgNadi 7s linear infinite;filter:drop-shadow(0 0 6px rgba(8,127,105,.45))}
+@keyframes lgNadi{to{stroke-dashoffset:0}}
+/* ikon kesehatan yang melayang naik */
+.lg-ikon{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);opacity:var(--o);color:#087f69;will-change:transform;
+  animation:lgNaik var(--t) linear var(--d) infinite}
+.lg-ikon svg{display:block;width:100%;height:100%;fill:currentColor}
+.lg-ikon:nth-of-type(4n+2){color:#d69b24}.lg-ikon:nth-of-type(4n+3){color:#2a9d84}.lg-ikon:nth-of-type(4n){color:#e08a3c}
+@keyframes lgNaik{
+  from{transform:translate3d(0,calc(110vh - var(--y)),0) rotate(0)}
+  50%{transform:translate3d(2.5vw,calc(45vh - var(--y)),0) rotate(calc(var(--r) / 2))}
+  to{transform:translate3d(-1.5vw,calc(-20vh - var(--y)),0) rotate(var(--r))}}
+@media(max-width:740px){
+  .lg-ikon:nth-of-type(n+7){display:none}
+  .lg-blob{filter:blur(36px)}
+  .lg-ekg{top:66%;height:90px}
+}
+@media(prefers-reduced-motion:reduce){
+  .lg-blob,.lg-ikon,.lg-ekg .nadi{animation:none!important}
+  .lg-ekg .nadi{stroke-dasharray:none;opacity:.12}
+}
+@media print{.latar-gerak{display:none!important}}
