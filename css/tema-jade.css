@@ -100,3 +100,111 @@
   .jb-putar,.jb-progres .isi{transition:none}
 }
 @media print{.jb-aurora{display:none}}
+
+/* ===== Beranda panjang (2026-12-04): 6 bagian penjelasan =====
+   Bagian 01-05 = "tumpukan kartu" (gaya Project Deck/scroll-stacking-cards, ditulis ulang tanpa React):
+   tiap kartu menempel (sticky) lalu kartu berikutnya naik menutupinya; js/tema-jade.js memberi miring/blur/redup.
+   Foto asli dari Unsplash (lisensi Unsplash). Efek tumpuk hanya bila <html>.jb-gerak dan layar cukup besar. */
+.bp-gulir{position:fixed;left:0;right:0;top:0;height:3px;z-index:35;pointer-events:none}
+.bp-gulir i{display:block;height:100%;background:linear-gradient(90deg,var(--g),var(--jb-nyala),#f4b72a);transform-origin:left;transform:scaleX(var(--gulir,0))}
+#beranda:not(.active) .bp-gulir{display:none}
+
+.bp-bagian{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center;margin:64px 0;padding:34px;border-radius:24px;
+  background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.8);box-shadow:0 24px 50px -36px rgba(23,77,60,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.bp-teks h2{font:800 clamp(24px,2.6vw,32px)/1.15 Manrope;letter-spacing:-.025em;color:var(--ink);margin:8px 0 14px}
+.bp-teks p{font-size:15px;line-height:1.75;color:#3f5a53;margin:0 0 12px;max-width:52ch}
+.bp-teks b{color:var(--gd)}
+.bp-teks .bp-kecil{font-size:13px;color:var(--muted)}
+.bp-teks .btn{margin-top:8px}
+
+/* ---------- kartu ---------- */
+.bp-dek{--kartu:#fbfdfc;position:relative;margin:56px 0 0}
+.bp-kartu{display:block;margin:0 0 28px;padding:0;background:none;border:0;box-shadow:none;border-radius:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+.bp-kartu-isi{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:36px;align-items:stretch;padding:28px;border-radius:28px;
+  background:var(--kartu);border:1px solid var(--line);box-shadow:0 46px 80px -46px rgba(10,48,38,.55),0 2px 0 rgba(255,255,255,.9) inset;transform-origin:50% 0}
+.bp-kartu.bp-balik .bp-teks{order:2}
+.bp-kartu .bp-teks{align-self:center;padding:6px 0}
+.bp-redup{position:absolute;inset:0;border-radius:inherit;background:#0a2a22;opacity:0;pointer-events:none}
+
+.bp-foto{position:relative;margin:0;min-height:340px;border-radius:20px;overflow:hidden;background:#dfeee7}
+.bp-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bp-foto figcaption{position:absolute;left:14px;top:12px;padding:4px 9px;border-radius:99px;background:rgba(0,0,0,.35);color:#fff;font-size:11px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+/* tombol di pojok yang "dipotong" dari foto (cut-out corner) */
+.bp-kunjung{position:absolute;right:0;bottom:0;z-index:1;display:flex;align-items:center;gap:16px;padding:12px 6px 6px 20px;border-top-left-radius:20px;background:var(--kartu);color:var(--ink);text-decoration:none}
+.bp-kunjung::before,.bp-kunjung::after{content:"";position:absolute;width:20px;height:20px;background:radial-gradient(circle at 0 0,transparent 19.5px,var(--kartu) 20px)}
+.bp-kunjung::before{right:0;bottom:100%}
+.bp-kunjung::after{right:100%;bottom:0}
+.bp-kunjung span{display:flex;flex-direction:column;line-height:1.2}
+.bp-kunjung b{font:800 17px Manrope;letter-spacing:-.015em}
+.bp-kunjung small{font-size:13px;color:var(--muted)}
+.bp-kunjung i{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--g);color:#fff;transition:transform .2s ease-out}
+.bp-kunjung i svg{width:22px;height:22px}
+.bp-kunjung:hover i,.bp-kunjung:focus-visible i{transform:rotate(45deg)}
+.bp-kunjung:active i{transform:scale(.9)}
+.bp-kunjung:hover small,.bp-kunjung:focus-visible small{text-decoration:underline;text-underline-offset:3px}
+.bp-kunjung:focus-visible{outline:none}
+.bp-kunjung:focus-visible i{outline:2px solid var(--g);outline-offset:3px}
+
+/* isi teks kartu 02, 03, 05 */
+.bp-tanda{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.bp-tanda li{display:flex;align-items:center;gap:8px;padding:7px 13px 7px 8px;border-radius:999px;background:#fff;border:1px solid var(--line);box-shadow:0 6px 14px -12px rgba(23,77,60,.6)}
+.bp-tanda svg{width:26px;height:26px;flex:none}
+.bp-tanda b{font:700 13px "DM Sans",sans-serif;color:var(--ink)}
+.bp-data{list-style:none;margin:4px 0 12px;padding:0;display:flex;flex-wrap:wrap;gap:7px}
+.bp-data li{padding:6px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font:700 13px "DM Sans",sans-serif;color:var(--gd)}
+.bp-data li::before{content:"";display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;background:var(--jb-nyala)}
+.bp-kebiasaan{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bp-kebiasaan li{display:grid;gap:3px;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--jb-nyala)}
+.bp-kebiasaan b{font:800 14.5px Manrope;color:var(--ink)}
+.bp-kebiasaan span{font-size:12.5px;line-height:1.55;color:#3f5a53}
+
+/* 06 penutup */
+.bp-penutup{grid-template-columns:260px minmax(0,1fr);background:linear-gradient(135deg,rgba(231,247,240,.9),rgba(255,246,221,.85))}
+.bp-dokter-wadah{position:relative;height:280px}
+.bp-dokter-wadah .dokter{left:calc(50% - 110px);bottom:-10px;width:220px;height:264px}
+.bp-tombol{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 14px}
+.bp-sumber{font-size:12.5px!important;color:var(--muted)!important}
+
+/* ---------- tumpukan kartu (layar lebar & cukup tinggi) ---------- */
+@media(min-width:901px) and (min-height:620px){
+  .jb-gerak .bp-kartu{position:sticky;top:calc(24px + var(--k) * 12px);margin-bottom:34vh}
+  .jb-gerak .bp-kartu:last-child{margin-bottom:0}
+  .jb-gerak .bp-kartu-isi{min-height:min(580px,calc(100svh - 120px));will-change:transform,filter}
+}
+/* ---------- tanpa tumpukan: kartu muncul biasa saat terlihat ---------- */
+@media(max-width:900px),(max-height:619px){
+  .jb-gerak .bp-kartu .bp-kartu-isi{opacity:0;transform:translateY(40px) scale(.98);filter:blur(6px);transition:opacity .8s,transform .9s cubic-bezier(.16,1,.3,1),filter .8s}
+  .jb-gerak .bp-kartu.jb-tampil .bp-kartu-isi{opacity:1;transform:none;filter:none}
+}
+
+/* ---------- animasi kecil (hanya .jb-gerak) ---------- */
+.jb-gerak .bp-bagian:not(.bp-kartu){opacity:0;transform:translateY(40px) scale(.98);filter:blur(6px);transition:opacity .8s,transform .9s cubic-bezier(.16,1,.3,1),filter .8s}
+.jb-gerak .bp-bagian:not(.bp-kartu).jb-tampil{opacity:1;transform:none;filter:none}
+.jb-gerak .bp-tanda li,.jb-gerak .bp-data li,.jb-gerak .bp-kebiasaan li{opacity:0;transform:translateY(12px);transition:opacity .45s,transform .5s cubic-bezier(.16,1,.3,1);transition-delay:calc(.2s + var(--i) * .08s)}
+.jb-gerak .jb-tampil .bp-tanda li,.jb-gerak .jb-tampil .bp-data li,.jb-gerak .jb-tampil .bp-kebiasaan li{opacity:1;transform:none}
+.jb-gerak .jb-tampil .bp-tanda .isi{animation:bpBaterai 2.4s steps(1) infinite}
+@keyframes bpBaterai{50%{opacity:.2}}
+.jb-gerak .jb-tampil .bp-tanda .pupil{animation:bpKabur 3s ease-in-out infinite}
+@keyframes bpKabur{50%{filter:blur(2.5px)}}
+.jb-gerak .bp-foto img{transform:scale(1.06);transition:transform 1.6s cubic-bezier(.16,1,.3,1)}
+.jb-gerak .jb-tampil .bp-foto img{transform:none}
+.jb-gerak .bp-dokter-wadah{opacity:0;transform:translateY(30px);transition:opacity .6s .2s,transform .8s cubic-bezier(.3,1.4,.5,1) .2s}
+.jb-gerak .jb-tampil .bp-dokter-wadah{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .bp-bagian,.bp-penutup{grid-template-columns:1fr;gap:24px;padding:24px;margin:40px 0}
+  .bp-kartu{padding:0;margin:0 0 22px}
+  .bp-kartu-isi{grid-template-columns:1fr;gap:20px;padding:16px 16px 22px}
+  .bp-kartu .bp-foto,.bp-kartu.bp-balik .bp-foto{order:-1;min-height:0;aspect-ratio:4/3}
+  .bp-kartu.bp-balik .bp-teks{order:0}
+  .bp-dokter-wadah{height:230px}
+  .bp-dokter-wadah .dokter{left:calc(50% - 90px);width:180px;height:216px}
+}
+@media(max-width:560px){
+  .bp-kebiasaan{grid-template-columns:1fr}
+  .bp-kunjung{gap:12px;padding:10px 5px 5px 16px}
+  .bp-kunjung b{font-size:15px}.bp-kunjung small{font-size:12px}
+  .bp-kunjung i{width:42px;height:42px}
+}
+@media(prefers-reduced-motion:reduce){.bp-gulir{display:none}}
+@media print{.bp-bagian,.bp-gulir{display:none}}

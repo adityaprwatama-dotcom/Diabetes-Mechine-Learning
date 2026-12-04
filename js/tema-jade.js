@@ -104,6 +104,63 @@
     else if (!e.target.offsetParent) e.target.classList.remove("jb-tampil");   // halaman disembunyikan: diulang saat dibuka lagi
   }), { threshold: 0.25 });
   $$(".shell #beranda .stats article, .shell .jb-langkah").forEach(el => pengamatTampil.observe(el));
+  // Beranda panjang: tiap bagian (dan ilustrasinya) mulai bergerak saat 20% bagiannya terlihat.
+  const pengamatBagian = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add("jb-tampil");
+    else if (!e.target.offsetParent) e.target.classList.remove("jb-tampil");
+  }), { threshold: 0.2 });
+  $$(".shell .bp-bagian").forEach(el => pengamatBagian.observe(el));
+
+  /* ---------- Tumpukan kartu Beranda 01-05 (gaya "Project Deck", tanpa React) ----------
+     Kartu menempel lewat CSS sticky. Di sini hanya hiasan: kartu yang baru datang miring ke depan dan buram,
+     lalu tegak dan tajam saat mendarat; kartu di bawahnya sedikit mengecil, terangkat, dan meredup. */
+  const kartu = $$(".shell .bp-kartu");
+  if (kartu.length && !kurang) {
+    const isi = kartu.map(k => k.querySelector(".bp-kartu-isi"));
+    const redup = kartu.map(k => k.querySelector(".bp-redup"));
+    const halus = t => 1 - Math.pow(1 - t, 3);
+    let raf = 0;
+    const bersih = () => isi.forEach((el, i) => { el.style.transform = el.style.filter = ""; redup[i].style.opacity = ""; });
+    const gambar = () => {
+      raf = 0;
+      if (!kartu[0].offsetParent || getComputedStyle(kartu[0]).position !== "sticky") { bersih(); return; }
+      const datang = kartu.map(k => {
+        const atas = parseFloat(getComputedStyle(k).top) || 0;
+        const jarak = k.getBoundingClientRect().top - atas;
+        return halus(Math.min(1, Math.max(0, 1 - jarak / (innerHeight * 0.75))));
+      });
+      datang.forEach((a, i) => {
+        let tertutup = 0;
+        for (let j = i + 1; j < datang.length; j++) tertutup += datang[j];
+        tertutup = Math.min(3, tertutup);
+        const rx = -(1 - a) * 24 + tertutup * 3, sk = 0.9 + 0.1 * a - tertutup * 0.04, ty = -tertutup * 10;
+        isi[i].style.transform = `perspective(1800px) translateY(${ty.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) scale(${sk.toFixed(4)})`;
+        const blur = Math.pow(1 - a, 2) * 10 + tertutup * 1.1;
+        isi[i].style.filter = blur > 0.05 ? `blur(${blur.toFixed(2)}px)` : "";
+        redup[i].style.opacity = (tertutup * 0.14).toFixed(3);
+      });
+    };
+    const jadwalKartu = () => { if (!raf) raf = requestAnimationFrame(gambar); };
+    addEventListener("scroll", jadwalKartu, { passive: true });
+    addEventListener("resize", jadwalKartu);
+    new MutationObserver(jadwalKartu).observe($("#beranda"), { attributes: true, attributeFilter: ["class"] });
+    jadwalKartu();
+  }
+
+  /* ---------- Garis kemajuan scroll di Beranda ---------- */
+  const gulir = $(".bp-gulir");
+  if (gulir && !kurang) {
+    let raf = 0;
+    const ukur = () => {
+      raf = 0;
+      if (!gulir.offsetParent && getComputedStyle(gulir).display === "none") return;
+      const maks = document.documentElement.scrollHeight - innerHeight;
+      gulir.style.setProperty("--gulir", maks > 0 ? Math.min(1, scrollY / maks).toFixed(4) : 0);
+    };
+    addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(ukur); }, { passive: true });
+    addEventListener("resize", () => { if (!raf) raf = requestAnimationFrame(ukur); });
+    ukur();
+  }
 
   /* ---------- 5. Angka "Total pemeriksaan" menghitung naik ---------- */
   const total = $("#totalChecks");
