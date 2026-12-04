@@ -1,0 +1,102 @@
+/* Tema "Jade Bloom" (2026-12-04) untuk halaman SETELAH login (Beranda dan halaman fitur).
+   Referensi gaya dari 21st.dev, ditulis ulang dengan CSS/JS biasa (tanpa React/Tailwind/npm):
+   - Jade Sky + Aurora Bubbles  -> cahaya hijau-mint-krem melayang di dalam hero Beranda
+   - Text Rotate                -> kata terakhir judul hero berganti bergantian
+   - Parallax (hero 3D)         -> maskot, alat ukur, dan hiasan bergeser mengikuti kursor
+   - Interactive Bento Grid     -> pinggiran kartu putih menyala di dekat kursor
+   - Stats cards (circular)     -> cincin yang tergambar di ikon kartu statistik Beranda
+   - Welcome Screen             -> langkah bernomor muncul bergantian dengan garis penghubung
+   - Shimmering Text            -> kilau per huruf di label hero dan tulisan "menyiapkan jawaban" Tanya AI
+   Landing page (#landing) dan layar Masuk (#gate) TIDAK disentuh: semua aturan di bawah dibatasi ".shell".
+   Gerakan hanya aktif bila <html> punya kelas "jb-gerak" (diberi js/tema-jade.js saat "kurangi gerakan" mati). */
+.shell{--jb-1:#EEF6E3;--jb-2:#B7D98E;--jb-3:#7FBF9A;--jb-4:#CFE9F0;--jb-nyala:#2fbf8f}
+
+/* ---------- 1. Aurora di dalam hero ---------- */
+.shell .hero .jb-aurora{position:absolute;inset:0;z-index:0;overflow:hidden;border-radius:inherit;pointer-events:none}
+.jb-aurora i{position:absolute;aspect-ratio:1;border-radius:50%;filter:blur(40px);mix-blend-mode:screen;opacity:.4}
+.jb-aurora i:nth-child(1){width:62%;left:-14%;top:-48%;background:radial-gradient(closest-side,var(--jb-2),transparent)}
+.jb-aurora i:nth-child(2){width:58%;right:-12%;bottom:-52%;background:radial-gradient(closest-side,var(--jb-4),transparent)}
+.jb-aurora i:nth-child(3){width:42%;left:34%;top:14%;background:radial-gradient(closest-side,var(--jb-3),transparent);opacity:.32}
+.jb-gerak .jb-aurora i{will-change:transform}
+.jb-gerak .jb-aurora i:nth-child(1){animation:jbAurA 16s ease-in-out infinite alternate}
+.jb-gerak .jb-aurora i:nth-child(2){animation:jbAurB 19s ease-in-out infinite alternate}
+.jb-gerak .jb-aurora i:nth-child(3){animation:jbAurC 12s ease-in-out infinite alternate}
+@keyframes jbAurA{to{transform:translate3d(22%,26%,0) scale(1.15)}}
+@keyframes jbAurB{to{transform:translate3d(-24%,-20%,0) scale(1.1)}}
+@keyframes jbAurC{to{transform:translate3d(-30%,18%,0) scale(.85)}}
+
+/* ---------- 2. Kata yang berganti (Text Rotate) ---------- */
+.jb-putar{position:relative;display:inline-block;vertical-align:bottom;white-space:nowrap;overflow:hidden;padding:0 .04em .1em;margin:0 -.04em -.1em;
+  background:linear-gradient(transparent 72%,rgba(186,241,217,.22) 0);border-radius:4px;transition:width .55s cubic-bezier(.16,1,.3,1)}
+.jb-kata{display:inline-block;white-space:pre}
+.jb-kata.keluar{position:absolute;left:.04em;top:0}
+.jb-kata .h{display:inline-block}
+.jb-kata.masuk .h{animation:jbHurufMasuk .6s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(var(--j,0) * .028s)}
+.jb-kata.keluar .h{animation:jbHurufKeluar .38s cubic-bezier(.7,0,.84,0) forwards;animation-delay:calc(var(--j,0) * .018s)}
+@keyframes jbHurufMasuk{from{transform:translateY(110%);opacity:0}}
+@keyframes jbHurufKeluar{to{transform:translateY(-110%);opacity:0}}
+
+/* ---------- 3. Lapisan parallax di hero ---------- */
+.shell .hero-visual .jb-lapis{position:absolute;inset:0;pointer-events:none;
+  transform:translate3d(calc(var(--px,0) * var(--dalam,1) * 1px),calc(var(--py,0) * var(--dalam,1) * 1px),0)}
+.shell .hero-visual .jb-lapis>*{pointer-events:auto}
+
+/* ---------- 4. Pinggiran kartu menyala mengikuti kursor (Interactive Bento Grid) ---------- */
+.shell .jb-sorot{border-color:transparent!important;
+  background:
+    radial-gradient(300px circle at var(--mx,-999px) var(--my,-999px),rgba(183,217,142,.16),transparent 62%) padding-box,
+    linear-gradient(#fff,#fff) padding-box,
+    radial-gradient(220px circle at var(--mx,-999px) var(--my,-999px),var(--jb-nyala),var(--line) 72%) border-box!important}
+
+/* ---------- 5. Cincin di ikon kartu statistik Beranda (Stats cards circular) ---------- */
+@property --jbSudut{syntax:"<angle>";inherits:false;initial-value:0deg}
+.shell #beranda .stats .stat-icon{position:relative}
+.shell #beranda .stats .stat-icon::after{content:"";position:absolute;inset:-5px;border-radius:15px;padding:2px;
+  background:conic-gradient(from -90deg,var(--g) var(--jbSudut),transparent 0);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);--jbSudut:360deg;opacity:.55}
+.jb-gerak .shell #beranda .stats article:not(.jb-tampil) .stat-icon::after{--jbSudut:0deg}
+.jb-gerak .shell #beranda .stats .stat-icon::after{transition:--jbSudut 1.2s cubic-bezier(.65,0,.35,1)}
+.jb-gerak .shell #beranda .stats article:nth-child(2) .stat-icon::after{transition-delay:.15s}
+.jb-gerak .shell #beranda .stats article:nth-child(3) .stat-icon::after{transition-delay:.3s}
+
+/* ---------- 6. Langkah bernomor dengan garis penghubung (Welcome Screen) ---------- */
+.shell .jb-langkah .step{position:relative}
+.shell .jb-langkah .step:not(:last-of-type)::before{content:"";position:absolute;left:14.5px;top:35px;bottom:-15px;width:2px;border-radius:2px;
+  background:linear-gradient(var(--g),var(--jb-3));opacity:.55}
+.shell .jb-langkah .step>b{transition:background .45s,color .45s,box-shadow .45s}
+.shell .jb-langkah.jb-tampil .step>b{background:var(--g);color:#fff;box-shadow:0 6px 14px -6px rgba(8,127,105,.6)}
+.jb-gerak .shell .jb-langkah .step::before{transform:scaleY(0);transform-origin:top;transition:transform .7s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i,0) * .28s + .35s)}
+.jb-gerak .shell .jb-langkah .step>b{transform:scale(.5);opacity:0;transition:transform .55s cubic-bezier(.3,1.6,.5,1),opacity .3s,background .45s,color .45s,box-shadow .45s;transition-delay:calc(var(--i,0) * .28s)}
+.jb-gerak .shell .jb-langkah .step>div{opacity:0;transform:translateX(-10px);transition:opacity .5s,transform .6s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i,0) * .28s + .08s)}
+.jb-gerak .shell .jb-langkah.jb-tampil .step::before{transform:scaleY(1)}
+.jb-gerak .shell .jb-langkah.jb-tampil .step>b{transform:none;opacity:1}
+.jb-gerak .shell .jb-langkah.jb-tampil .step>div{opacity:1;transform:none}
+
+/* ---------- 7. Kilau per huruf (Shimmering Text) ---------- */
+.jb-kilau .kh{display:inline-block;white-space:pre}
+.jb-gerak .jb-kilau .kh{animation:jbKilau 3.2s ease-in-out infinite;animation-delay:calc(var(--i,0) * .045s)}
+@keyframes jbKilau{0%,60%,100%{transform:none;text-shadow:none}30%{transform:translateY(-1.5px);text-shadow:0 0 8px rgba(255,255,255,.95)}}
+/* tulisan "Sedang menyiapkan jawaban" di Tanya AI: kilau menyapu */
+.chat-kilau{margin-left:8px;font-size:13px;font-weight:600;color:var(--muted)}
+.jb-gerak .chat-kilau{color:transparent;background:linear-gradient(90deg,var(--muted) 0 38%,var(--g) 50%,var(--muted) 62% 100%);background-size:260% 100%;
+  -webkit-background-clip:text;background-clip:text;animation:jbSapu 1.6s linear infinite}
+@keyframes jbSapu{from{background-position:100% 0}to{background-position:-60% 0}}
+
+/* ---------- 8. Cincin "x/7 terisi" di Cek Risiko ---------- */
+.jb-progres{display:inline-flex;align-items:center;gap:8px;margin-left:auto;font-size:13px;font-weight:700;color:var(--gd);white-space:nowrap}
+.form-title:has(.jb-progres:not([hidden])) strong{display:none}
+.jb-progres p{margin:0}
+.jb-progres i{font-style:normal;font:800 15px Manrope;font-variant-numeric:tabular-nums}
+.jb-progres svg{width:32px;height:32px;flex:none;transform:rotate(-90deg)}
+.jb-progres circle{fill:none;stroke-width:4}
+.jb-progres .jalur{stroke:#e4eeea}
+.jb-progres .isi{stroke:var(--g);stroke-linecap:round;stroke-dasharray:var(--isi,0) 100;transition:stroke-dasharray .55s cubic-bezier(.16,1,.3,1),stroke .3s}
+.jb-progres.penuh .isi{stroke:var(--jb-nyala)}
+.jb-progres.penuh{color:#0f6e57}
+
+@media(prefers-reduced-motion:reduce){
+  .jb-aurora i,.jb-kata .h,.jb-kilau .kh,.chat-kilau{animation:none!important}
+  .jb-putar,.jb-progres .isi{transition:none}
+}
+@media print{.jb-aurora{display:none}}

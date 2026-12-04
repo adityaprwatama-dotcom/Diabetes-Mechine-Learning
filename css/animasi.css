@@ -3,8 +3,8 @@
    dan "kurangi gerakan" tidak aktif. Tanpa class itu, tampilan sama seperti sebelumnya. */
 
 /* Judul per kata: tiap kata dibungkus .kata (penutup) > .kata-isi (yang bergerak). */
-.anim-aktif .kata{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
-.anim-aktif .kata-isi{display:inline-block;transform-origin:0 100%}
+.anim-aktif .kata{display:inline-block;white-space:nowrap;vertical-align:top}
+.anim-aktif .kata-isi{display:inline-block}
 
 /* Animasi CSS lama "isi halaman muncul bertahap" diganti oleh Motion, supaya tidak dobel
    (termasuk kartu statistik dan kartu Edukasi yang dulu punya animasi CSS sendiri). */
@@ -17,5 +17,5 @@
 .anim-aktif .edu-card:hover{translate:none}
 
 @media (prefers-reduced-motion: reduce){
-  .anim-aktif .kata-isi{transform:none!important;opacity:1!important}
+  .anim-aktif .kata-isi{transform:none!important;opacity:1!important;filter:none!important}
 }

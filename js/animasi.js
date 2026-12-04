@@ -22,7 +22,9 @@
   const BISA_KLIK = ".edu-card";
   const MULUS = [0.215, 0.61, 0.355, 1];   // sama dengan "power3.out" yang dipakai sebelumnya
 
-  /* ---------- pecah judul per kata (tag di dalamnya seperti <em>/<br> tetap) ---------- */
+  /* ---------- pecah judul per kata lalu per huruf (tag di dalamnya seperti <em>/<br> tetap) ----------
+     Tema Jade Bloom (2026-12-04): gaya "Blur Reveal" dari 21st.dev, huruf muncul dari buram ke tajam.
+     Kata dibungkus .kata (tidak terpotong ke baris baru), tiap huruf .kata-isi. */
   function pecahKata(el) {
     if (el.dataset.kata) return;
     el.dataset.kata = "1";
@@ -35,8 +37,11 @@
             if (!b) return;
             if (/^\s+$/.test(b)) { frag.appendChild(document.createTextNode(b)); return; }
             const luar = document.createElement("span"); luar.className = "kata";
-            const isi = document.createElement("span"); isi.className = "kata-isi"; isi.textContent = b;
-            luar.appendChild(isi); frag.appendChild(luar);
+            [...b].forEach(c => {
+              const isi = document.createElement("span"); isi.className = "kata-isi"; isi.textContent = c;
+              luar.appendChild(isi);
+            });
+            frag.appendChild(luar);
           });
           n.replaceWith(frag);
         } else if (n.nodeType === 1 && n.tagName !== "BR") telusuri(n);
@@ -56,8 +61,8 @@
       const kata = [...h.querySelectorAll(".kata-isi")];
       if (!kata.length) return;
       animate(kata,
-        { transform: ["translateY(110%) rotate(4deg)", "translateY(0%) rotate(0deg)"], opacity: [0, 1] },
-        { duration: 0.7, ease: MULUS, delay: stagger(0.07) });
+        { filter: ["blur(10px)", "blur(0px)"], transform: ["translateY(8px)", "translateY(0px)"], opacity: [0, 1] },
+        { duration: 0.65, ease: MULUS, delay: stagger(Math.min(0.035, 0.9 / kata.length)) });
     });
   }
 

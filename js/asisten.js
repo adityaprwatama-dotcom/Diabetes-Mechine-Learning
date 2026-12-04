@@ -76,7 +76,7 @@
     input.value = ""; aturTinggi();
     gelembung("user", format(teks));
     riwayat.push({ role: "user", content: teks });
-    const bubble = gelembung("ai", '<span class="chat-ketik"><i></i><i></i><i></i></span>');
+    const bubble = gelembung("ai", '<span class="chat-ketik"><i></i><i></i><i></i></span><span class="chat-kilau">Sedang menyiapkan jawaban</span>');
     sibuk(true);
 
     const ini = new AbortController();
