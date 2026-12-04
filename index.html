@@ -111,7 +111,6 @@
 <div class="gate-points">
 <p class="eyebrow">KENAPA PERLU AKUN?</p>
 <ul><li>Setiap hasil cek risiko tersimpan di database pada akun Anda, tidak hilang saat browser dibersihkan.</li><li>Anda dapat menghapus riwayat kapan saja dari halaman Riwayat.</li><li>Kata sandi disimpan dalam bentuk hash, bukan teks asli.</li><li>Akun admin dibuat oleh pengelola, tidak bisa didaftarkan dari halaman ini.</li></ul>
-<span class="gate-chip">Hasil hanya untuk skrining awal, bukan diagnosis medis.</span>
 </div></div></aside>
 </div></div>
 <div class="shell" id="appShell" hidden>
@@ -270,12 +269,12 @@
 
 <section class="page" id="profil"><div class="intro"><p class="eyebrow">TENTANG APLIKASI</p><h1>Profil HealthCheck</h1><p>Kenali cara kerja HealthCheck, data yang dipakai, seberapa baik modelnya, dan batasannya.</p></div>
 <div class="prof-top">
-<article class="panel profile-card"><p class="eyebrow">PROFIL PENGGUNA</p><span class="profile-logo" id="profAvatar">?</span><h2 id="profNama">-</h2><p id="profEmail">-</p><div class="meta"><span>Peran</span><b id="profPeran">-</b><span>Jenis kelamin</span><b id="profGender">-</b><span>Usia</span><b id="profUsia">-</b><span>BMI</span><b id="profBmi">-</b><span>Gula darah</span><b id="profGula">-</b><span>Jumlah pemeriksaan</span><b id="profJumlah">0</b><span>Pemeriksaan terakhir</span><b id="profTerakhir">-</b></div><small class="prof-catatan" id="profCatatan">Memuat data diri...</small><div class="api-status" id="apiStatus">Memeriksa koneksi API...</div></article>
-<article class="panel jb-langkah"><p class="eyebrow">CARA KERJA</p><h3>Dari isian form sampai hasil</h3>
-<div class="step"><b>1</b><div><strong>Isi data diri</strong><p>Usia, jenis kelamin, berat dan tinggi badan, kadar gula darah, serta riwayat kesehatan.</p></div></div>
-<div class="step"><b>2</b><div><strong>Data dikirim ke API</strong><p>Server Flask menerima data dan hanya memprosesnya bila Anda sudah masuk ke akun.</p></div></div>
-<div class="step"><b>3</b><div><strong>Model menghitung skor</strong><p>Logistic Regression memberi skor risiko model dan kategori risiko rendah atau tinggi.</p></div></div>
-<div class="step"><b>4</b><div><strong>Hasil dan saran</strong><p>Anda melihat faktor yang paling menaikkan skor dan rekomendasi umum. Hasil tersimpan di menu Riwayat.</p></div></div>
+<article class="panel profile-card"><p class="eyebrow">PROFIL PENGGUNA</p><span class="profile-logo" id="profAvatar">?</span><h2 id="profNama">-</h2><p id="profEmail">-</p><div class="meta"><span>Peran</span><b id="profPeran">-</b><span>Jenis kelamin</span><b id="profGender">-</b><span>Usia</span><b id="profUsia">-</b><span>BMI</span><b id="profBmi">-</b><span>Gula darah</span><b id="profGula">-</b><span>Jumlah pemeriksaan</span><b id="profJumlah">0</b><span>Pemeriksaan terakhir</span><b id="profTerakhir">-</b></div><small class="prof-catatan" id="profCatatan">Memuat data diri...</small><div class="api-status" id="apiStatus" hidden>Memeriksa koneksi API...</div></article>
+<article class="panel jb-langkah"><p class="eyebrow">JAGA GULA DARAH</p><h3>Langkah kecil untuk hidup lebih sehat</h3>
+<div class="step"><b>1</b><div><strong>Atur pola makan</strong><p>Perbanyak sayur, buah, dan biji-bijian; kurangi minuman manis dan makanan tinggi gula.</p></div></div>
+<div class="step"><b>2</b><div><strong>Aktif bergerak</strong><p>Jalan kaki, bersepeda, atau olahraga ringan secara rutin membantu menjaga berat badan dan gula darah.</p></div></div>
+<div class="step"><b>3</b><div><strong>Jaga berat badan ideal</strong><p>BMI yang terlalu tinggi menambah risiko diabetes tipe 2. Pantau berat badan secara berkala.</p></div></div>
+<div class="step"><b>4</b><div><strong>Periksa ke tenaga kesehatan</strong><p>Cek gula darah secara berkala, terutama bila ada riwayat keluarga, hipertensi, atau penyakit jantung.</p></div></div>
 </article></div>
 <article class="panel prof-block"><p class="eyebrow">DATA YANG DIPAKAI MODEL</p><h3>7 data masukan</h3><p class="prof-lead">Semua pertanyaan di form sesuai dengan kolom pada dataset. Nilai HbA1c tidak ditanyakan karena jarang diketahui orang awam.</p>
 <ul class="prof-chips"><li>🧑 Jenis kelamin</li><li>🎂 Usia</li><li>⚖️ BMI (dari berat dan tinggi)</li><li>🩸 Kadar gula darah</li><li>💓 Hipertensi</li><li>❤️ Penyakit jantung</li><li>🚭 Riwayat merokok</li></ul></article>
