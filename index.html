@@ -3,7 +3,34 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#087f69"><title>HealthCheck — Cek Risiko Diabetes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/landing.css"><link rel="stylesheet" href="css/asisten.css"><link rel="stylesheet" href="css/maskot-dokter.css"><link rel="stylesheet" href="css/animasi.css"><link rel="stylesheet" href="css/tema-jade.css"></head><body class="lp-buka">
+
+<!-- Gaya utama (dulu css/style.css), dimuat berurutan: JANGAN ubah urutan -->
+<link rel="stylesheet" href="css/bagian/01-dasar.css">
+<link rel="stylesheet" href="css/bagian/02-menu-samping-topbar.css">
+<link rel="stylesheet" href="css/bagian/03-beranda.css">
+<link rel="stylesheet" href="css/bagian/04-cek-risiko.css">
+<link rel="stylesheet" href="css/bagian/05-riwayat.css">
+<link rel="stylesheet" href="css/bagian/06-edukasi.css">
+<link rel="stylesheet" href="css/bagian/07-profil.css">
+<link rel="stylesheet" href="css/bagian/08-footer.css">
+<link rel="stylesheet" href="css/bagian/09-responsif-umum.css">
+<link rel="stylesheet" href="css/bagian/10-faktor-rekomendasi.css">
+<link rel="stylesheet" href="css/bagian/11-akun-auth.css">
+<link rel="stylesheet" href="css/bagian/12-layar-login.css">
+<link rel="stylesheet" href="css/bagian/13-admin-dasar.css">
+<link rel="stylesheet" href="css/bagian/14-efek-animasi.css">
+<link rel="stylesheet" href="css/bagian/15-ganti-sandi.css">
+<link rel="stylesheet" href="css/bagian/16-edukasi-interaktif.css">
+<link rel="stylesheet" href="css/bagian/17-hidden-dan-aksen.css">
+<link rel="stylesheet" href="css/bagian/18-profil-halaman.css">
+<link rel="stylesheet" href="css/bagian/19-sebelum-memulai.css">
+<link rel="stylesheet" href="css/bagian/20-perbaikan-visual.css">
+<link rel="stylesheet" href="css/bagian/21-cetak-data-saya.css">
+<link rel="stylesheet" href="css/bagian/22-admin-corbel.css">
+<link rel="stylesheet" href="css/bagian/23-menu-tersembunyi.css">
+<link rel="stylesheet" href="css/bagian/24-latar-bergerak.css">
+<!-- Gaya fitur lain -->
+<link rel="stylesheet" href="css/landing.css"><link rel="stylesheet" href="css/asisten.css"><link rel="stylesheet" href="css/maskot-dokter.css"><link rel="stylesheet" href="css/animasi.css"><link rel="stylesheet" href="css/tema-jade.css"></head><body class="lp-buka">
 <!-- ===== Landing page (tampil pertama sebelum layar login). Gaya: css/landing.css, perilaku: js/landing.js ===== -->
 <div class="lp" id="landing">
 <div class="lp-progress" aria-hidden="true"><div class="lp-progress-isi" id="lpProgress"></div></div>
@@ -61,10 +88,14 @@
 <h2 class="lp-judul">Empat langkah<small>menuju hidup lebih sehat</small></h2>
 <p class="lp-teks">Semua dirancang sederhana supaya siapa pun bisa memakainya, tanpa perlu hasil laboratorium.</p>
 <div class="lp-fitur">
-<div><i>1</i><div><h3>Isi 7 data diri</h3><p>Usia, jenis kelamin, berat dan tinggi badan, kadar gula darah, hipertensi, penyakit jantung, dan riwayat merokok.</p></div></div>
-<div><i>2</i><div><h3>Dapatkan skor risiko</h3><p>Model Logistic Regression menghitung skor risiko dan menunjukkan faktor yang paling memengaruhinya.</p></div></div>
-<div><i>3</i><div><h3>Ikuti saran dan pantau riwayat</h3><p>Terima rekomendasi umum, lalu bandingkan hasil dari waktu ke waktu di menu Riwayat.</p></div></div>
-<div><i>4</i><div><h3>Belajar sambil bermain</h3><p>Pahami diabetes lewat halaman Edukasi dan game "Tangkap makanan sehat".</p></div></div>
+<div><i>1</i><div>
+<h3>Isi 7 data diri</h3><p>Usia, jenis kelamin, berat dan tinggi badan, kadar gula darah, hipertensi, penyakit jantung, dan riwayat merokok.</p></div></div>
+<div><i>2</i><div>
+<h3>Dapatkan skor risiko</h3><p>Model Logistic Regression menghitung skor risiko dan menunjukkan faktor yang paling memengaruhinya.</p></div></div>
+<div><i>3</i><div>
+<h3>Ikuti saran dan pantau riwayat</h3><p>Terima rekomendasi umum, lalu bandingkan hasil dari waktu ke waktu di menu Riwayat.</p></div></div>
+<div><i>4</i><div>
+<h3>Belajar sambil bermain</h3><p>Pahami diabetes lewat halaman Edukasi dan game "Tangkap makanan sehat".</p></div></div>
 </div>
 </div></section>
 
@@ -139,7 +170,8 @@
 <aside class="sidebar" id="sidebar" aria-label="Menu utama">
 <button class="side-tutup" id="menuTutup" type="button" aria-label="Tutup menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 <a class="brand" href="#beranda"><span class="brand-icon">✚</span><span><b>HealthCheck</b><small>DIABETES CARE</small></span></a>
-<p class="side-label">MENU UTAMA</p><nav>
+<p class="side-label">MENU UTAMA</p>
+<nav>
 <a class="nav-link active" data-nav="beranda" href="#beranda"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9v11h13V9"/><path d="M10 20v-5.5h4V20"/></svg></i>Beranda</a>
 <a class="nav-link" data-nav="cek" href="#cek"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2.5-6 5 12 2.5-6h4"/></svg></i>Cek Risiko</a>
 <a class="nav-link" data-nav="riwayat" href="#riwayat"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3.5 4v4h4"/><path d="M12 7.5V12l3 2"/></svg></i>Riwayat</a>
@@ -156,41 +188,64 @@
 <main class="main">
 <header class="topbar"><button class="mobile-menu" id="menuToggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button><div class="crumb">HealthCheck <span>/</span> <b id="pageName">Beranda</b></div><div class="top-right"><small id="todayLabel"></small><a class="avatar" id="topAvatar" href="#akun" title="Akun">?</a></div></header>
 
+<!-- ==================== HALAMAN: BERANDA (id="beranda") ==================== -->
 <section class="page active" id="beranda">
-<div class="welcome"><div><p class="eyebrow">● HEALTHY LIVING STARTS HERE</p><h1>Halo, selamat datang! <em>✦</em></h1><p>Kenali risiko diabetes lebih awal dan mulai jaga kesehatan dari sekarang.</p></div><span class="date-chip" id="dateText"></span></div>
-<div class="hero"><div class="jb-aurora" aria-hidden="true"><i></i><i></i><i></i></div><div class="hero-copy"><span class="tag jb-kilau">PEMERIKSAAN AWAL BERBASIS AI</span><h2>Kenali risiko diabetes.<br><em>Jaga <span class="jb-putar" data-kata="kesehatanmu|gula darahmu|pola makanmu|berat badanmu">kesehatanmu</span>.</em></h2><p>Isi beberapa informasi kesehatan sederhana untuk mendapatkan gambaran awal tingkat risiko diabetes.</p><a class="btn white" href="#cek">Mulai cek risiko <b>→</b></a><div class="hero-points">✓ Cepat &nbsp;&nbsp; ✓ Mudah &nbsp;&nbsp; ✓ Informatif</div></div>
+<div class="welcome"><div><p class="eyebrow">● HEALTHY LIVING STARTS HERE</p>
+<h1>Halo, selamat datang! <em>✦</em></h1><p>Kenali risiko diabetes lebih awal dan mulai jaga kesehatan dari sekarang.</p></div><span class="date-chip" id="dateText"></span></div>
+<div class="hero"><div class="jb-aurora" aria-hidden="true"><i></i><i></i><i></i></div><div class="hero-copy"><span class="tag jb-kilau">PEMERIKSAAN AWAL BERBASIS AI</span>
+<h2>Kenali risiko diabetes.<br><em>Jaga <span class="jb-putar" data-kata="kesehatanmu|gula darahmu|pola makanmu|berat badanmu">kesehatanmu</span>.</em></h2><p>Isi beberapa informasi kesehatan sederhana untuk mendapatkan gambaran awal tingkat risiko diabetes.</p><a class="btn white" href="#cek">Mulai cek risiko <b>→</b></a><div class="hero-points">✓ Cepat &nbsp;&nbsp; ✓ Mudah &nbsp;&nbsp; ✓ Informatif</div></div>
 <div class="hero-visual"><div class="jb-lapis" data-dalam="0.35"><div class="orbit"></div></div><div class="jb-lapis" data-dalam="1"><button type="button" class="dokter" data-dokter data-sapa-masuk aria-label="Sapa dokter HealthCheck" data-sapa="Halooo! Saya dokter maskot HealthCheck.|Sudah cek risiko diabetes hari ini?|Jangan lupa minum air putih, ya!|Yuk jalan kaki 30 menit hari ini.|Hehe, geli kalau diklik terus :)"></button></div><div class="jb-lapis" data-dalam="1.8"><div class="meter"><small>GLUCOSE CHECK</small><strong>98</strong><span>mg/dL</span><hr></div></div><div class="jb-lapis" data-dalam="2.6"><span class="plus">＋</span><span class="heart">♡</span></div></div></div>
 <div class="stats">
 <article><span class="stat-icon mint">✚</span><div><small>Pemeriksaan</small><b id="totalChecks">0</b><small>Total pemeriksaan tersimpan</small></div></article>
 <article><span class="stat-icon yellow">⌁</span><div><small>Metode</small><b>Logistic Regression</b><small>Model machine learning</small></div></article>
 <article><span class="stat-icon blue">♡</span><div><small>Fokus</small><b>Deteksi dini</b><small>Skrining risiko awal</small></div></article></div>
-<div class="two-col"><article class="panel jb-langkah"><div class="panel-head"><div><p class="eyebrow">LANGKAH MUDAH</p><h3>Mulai dari hal sederhana</h3></div><span class="mini-icon">✦</span></div>
+<div class="two-col">
+<article class="panel jb-langkah"><div class="panel-head"><div><p class="eyebrow">LANGKAH MUDAH</p>
+<h3>Mulai dari hal sederhana</h3></div><span class="mini-icon">✦</span></div>
 <div class="step"><b>01</b><div><strong>Isi data kesehatan</strong><p>Masukkan informasi sesuai kondisi dan hasil pemeriksaanmu.</p></div></div>
 <div class="step"><b>02</b><div><strong>Proses prediksi</strong><p>Sistem memproses data menggunakan model machine learning.</p></div></div>
 <div class="step"><b>03</b><div><strong>Pahami hasilnya</strong><p>Lihat kategori hasil dan baca saran tindak lanjut.</p></div></div></article>
-<article class="panel reminder"><span class="reminder-icon">♥</span><p class="eyebrow">PENGINGAT KESEHATAN</p><h3>Sehat dimulai dari kebiasaan kecil.</h3><p>Jaga pola makan, aktif bergerak, cukup istirahat, dan lakukan pemeriksaan kesehatan secara berkala.</p><a href="#edukasi">Lihat edukasi kesehatan →</a></article></div>
+<article class="panel reminder"><span class="reminder-icon">♥</span><p class="eyebrow">PENGINGAT KESEHATAN</p>
+<h3>Sehat dimulai dari kebiasaan kecil.</h3><p>Jaga pola makan, aktif bergerak, cukup istirahat, dan lakukan pemeriksaan kesehatan secara berkala.</p><a href="#edukasi">Lihat edukasi kesehatan →</a></article></div>
 
 <!-- ===== Beranda panjang (2026-12-04): 6 bagian penjelasan, tiap bagian punya ilustrasi SVG yang bergerak saat di-scroll ===== -->
 <div class="bp-gulir" aria-hidden="true"><i></i></div>
 
 <div class="bp-dek">
-<section class="bp-bagian bp-kartu" style="--k:0" aria-labelledby="bpJudul1"><div class="bp-kartu-isi"><div class="bp-teks"><p class="eyebrow">01 · MENGENAL</p><h2 id="bpJudul1">Apa itu diabetes?</h2><p>Makanan yang kita makan diubah menjadi gula (glukosa) yang masuk ke darah. <b>Insulin</b> bekerja seperti <b>kunci</b> yang membuka pintu sel, supaya gula bisa masuk dan dipakai sebagai energi.</p><p>Pada diabetes, "kunci" itu jumlahnya kurang atau tidak bekerja dengan baik. Akibatnya gula menumpuk di darah, dan lama-kelamaan bisa mengganggu jantung, ginjal, mata, dan saraf.</p></div><figure class="bp-foto"><img src="https://images.unsplash.com/photo-1684157127180-f7ffd7b67db9?auto=format&fit=crop&w=1000&q=75" alt="Tangan memegang alat cek gula darah" loading="lazy" decoding="async" width="1000" height="750"><a class="bp-kunjung" href="#edukasi"><span><b>Mengenal</b><small>Baca edukasi</small></span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></i></a></figure><span class="bp-redup" aria-hidden="true"></span></div></section>
-<section class="bp-bagian bp-kartu bp-balik" style="--k:1" aria-labelledby="bpJudul2"><div class="bp-kartu-isi"><div class="bp-teks"><p class="eyebrow">02 · WASPADA</p><h2 id="bpJudul2">Kenali tanda-tandanya</h2><p>Gula darah yang tinggi bisa menimbulkan beberapa tanda berikut. Tetapi banyak orang dengan diabetes tipe 2 <b>tidak merasakan apa-apa di awal</b>, jadi pemeriksaan tetap penting walau merasa sehat.</p><ul class="bp-tanda"><li style="--i:0"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 8h20l-3 32H17z" fill="#dff1f7" stroke="#2a9d84" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 22h16" stroke="#7cc4dc" stroke-width="10"/></svg><b>Sering haus</b></li><li style="--i:1"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6c7 9 12 15 12 21a12 12 0 0 1-24 0c0-6 5-12 12-21z" fill="#cdeede" stroke="#2a9d84" stroke-width="2.5"/></svg><b>Sering buang air kecil</b></li><li style="--i:2"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="15" width="28" height="18" rx="4" fill="none" stroke="#2a9d84" stroke-width="2.5"/><rect x="36" y="20" width="4" height="8" rx="1" fill="#2a9d84"/><rect class="isi" x="11" y="18" width="7" height="12" rx="2" fill="#e08a3c"/></svg><b>Mudah lelah</b></li><li style="--i:3"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="18" width="36" height="13" rx="6.5" transform="rotate(-30 24 24)" fill="#f6d9b8" stroke="#c98b4a" stroke-width="2.5"/><rect x="18" y="19" width="12" height="11" rx="2" transform="rotate(-30 24 24)" fill="#fff4e6"/></svg><b>Luka lama sembuh</b></li><li style="--i:4"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 24s8-13 20-13 20 13 20 13-8 13-20 13S4 24 4 24z" fill="#fff" stroke="#2a9d84" stroke-width="2.5"/><circle class="pupil" cx="24" cy="24" r="6" fill="#087f69"/></svg><b>Penglihatan kabur</b></li></ul></div><figure class="bp-foto"><img src="https://images.unsplash.com/photo-1624948465121-96e87ae34a87?auto=format&fit=crop&w=1000&q=75" alt="Seorang perempuan minum segelas air putih" loading="lazy" decoding="async" width="1000" height="750"><a class="bp-kunjung" href="#cek"><span><b>Waspada</b><small>Cek risiko</small></span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></i></a></figure><span class="bp-redup" aria-hidden="true"></span></div></section>
-<section class="bp-bagian bp-kartu" style="--k:2" aria-labelledby="bpJudul3"><div class="bp-kartu-isi"><div class="bp-teks"><p class="eyebrow">03 · CARA KERJA</p><h2 id="bpJudul3">7 data yang dipakai HealthCheck</h2><p>Model <b>Logistic Regression</b> HealthCheck dilatih dari 100.000 data <i>Diabetes Prediction Dataset</i>. Setiap pertanyaan di form diambil dari kolom dataset itu, lalu model memberi <b>skor risiko model</b>, bukan diagnosis.</p><ul class="bp-data"><li style="--i:0">Usia</li><li style="--i:1">Jenis kelamin</li><li style="--i:2">BMI</li><li style="--i:3">Gula darah</li><li style="--i:4">Hipertensi</li><li style="--i:5">Penyakit jantung</li><li style="--i:6">Riwayat merokok</li></ul><p class="bp-kecil">Kolom HbA1c tidak dipakai karena membutuhkan tes laboratorium khusus.</p></div><figure class="bp-foto"><img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1000&q=75" alt="Laptop dan stetoskop di atas meja" loading="lazy" decoding="async" width="1000" height="750"><a class="bp-kunjung" href="#cek"><span><b>Cara kerja</b><small>Isi 7 data</small></span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></i></a></figure><span class="bp-redup" aria-hidden="true"></span></div></section>
-<section class="bp-bagian bp-kartu bp-balik" style="--k:3" aria-labelledby="bpJudul4"><div class="bp-kartu-isi"><div class="bp-teks"><p class="eyebrow">04 · MAKAN SEHAT</p><h2 id="bpJudul4">Isi piring sehat</h2><p>Bayangkan piring makan dibagi dua: <b>setengah piring untuk sayur dan buah</b>, setengah lagi untuk makanan pokok dan lauk-pauk seperti ikan, tempe, atau telur.</p><p>Minumnya pilih <b>air putih</b>. Minuman manis menambah gula tanpa membuat kenyang.</p></div><figure class="bp-foto"><img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1000&q=75" alt="Piring berisi sayur, telur, alpukat, dan tomat" loading="lazy" decoding="async" width="1000" height="750"><a class="bp-kunjung" href="game.html"><span><b>Makan sehat</b><small>Main &amp; Belajar</small></span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></i></a></figure><span class="bp-redup" aria-hidden="true"></span></div></section>
-<section class="bp-bagian bp-kartu" style="--k:4" aria-labelledby="bpJudul5"><div class="bp-kartu-isi"><div class="bp-teks"><p class="eyebrow">05 · KEBIASAAN</p><h2 id="bpJudul5">Kebiasaan kecil sehari-hari</h2><p>Tidak perlu langsung berubah total. Mulai dari satu kebiasaan, lalu tambah pelan-pelan.</p><ul class="bp-kebiasaan"><li style="--i:0"><b>Aktif bergerak</b><span>Sekitar 150 menit per minggu, misalnya jalan kaki 30 menit, 5 hari.</span></li><li style="--i:1"><b>Tidur cukup</b><span>Tidur teratur membantu tubuh mengatur gula darah dan nafsu makan.</span></li><li style="--i:2"><b>Pilih air putih</b><span>Ganti minuman manis dengan air putih.</span></li><li style="--i:3"><b>Cek berkala</b><span>Periksa gula darah di puskesmas atau klinik secara rutin.</span></li></ul></div><figure class="bp-foto"><img src="https://images.unsplash.com/photo-1771011521821-e3d984f30522?auto=format&fit=crop&w=1000&q=75" alt="Orang berjalan kaki di taman saat sore" loading="lazy" decoding="async" width="1000" height="750"><a class="bp-kunjung" href="#asisten"><span><b>Kebiasaan</b><small>Tanya AI</small></span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></i></a></figure><span class="bp-redup" aria-hidden="true"></span></div></section>
+<section class="bp-bagian bp-kartu" style="--k:0" aria-labelledby="bpJudul1"><div class="bp-kartu-isi"><div class="bp-teks"><p class="eyebrow">01 · MENGENAL</p>
+<h2 id="bpJudul1">Apa itu diabetes?</h2><p>Makanan yang kita makan diubah menjadi gula (glukosa) yang masuk ke darah. <b>Insulin</b> bekerja seperti <b>kunci</b> yang membuka pintu sel, supaya gula bisa masuk dan dipakai sebagai energi.</p><p>Pada diabetes, "kunci" itu jumlahnya kurang atau tidak bekerja dengan baik. Akibatnya gula menumpuk di darah, dan lama-kelamaan bisa mengganggu jantung, ginjal, mata, dan saraf.</p></div>
+<figure class="bp-foto"><img src="https://images.unsplash.com/photo-1684157127180-f7ffd7b67db9?auto=format&fit=crop&w=1000&q=75" alt="Tangan memegang alat cek gula darah" loading="lazy" decoding="async" width="1000" height="750"><a class="bp-kunjung" href="#edukasi"><span><b>Mengenal</b><small>Baca edukasi</small></span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></i></a></figure><span class="bp-redup" aria-hidden="true"></span></div></section>
+<section class="bp-bagian bp-kartu bp-balik" style="--k:1" aria-labelledby="bpJudul2"><div class="bp-kartu-isi"><div class="bp-teks"><p class="eyebrow">02 · WASPADA</p>
+<h2 id="bpJudul2">Kenali tanda-tandanya</h2><p>Gula darah yang tinggi bisa menimbulkan beberapa tanda berikut. Tetapi banyak orang dengan diabetes tipe 2 <b>tidak merasakan apa-apa di awal</b>, jadi pemeriksaan tetap penting walau merasa sehat.</p>
+<ul class="bp-tanda"><li style="--i:0"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 8h20l-3 32H17z" fill="#dff1f7" stroke="#2a9d84" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 22h16" stroke="#7cc4dc" stroke-width="10"/></svg><b>Sering haus</b></li><li style="--i:1"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6c7 9 12 15 12 21a12 12 0 0 1-24 0c0-6 5-12 12-21z" fill="#cdeede" stroke="#2a9d84" stroke-width="2.5"/></svg><b>Sering buang air kecil</b></li><li style="--i:2"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="15" width="28" height="18" rx="4" fill="none" stroke="#2a9d84" stroke-width="2.5"/><rect x="36" y="20" width="4" height="8" rx="1" fill="#2a9d84"/><rect class="isi" x="11" y="18" width="7" height="12" rx="2" fill="#e08a3c"/></svg><b>Mudah lelah</b></li><li style="--i:3"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="18" width="36" height="13" rx="6.5" transform="rotate(-30 24 24)" fill="#f6d9b8" stroke="#c98b4a" stroke-width="2.5"/><rect x="18" y="19" width="12" height="11" rx="2" transform="rotate(-30 24 24)" fill="#fff4e6"/></svg><b>Luka lama sembuh</b></li><li style="--i:4"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 24s8-13 20-13 20 13 20 13-8 13-20 13S4 24 4 24z" fill="#fff" stroke="#2a9d84" stroke-width="2.5"/><circle class="pupil" cx="24" cy="24" r="6" fill="#087f69"/></svg><b>Penglihatan kabur</b></li></ul></div>
+<figure class="bp-foto"><img src="https://images.unsplash.com/photo-1624948465121-96e87ae34a87?auto=format&fit=crop&w=1000&q=75" alt="Seorang perempuan minum segelas air putih" loading="lazy" decoding="async" width="1000" height="750"><a class="bp-kunjung" href="#cek"><span><b>Waspada</b><small>Cek risiko</small></span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></i></a></figure><span class="bp-redup" aria-hidden="true"></span></div></section>
+<section class="bp-bagian bp-kartu" style="--k:2" aria-labelledby="bpJudul3"><div class="bp-kartu-isi"><div class="bp-teks"><p class="eyebrow">03 · CARA KERJA</p>
+<h2 id="bpJudul3">7 data yang dipakai HealthCheck</h2><p>Model <b>Logistic Regression</b> HealthCheck dilatih dari 100.000 data <i>Diabetes Prediction Dataset</i>. Setiap pertanyaan di form diambil dari kolom dataset itu, lalu model memberi <b>skor risiko model</b>, bukan diagnosis.</p>
+<ul class="bp-data"><li style="--i:0">Usia</li><li style="--i:1">Jenis kelamin</li><li style="--i:2">BMI</li><li style="--i:3">Gula darah</li><li style="--i:4">Hipertensi</li><li style="--i:5">Penyakit jantung</li><li style="--i:6">Riwayat merokok</li></ul><p class="bp-kecil">Kolom HbA1c tidak dipakai karena membutuhkan tes laboratorium khusus.</p></div>
+<figure class="bp-foto"><img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1000&q=75" alt="Laptop dan stetoskop di atas meja" loading="lazy" decoding="async" width="1000" height="750"><a class="bp-kunjung" href="#cek"><span><b>Cara kerja</b><small>Isi 7 data</small></span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></i></a></figure><span class="bp-redup" aria-hidden="true"></span></div></section>
+<section class="bp-bagian bp-kartu bp-balik" style="--k:3" aria-labelledby="bpJudul4"><div class="bp-kartu-isi"><div class="bp-teks"><p class="eyebrow">04 · MAKAN SEHAT</p>
+<h2 id="bpJudul4">Isi piring sehat</h2><p>Bayangkan piring makan dibagi dua: <b>setengah piring untuk sayur dan buah</b>, setengah lagi untuk makanan pokok dan lauk-pauk seperti ikan, tempe, atau telur.</p><p>Minumnya pilih <b>air putih</b>. Minuman manis menambah gula tanpa membuat kenyang.</p></div>
+<figure class="bp-foto"><img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1000&q=75" alt="Piring berisi sayur, telur, alpukat, dan tomat" loading="lazy" decoding="async" width="1000" height="750"><a class="bp-kunjung" href="game.html"><span><b>Makan sehat</b><small>Main &amp; Belajar</small></span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></i></a></figure><span class="bp-redup" aria-hidden="true"></span></div></section>
+<section class="bp-bagian bp-kartu" style="--k:4" aria-labelledby="bpJudul5"><div class="bp-kartu-isi"><div class="bp-teks"><p class="eyebrow">05 · KEBIASAAN</p>
+<h2 id="bpJudul5">Kebiasaan kecil sehari-hari</h2><p>Tidak perlu langsung berubah total. Mulai dari satu kebiasaan, lalu tambah pelan-pelan.</p>
+<ul class="bp-kebiasaan"><li style="--i:0"><b>Aktif bergerak</b><span>Sekitar 150 menit per minggu, misalnya jalan kaki 30 menit, 5 hari.</span></li><li style="--i:1"><b>Tidur cukup</b><span>Tidur teratur membantu tubuh mengatur gula darah dan nafsu makan.</span></li><li style="--i:2"><b>Pilih air putih</b><span>Ganti minuman manis dengan air putih.</span></li><li style="--i:3"><b>Cek berkala</b><span>Periksa gula darah di puskesmas atau klinik secara rutin.</span></li></ul></div>
+<figure class="bp-foto"><img src="https://images.unsplash.com/photo-1771011521821-e3d984f30522?auto=format&fit=crop&w=1000&q=75" alt="Orang berjalan kaki di taman saat sore" loading="lazy" decoding="async" width="1000" height="750"><a class="bp-kunjung" href="#asisten"><span><b>Kebiasaan</b><small>Tanya AI</small></span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></i></a></figure><span class="bp-redup" aria-hidden="true"></span></div></section>
 </div>
 
 <section class="bp-bagian bp-penutup" aria-labelledby="bpJudul6"><div class="bp-dokter-wadah"><button type="button" class="dokter" data-dokter aria-label="Sapa dokter HealthCheck" data-sapa="Sudah sampai bawah, hebat!|Yuk cek risiko sekarang.|Ada pertanyaan? Tanya AI saja."></button></div>
-<div class="bp-teks"><p class="eyebrow">06 · MULAI</p><h2 id="bpJudul6">Siap mengenali risikomu?</h2>
+<div class="bp-teks"><p class="eyebrow">06 · MULAI</p>
+<h2 id="bpJudul6">Siap mengenali risikomu?</h2>
 <p>Isi 7 data sederhana, lihat skor risiko model, faktor yang paling berpengaruh, dan saran yang bisa langsung dicoba.</p>
 <div class="bp-tombol"><a class="btn primary" href="#cek">Cek risiko sekarang →</a><a class="btn outline" href="#asisten">Tanya AI</a><a class="btn outline" href="game.html">Main &amp; Belajar</a></div>
 <p class="bp-sumber">Penjelasan di halaman ini bersifat umum dan bukan anjuran medis. Sumber: (isi dari Kemenkes atau WHO).</p></div></section>
 
 <p class="disclaimer">HealthCheck merupakan alat skrining awal dan bukan pengganti diagnosis dokter.</p></section>
 
-<section class="page" id="cek"><div class="intro"><p class="eyebrow">PEMERIKSAAN PERSONAL</p><h1>Cek Risiko Diabetes</h1><p>Lengkapi data berikut dengan benar. Informasi ini akan diproses oleh model prediksi.</p></div>
-<div class="form-layout"><article class="panel form-panel"><div class="form-title"><span>01</span><div><b>Informasi kesehatan</b><small>Semua kolom wajib diisi</small></div><strong>7 DATA</strong><div class="jb-progres" id="jbProgres" hidden><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="jalur" cx="18" cy="18" r="15"/><circle class="isi" cx="18" cy="18" r="15" pathLength="100"/></svg><p><i id="jbProgresN">0</i>/7 terisi</p></div></div>
+<!-- ==================== HALAMAN: CEK RISIKO (form + hasil) (id="cek") ==================== -->
+<section class="page" id="cek"><div class="intro"><p class="eyebrow">PEMERIKSAAN PERSONAL</p>
+<h1>Cek Risiko Diabetes</h1><p>Lengkapi data berikut dengan benar. Informasi ini akan diproses oleh model prediksi.</p></div>
+<div class="form-layout">
+<article class="panel form-panel"><div class="form-title"><span>01</span><div><b>Informasi kesehatan</b><small>Semua kolom wajib diisi</small></div><strong>7 DATA</strong><div class="jb-progres" id="jbProgres" hidden><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="jalur" cx="18" cy="18" r="15"/><circle class="isi" cx="18" cy="18" r="15" pathLength="100"/></svg><p><i id="jbProgresN">0</i>/7 terisi</p></div></div>
 <form id="riskForm"><div class="fields">
 <label>Jenis kelamin<select name="gender" required><option value="">Pilih jenis kelamin</option><option value="Female">Perempuan</option><option value="Male">Laki-laki</option></select></label>
 <label>Usia (tahun)<input name="age" type="number" min="1" max="120" placeholder="Contoh: 25" required></label>
@@ -204,7 +259,8 @@
 <div class="actions"><button class="btn primary" id="submitBtn" type="submit">Proses pemeriksaan →</button><button class="btn outline" type="reset">Reset form</button></div></form><div class="error" id="formError" hidden></div></article>
 <aside class="panel info">
 <div class="cek-art" aria-hidden="true"><svg viewBox="0 0 260 130" role="presentation"><defs><linearGradient id="cekTetes" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7848d"/><stop offset="1" stop-color="#dc4b59"/></linearGradient></defs><path d="M130 18C130 18 99 56 99 79a31 31 0 0 0 62 0C161 56 130 18 130 18Z" fill="url(#cekTetes)"/></svg></div>
-<p class="eyebrow">SEBELUM MEMULAI</p><h3>Pastikan data yang kamu masukkan sesuai.</h3>
+<p class="eyebrow">SEBELUM MEMULAI</p>
+<h3>Pastikan data yang kamu masukkan sesuai.</h3>
 <ol class="cek-langkah">
 <li><div><b>Gula darah</b><small>Pakai angka terbaru dari glukometer, puskesmas, atau laboratorium.</small></div></li>
 <li><div><b>Berat &amp; tinggi badan</b><small>Gunakan ukuran terkini agar BMI terhitung tepat.</small></div></li>
@@ -213,32 +269,55 @@
 </aside></div>
 <div class="panel result" id="resultPanel" hidden></div></section>
 
-<section class="page" id="riwayat"><div class="intro"><p class="eyebrow">CATATAN PEMERIKSAAN</p><h1>Riwayat Pemeriksaan</h1><p id="historyIntro">Hasil pemeriksaan yang tersimpan di akun Anda.</p></div><article class="panel tren-panel" id="trenPanel" hidden><div class="panel-head"><div><h3>Tren skor risiko model</h3><p>Skor dari pemeriksaan ke pemeriksaan (maksimal 20 terakhir). Skor model bukan peluang pasti.</p></div><div class="tren-legenda" aria-hidden="true"><span><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.5" class="tren-titik-rendah"/></svg>Risiko rendah</span><span><svg viewBox="0 0 12 12"><path d="M6 .8 11.2 6 6 11.2.8 6z" class="tren-titik-tinggi"/></svg>Risiko tinggi</span></div></div><div class="tren-wadah" id="trenGrafik"></div></article><article class="panel"><div class="panel-head"><div><h3>Riwayat skrining</h3><p id="historyNote">Data disimpan di database HealthCheck dan terhubung dengan akun Anda.</p></div><button class="btn outline small" id="clearHistory">Hapus riwayat</button></div><div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Usia</th><th>Hasil</th><th>Skor model</th><th><span class="sr-only">Aksi</span></th></tr></thead><tbody id="historyBody"><tr><td colspan="5" class="empty">Belum ada riwayat pemeriksaan.</td></tr></tbody></table></div></article></section>
+<!-- ==================== HALAMAN: RIWAYAT (id="riwayat") ==================== -->
+<section class="page" id="riwayat"><div class="intro"><p class="eyebrow">CATATAN PEMERIKSAAN</p>
+<h1>Riwayat Pemeriksaan</h1><p id="historyIntro">Hasil pemeriksaan yang tersimpan di akun Anda.</p></div>
+<article class="panel tren-panel" id="trenPanel" hidden><div class="panel-head"><div>
+<h3>Tren skor risiko model</h3><p>Skor dari pemeriksaan ke pemeriksaan (maksimal 20 terakhir). Skor model bukan peluang pasti.</p></div><div class="tren-legenda" aria-hidden="true"><span><svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.5" class="tren-titik-rendah"/></svg>Risiko rendah</span><span><svg viewBox="0 0 12 12"><path d="M6 .8 11.2 6 6 11.2.8 6z" class="tren-titik-tinggi"/></svg>Risiko tinggi</span></div></div><div class="tren-wadah" id="trenGrafik"></div></article>
+<article class="panel"><div class="panel-head"><div>
+<h3>Riwayat skrining</h3><p id="historyNote">Data disimpan di database HealthCheck dan terhubung dengan akun Anda.</p></div><button class="btn outline small" id="clearHistory">Hapus riwayat</button></div><div class="table-wrap">
+<table><thead><tr><th>Tanggal</th><th>Usia</th><th>Hasil</th><th>Skor model</th><th><span class="sr-only">Aksi</span></th></tr></thead><tbody id="historyBody"><tr><td colspan="5" class="empty">Belum ada riwayat pemeriksaan.</td></tr></tbody></table></div></article></section>
 
-<section class="page" id="edukasi"><div class="intro"><p class="eyebrow">KENALI & CEGAH</p><h1>Edukasi Kesehatan</h1><p>Informasi umum untuk membantu memahami diabetes dan kebiasaan hidup sehat. Klik kartu untuk membaca penjelasan lengkap.</p></div><div class="edu-grid">
-<article class="edu-card green" data-edu="kenali" role="button" tabindex="0" aria-expanded="false" aria-controls="eduDetail"><em class="edu-arrow" aria-hidden="true">→</em><span>♡</span><small>01 / KENALI</small><h3>Apa itu diabetes?</h3><p>Diabetes adalah kondisi ketika kadar glukosa dalam darah terlalu tinggi karena gangguan produksi atau kerja insulin.</p><b class="edu-more">Baca selengkapnya</b></article>
-<article class="edu-card yellow" data-edu="pahami" role="button" tabindex="0" aria-expanded="false" aria-controls="eduDetail"><em class="edu-arrow" aria-hidden="true">→</em><span>⌁</span><small>02 / PAHAMI</small><h3>Kenali faktor risiko</h3><p>Usia, berat badan, riwayat keluarga, tekanan darah, dan pola hidup dapat berkaitan dengan risiko diabetes.</p><b class="edu-more">Baca selengkapnya</b></article>
-<article class="edu-card blue" data-edu="lakukan" role="button" tabindex="0" aria-expanded="false" aria-controls="eduDetail"><em class="edu-arrow" aria-hidden="true">→</em><span>✚</span><small>03 / LAKUKAN</small><h3>Jaga pola hidup</h3><p>Konsumsi makanan seimbang, rutin bergerak, tidur cukup, dan konsultasikan pemeriksaan dengan tenaga kesehatan.</p><b class="edu-more">Baca selengkapnya</b></article></div>
+<!-- ==================== HALAMAN: EDUKASI (id="edukasi") ==================== -->
+<section class="page" id="edukasi"><div class="intro"><p class="eyebrow">KENALI & CEGAH</p>
+<h1>Edukasi Kesehatan</h1><p>Informasi umum untuk membantu memahami diabetes dan kebiasaan hidup sehat. Klik kartu untuk membaca penjelasan lengkap.</p></div><div class="edu-grid">
+<article class="edu-card green" data-edu="kenali" role="button" tabindex="0" aria-expanded="false" aria-controls="eduDetail"><em class="edu-arrow" aria-hidden="true">→</em><span>♡</span><small>01 / KENALI</small>
+<h3>Apa itu diabetes?</h3><p>Diabetes adalah kondisi ketika kadar glukosa dalam darah terlalu tinggi karena gangguan produksi atau kerja insulin.</p><b class="edu-more">Baca selengkapnya</b></article>
+<article class="edu-card yellow" data-edu="pahami" role="button" tabindex="0" aria-expanded="false" aria-controls="eduDetail"><em class="edu-arrow" aria-hidden="true">→</em><span>⌁</span><small>02 / PAHAMI</small>
+<h3>Kenali faktor risiko</h3><p>Usia, berat badan, riwayat keluarga, tekanan darah, dan pola hidup dapat berkaitan dengan risiko diabetes.</p><b class="edu-more">Baca selengkapnya</b></article>
+<article class="edu-card blue" data-edu="lakukan" role="button" tabindex="0" aria-expanded="false" aria-controls="eduDetail"><em class="edu-arrow" aria-hidden="true">→</em><span>✚</span><small>03 / LAKUKAN</small>
+<h3>Jaga pola hidup</h3><p>Konsumsi makanan seimbang, rutin bergerak, tidur cukup, dan konsultasikan pemeriksaan dengan tenaga kesehatan.</p><b class="edu-more">Baca selengkapnya</b></article></div>
 <div class="panel edu-detail" id="eduDetail" hidden>
 <button class="edu-tutup" type="button" id="eduTutup" aria-label="Tutup penjelasan">✕</button>
-<section class="edu-isi green" data-isi="kenali" hidden><small>01 / KENALI</small><h2>Apa itu diabetes?</h2>
+<section class="edu-isi green" data-isi="kenali" hidden><small>01 / KENALI</small>
+<h2>Apa itu diabetes?</h2>
 <p>Tubuh mengubah makanan menjadi glukosa (gula) sebagai sumber energi. Agar glukosa bisa masuk ke sel, tubuh membutuhkan <b>insulin</b>, yaitu hormon yang dibuat oleh pankreas. Pada diabetes, pankreas tidak cukup membuat insulin atau tubuh tidak dapat memakai insulin dengan baik, sehingga glukosa menumpuk di dalam darah.</p>
-<div class="edu-cols"><div><h4>Jenis diabetes</h4><ul><li><b>Tipe 1:</b> tubuh hampir tidak membuat insulin. Sering muncul sejak usia muda dan memerlukan insulin.</li><li><b>Tipe 2:</b> jenis yang paling banyak. Tubuh tidak memakai insulin dengan baik; erat kaitannya dengan berat badan berlebih dan kurang bergerak.</li><li><b>Gestasional:</b> muncul saat hamil dan dapat meningkatkan risiko diabetes tipe 2 di kemudian hari.</li></ul></div>
-<div><h4>Gejala yang sering muncul</h4><ul><li>Sering buang air kecil dan sering haus</li><li>Cepat lapar</li><li>Berat badan turun tanpa sebab jelas</li><li>Mudah lelah dan penglihatan kabur</li><li>Luka lama sembuh</li></ul><p class="edu-kecil">Banyak penderita diabetes tipe 2 tidak merasakan gejala pada awalnya, sehingga pemeriksaan rutin penting.</p></div></div>
+<div class="edu-cols"><div><h4>Jenis diabetes</h4>
+<ul><li><b>Tipe 1:</b> tubuh hampir tidak membuat insulin. Sering muncul sejak usia muda dan memerlukan insulin.</li><li><b>Tipe 2:</b> jenis yang paling banyak. Tubuh tidak memakai insulin dengan baik; erat kaitannya dengan berat badan berlebih dan kurang bergerak.</li><li><b>Gestasional:</b> muncul saat hamil dan dapat meningkatkan risiko diabetes tipe 2 di kemudian hari.</li></ul></div>
+<div><h4>Gejala yang sering muncul</h4>
+<ul><li>Sering buang air kecil dan sering haus</li><li>Cepat lapar</li><li>Berat badan turun tanpa sebab jelas</li><li>Mudah lelah dan penglihatan kabur</li><li>Luka lama sembuh</li></ul><p class="edu-kecil">Banyak penderita diabetes tipe 2 tidak merasakan gejala pada awalnya, sehingga pemeriksaan rutin penting.</p></div></div>
 <p>Gula darah yang tinggi dalam waktu lama dapat merusak pembuluh darah dan saraf, lalu memengaruhi jantung, ginjal, mata, dan kaki. Kabar baiknya, diabetes tipe 2 sering dapat dicegah atau diperlambat dengan pola hidup sehat.</p></section>
-<section class="edu-isi yellow" data-isi="pahami" hidden><small>02 / PAHAMI</small><h2>Kenali faktor risiko</h2>
+<section class="edu-isi yellow" data-isi="pahami" hidden><small>02 / PAHAMI</small>
+<h2>Kenali faktor risiko</h2>
 <p>Faktor risiko adalah hal yang membuat seseorang lebih mungkin terkena diabetes. Memiliki faktor risiko <b>tidak berarti pasti</b> terkena diabetes, tetapi menjadi tanda untuk lebih memperhatikan kesehatan.</p>
-<div class="edu-cols"><div><h4>Tidak dapat diubah</h4><ul><li>Usia yang bertambah</li><li>Riwayat diabetes dalam keluarga</li><li>Pernah mengalami diabetes saat hamil</li></ul></div>
-<div><h4>Dapat diubah</h4><ul><li>Berat badan berlebih</li><li>Kurang aktivitas fisik</li><li>Pola makan tinggi gula dan lemak</li><li>Merokok</li><li>Tekanan darah tinggi</li></ul></div></div>
+<div class="edu-cols"><div><h4>Tidak dapat diubah</h4>
+<ul><li>Usia yang bertambah</li><li>Riwayat diabetes dalam keluarga</li><li>Pernah mengalami diabetes saat hamil</li></ul></div>
+<div><h4>Dapat diubah</h4>
+<ul><li>Berat badan berlebih</li><li>Kurang aktivitas fisik</li><li>Pola makan tinggi gula dan lemak</li><li>Merokok</li><li>Tekanan darah tinggi</li></ul></div></div>
 <p><b>Kaitannya dengan Cek Risiko:</b> form di HealthCheck menanyakan jenis kelamin, usia, hipertensi, penyakit jantung, riwayat merokok, BMI (dari berat dan tinggi badan), dan kadar glukosa darah, sesuai kolom dataset yang dipakai model. Riwayat keluarga tidak ditanyakan karena tidak tersedia di dataset.</p></section>
-<section class="edu-isi blue" data-isi="lakukan" hidden><small>03 / LAKUKAN</small><h2>Jaga pola hidup</h2>
+<section class="edu-isi blue" data-isi="lakukan" hidden><small>03 / LAKUKAN</small>
+<h2>Jaga pola hidup</h2>
 <p>Kebiasaan kecil yang dilakukan terus-menerus membantu menurunkan risiko diabetes tipe 2.</p>
-<div class="edu-cols"><div><h4>Kebiasaan sehari-hari</h4><ul><li><b>Makan seimbang:</b> perbanyak sayur, buah, dan protein; pilih biji-bijian utuh; ikuti pedoman "Isi Piringku".</li><li><b>Batasi</b> minuman manis, gorengan, dan makanan olahan.</li><li><b>Aktif bergerak:</b> jalan kaki, bersepeda, atau olahraga secara rutin; kurangi duduk terlalu lama.</li><li><b>Jaga berat badan</b> tetap ideal.</li></ul></div>
-<div><h4>Jaga diri lebih jauh</h4><ul><li>Tidur cukup dan kelola stres</li><li>Hindari dan berhenti merokok</li><li>Periksa gula darah dan tekanan darah secara berkala di puskesmas, posbindu, atau fasilitas kesehatan lain</li><li>Temui tenaga kesehatan bila ada gejala atau skor risiko model tinggi</li></ul></div></div></section>
+<div class="edu-cols"><div><h4>Kebiasaan sehari-hari</h4>
+<ul><li><b>Makan seimbang:</b> perbanyak sayur, buah, dan protein; pilih biji-bijian utuh; ikuti pedoman "Isi Piringku".</li><li><b>Batasi</b> minuman manis, gorengan, dan makanan olahan.</li><li><b>Aktif bergerak:</b> jalan kaki, bersepeda, atau olahraga secara rutin; kurangi duduk terlalu lama.</li><li><b>Jaga berat badan</b> tetap ideal.</li></ul></div>
+<div><h4>Jaga diri lebih jauh</h4>
+<ul><li>Tidur cukup dan kelola stres</li><li>Hindari dan berhenti merokok</li><li>Periksa gula darah dan tekanan darah secara berkala di puskesmas, posbindu, atau fasilitas kesehatan lain</li><li>Temui tenaga kesehatan bila ada gejala atau skor risiko model tinggi</li></ul></div></div></section>
 <p class="edu-kecil">Informasi ini bersifat umum dan bukan pengganti nasihat tenaga kesehatan.</p>
 </div><div class="panel edu-note"><b>Ingat:</b> Diabetes tidak dapat dipastikan hanya dari gejala atau hasil prediksi aplikasi. Diagnosis memerlukan pemeriksaan medis.</div></section>
 
-<section class="page" id="asisten"><div class="intro"><p class="eyebrow">ASISTEN KESEHATAN</p><h1>Tanya AI</h1><p>Tanyakan apa saja seputar diabetes dan kesehatan. Jawaban dibuat oleh AI dan bersifat informasi umum, bukan diagnosis.</p></div>
+<!-- ==================== HALAMAN: TANYA AI (id="asisten") ==================== -->
+<section class="page" id="asisten"><div class="intro"><p class="eyebrow">ASISTEN KESEHATAN</p>
+<h1>Tanya AI</h1><p>Tanyakan apa saja seputar diabetes dan kesehatan. Jawaban dibuat oleh AI dan bersifat informasi umum, bukan diagnosis.</p></div>
 <article class="panel chat-panel"><div class="chat-head"><div class="chat-id"><span class="chat-ava" aria-hidden="true">✦</span><div><b>Asisten HealthCheck</b><small>Didukung AI melalui Groq</small></div></div><button class="btn outline small" id="chatBaru" type="button">Obrolan baru</button></div>
 <div class="chat-log" id="chatLog" aria-live="polite">
 <div class="chat-sambut dk-sambut" id="chatSambut">
@@ -267,18 +346,24 @@
 <form class="chat-form" id="chatForm"><textarea id="chatInput" rows="1" maxlength="4000" placeholder="Tulis pertanyaan kesehatan Anda..." aria-label="Pertanyaan"></textarea><button class="btn primary" id="chatKirim" type="submit" aria-label="Kirim">Kirim ➤</button></form>
 <p class="chat-catatan">AI bisa keliru. Untuk keluhan serius, temui dokter. Darurat: hubungi <b>119</b> atau ke IGD terdekat. Jangan menulis data pribadi seperti nama lengkap, NIK, atau alamat.</p></article></section>
 
-<section class="page" id="profil"><div class="intro"><p class="eyebrow">TENTANG APLIKASI</p><h1>Profil HealthCheck</h1><p>Kenali cara kerja HealthCheck, data yang dipakai, seberapa baik modelnya, dan batasannya.</p></div>
+<!-- ==================== HALAMAN: PROFIL (id="profil") ==================== -->
+<section class="page" id="profil"><div class="intro"><p class="eyebrow">TENTANG APLIKASI</p>
+<h1>Profil HealthCheck</h1><p>Kenali cara kerja HealthCheck, data yang dipakai, seberapa baik modelnya, dan batasannya.</p></div>
 <div class="prof-top">
-<article class="panel profile-card"><p class="eyebrow">PROFIL PENGGUNA</p><span class="profile-logo" id="profAvatar">?</span><h2 id="profNama">-</h2><p id="profEmail">-</p><div class="meta"><span>Peran</span><b id="profPeran">-</b><span>Jenis kelamin</span><b id="profGender">-</b><span>Usia</span><b id="profUsia">-</b><span>BMI</span><b id="profBmi">-</b><span>Gula darah</span><b id="profGula">-</b><span>Jumlah pemeriksaan</span><b id="profJumlah">0</b><span>Pemeriksaan terakhir</span><b id="profTerakhir">-</b></div><small class="prof-catatan" id="profCatatan">Memuat data diri...</small><div class="api-status" id="apiStatus" hidden>Memeriksa koneksi API...</div></article>
-<article class="panel jb-langkah"><p class="eyebrow">JAGA GULA DARAH</p><h3>Langkah kecil untuk hidup lebih sehat</h3>
+<article class="panel profile-card"><p class="eyebrow">PROFIL PENGGUNA</p><span class="profile-logo" id="profAvatar">?</span>
+<h2 id="profNama">-</h2><p id="profEmail">-</p><div class="meta"><span>Peran</span><b id="profPeran">-</b><span>Jenis kelamin</span><b id="profGender">-</b><span>Usia</span><b id="profUsia">-</b><span>BMI</span><b id="profBmi">-</b><span>Gula darah</span><b id="profGula">-</b><span>Jumlah pemeriksaan</span><b id="profJumlah">0</b><span>Pemeriksaan terakhir</span><b id="profTerakhir">-</b></div><small class="prof-catatan" id="profCatatan">Memuat data diri...</small><div class="api-status" id="apiStatus" hidden>Memeriksa koneksi API...</div></article>
+<article class="panel jb-langkah"><p class="eyebrow">JAGA GULA DARAH</p>
+<h3>Langkah kecil untuk hidup lebih sehat</h3>
 <div class="step"><b>1</b><div><strong>Atur pola makan</strong><p>Perbanyak sayur, buah, dan biji-bijian; kurangi minuman manis dan makanan tinggi gula.</p></div></div>
 <div class="step"><b>2</b><div><strong>Aktif bergerak</strong><p>Jalan kaki, bersepeda, atau olahraga ringan secara rutin membantu menjaga berat badan dan gula darah.</p></div></div>
 <div class="step"><b>3</b><div><strong>Jaga berat badan ideal</strong><p>BMI yang terlalu tinggi menambah risiko diabetes tipe 2. Pantau berat badan secara berkala.</p></div></div>
 <div class="step"><b>4</b><div><strong>Periksa ke tenaga kesehatan</strong><p>Cek gula darah secara berkala, terutama bila ada riwayat keluarga, hipertensi, atau penyakit jantung.</p></div></div>
 </article></div>
-<article class="panel prof-block"><p class="eyebrow">DATA YANG DIPAKAI MODEL</p><h3>7 data masukan</h3><p class="prof-lead">Semua pertanyaan di form sesuai dengan kolom pada dataset. Nilai HbA1c tidak ditanyakan karena jarang diketahui orang awam.</p>
+<article class="panel prof-block"><p class="eyebrow">DATA YANG DIPAKAI MODEL</p>
+<h3>7 data masukan</h3><p class="prof-lead">Semua pertanyaan di form sesuai dengan kolom pada dataset. Nilai HbA1c tidak ditanyakan karena jarang diketahui orang awam.</p>
 <ul class="prof-chips"><li>🧑 Jenis kelamin</li><li>🎂 Usia</li><li>⚖️ BMI (dari berat dan tinggi)</li><li>🩸 Kadar gula darah</li><li>💓 Hipertensi</li><li>❤️ Penyakit jantung</li><li>🚭 Riwayat merokok</li></ul></article>
-<article class="panel prof-block"><p class="eyebrow">KINERJA MODEL</p><h3>Hasil uji pada 19.226 data</h3><p class="prof-lead">Model dilatih dengan 96.128 data setelah dibersihkan, lalu diuji dengan 20% data yang belum pernah dilihat model.</p>
+<article class="panel prof-block"><p class="eyebrow">KINERJA MODEL</p>
+<h3>Hasil uji pada 19.226 data</h3><p class="prof-lead">Model dilatih dengan 96.128 data setelah dibersihkan, lalu diuji dengan 20% data yang belum pernah dilihat model.</p>
 <div class="prof-metrics">
 <div><b>80,2%</b><span>Recall</span><p>Dari 100 orang yang benar-benar diabetes, sekitar 80 terdeteksi berisiko tinggi.</p></div>
 <div><b>81,3%</b><span>Akurasi</span><p>Persentase seluruh tebakan model yang benar.</p></div>
@@ -286,14 +371,24 @@
 <div><b>29,4%</b><span>Presisi</span><p>Banyak hasil "risiko tinggi" ternyata tidak diabetes, jadi perlu dipastikan dengan tes laboratorium.</p></div>
 </div></article>
 <div class="profile-grid prof-bottom">
-<article class="panel"><p class="eyebrow">BATASAN SISTEM</p><h3>Gunakan hasil dengan bijak</h3><ul class="prof-list"><li>HealthCheck <b>bukan alat diagnosis</b>. Skor model bukan peluang pasti seseorang menderita diabetes.</li><li>Model tidak memakai HbA1c dan hasil lab lain, sehingga ketepatannya terbatas.</li><li>Kadar gula darah yang diisi sangat memengaruhi hasil. Gunakan hasil pengukuran yang benar.</li><li>Untuk memastikan kondisi kesehatan, lakukan pemeriksaan laboratorium dan konsultasi dengan dokter.</li></ul></article>
-<article class="panel"><p class="eyebrow">PRIVASI DATA</p><h3>Data Anda tetap milik Anda</h3><ul class="prof-list"><li>Hasil pemeriksaan hanya disimpan bila Anda menyetujuinya saat mendaftar.</li><li>Riwayat tersimpan di akun Anda. Anda dapat mengunduhnya (CSV), menghapusnya, atau menghapus akun beserta seluruh datanya dari halaman Akun.</li><li>Kata sandi disimpan dalam bentuk hash (terenkripsi satu arah), bukan teks asli.</li><li>Website ini berjalan secara lokal untuk keperluan proyek, bukan layanan kesehatan resmi.</li></ul></article>
+<article class="panel"><p class="eyebrow">BATASAN SISTEM</p>
+<h3>Gunakan hasil dengan bijak</h3>
+<ul class="prof-list"><li>HealthCheck <b>bukan alat diagnosis</b>. Skor model bukan peluang pasti seseorang menderita diabetes.</li><li>Model tidak memakai HbA1c dan hasil lab lain, sehingga ketepatannya terbatas.</li><li>Kadar gula darah yang diisi sangat memengaruhi hasil. Gunakan hasil pengukuran yang benar.</li><li>Untuk memastikan kondisi kesehatan, lakukan pemeriksaan laboratorium dan konsultasi dengan dokter.</li></ul></article>
+<article class="panel"><p class="eyebrow">PRIVASI DATA</p>
+<h3>Data Anda tetap milik Anda</h3>
+<ul class="prof-list"><li>Hasil pemeriksaan hanya disimpan bila Anda menyetujuinya saat mendaftar.</li><li>Riwayat tersimpan di akun Anda. Anda dapat mengunduhnya (CSV), menghapusnya, atau menghapus akun beserta seluruh datanya dari halaman Akun.</li><li>Kata sandi disimpan dalam bentuk hash (terenkripsi satu arah), bukan teks asli.</li><li>Website ini berjalan secara lokal untuk keperluan proyek, bukan layanan kesehatan resmi.</li></ul></article>
 </div></section>
 
-<section class="page" id="akun"><div class="intro"><p class="eyebrow">AKUN PENGGUNA</p><h1 id="akunJudul">Akun saya</h1><p>Informasi akun yang sedang Anda pakai.</p></div>
-<div class="profile-grid" id="accountBox" hidden><article class="panel profile-card"><span class="profile-logo" id="akunAvatar">A</span><h2 id="akunNama">-</h2><p id="akunEmail">-</p><div class="meta"><span>Peran</span><b id="akunPeran">-</b><span>Riwayat</span><b>Tersimpan di database</b></div><div class="actions center"><a class="btn outline" href="#riwayat">Lihat riwayat</a><button class="btn primary" type="button" id="logoutBtn2">Keluar</button></div></article>
-<article class="panel"><p class="eyebrow">PRIVASI</p><h3>Data Anda</h3><p>Setiap hasil cek risiko disimpan di database bersama tanggal dan data isian. Anda dapat menghapus seluruh riwayat dari halaman Riwayat, serta mengunduh data atau menghapus akun dari panel <b>Data saya</b> di bawah.</p></article>
-<article class="panel sandi-panel" id="sandiPanel"><p class="eyebrow">KEAMANAN</p><h3>Ganti kata sandi</h3>
+<!-- ==================== HALAMAN: AKUN (id="akun") ==================== -->
+<section class="page" id="akun"><div class="intro"><p class="eyebrow">AKUN PENGGUNA</p>
+<h1 id="akunJudul">Akun saya</h1><p>Informasi akun yang sedang Anda pakai.</p></div>
+<div class="profile-grid" id="accountBox" hidden>
+<article class="panel profile-card"><span class="profile-logo" id="akunAvatar">A</span>
+<h2 id="akunNama">-</h2><p id="akunEmail">-</p><div class="meta"><span>Peran</span><b id="akunPeran">-</b><span>Riwayat</span><b>Tersimpan di database</b></div><div class="actions center"><a class="btn outline" href="#riwayat">Lihat riwayat</a><button class="btn primary" type="button" id="logoutBtn2">Keluar</button></div></article>
+<article class="panel"><p class="eyebrow">PRIVASI</p>
+<h3>Data Anda</h3><p>Setiap hasil cek risiko disimpan di database bersama tanggal dan data isian. Anda dapat menghapus seluruh riwayat dari halaman Riwayat, serta mengunduh data atau menghapus akun dari panel <b>Data saya</b> di bawah.</p></article>
+<article class="panel sandi-panel" id="sandiPanel"><p class="eyebrow">KEAMANAN</p>
+<h3>Ganti kata sandi</h3>
 <div class="sandi-wajib" id="sandiWajib" role="alert" hidden><b>Anda masuk dengan kata sandi sementara dari admin.</b> Buat kata sandi baru dulu sebelum memakai fitur lain.</div>
 <form id="sandiForm" class="auth-form"><div class="fields one">
 <label>Kata sandi lama<input name="password_lama" type="password" autocomplete="current-password" required><small id="sandiLamaHint">Kata sandi yang Anda pakai untuk masuk tadi.</small></label>
@@ -301,7 +396,8 @@
 <label>Ulangi kata sandi baru<input name="password_baru2" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></label></div>
 <div class="actions"><button class="btn primary" type="submit" id="sandiBtn">Simpan kata sandi baru</button></div></form>
 <div class="error" id="sandiError" role="alert" hidden></div><div class="success" id="sandiInfo" role="status" hidden></div></article>
-<article class="panel data-panel" id="dataPanel"><p class="eyebrow">DATA SAYA</p><h3>Unduh atau hapus data Anda</h3>
+<article class="panel data-panel" id="dataPanel"><p class="eyebrow">DATA SAYA</p>
+<h3>Unduh atau hapus data Anda</h3>
 <p>Unduh seluruh riwayat pemeriksaan Anda sebagai file CSV (bisa dibuka di Excel). File hanya berisi data akun Anda sendiri.</p>
 <div class="actions"><button class="btn outline" type="button" id="unduhDataBtn">Unduh data saya (CSV)</button></div>
 <div class="zona-bahaya" id="hapusAkunZona"><h4>Hapus akun</h4><p>Akun dan <b>seluruh riwayat pemeriksaan</b> dihapus permanen dari database. Tindakan ini tidak dapat dibatalkan. Unduh data Anda dulu bila masih ingin menyimpannya.</p>
@@ -312,20 +408,42 @@
 <div class="error" id="hapusAkunError" role="alert" hidden></div></div>
 <p class="admin-note" id="hapusAkunAdmin" hidden>Akun admin tidak dapat dihapus dari website.</p></article></div></section>
 
-<section class="page" id="admin"><div class="intro"><p class="eyebrow">KHUSUS ADMIN</p><h1>Dasbor Admin</h1><p>Statistik pemeriksaan dan pengelolaan pengguna.</p></div>
+<!-- ==================== HALAMAN: DASBOR ADMIN (khusus admin) (id="admin") ==================== -->
+<section class="page" id="admin"><div class="intro"><p class="eyebrow">KHUSUS ADMIN</p>
+<h1>Dasbor Admin</h1><p>Statistik pemeriksaan dan pengelolaan pengguna.</p></div>
 <div class="stats" id="adminStats">
 <article class="ad-tile ad-mint"><div class="ad-tile-top"><small>Pengguna</small><span class="stat-icon mint" aria-hidden="true">☺</span></div><div class="ad-tile-mid"><div class="ad-tile-angka"><b id="stPengguna">0</b><small id="stAktif">0 aktif</small><span class="ad-delta" id="adDeltaPengguna" hidden></span></div><span class="ad-mini" id="adMiniPengguna" aria-hidden="true"></span></div><button class="ad-tile-link" type="button" data-ke="adPanelPengguna">Lihat daftar pengguna</button></article>
 <article class="ad-tile ad-blue"><div class="ad-tile-top"><small>Pemeriksaan</small><span class="stat-icon blue" aria-hidden="true">✚</span></div><div class="ad-tile-mid"><div class="ad-tile-angka"><b id="stPemeriksaan">0</b><small id="stMinggu">0 dalam 7 hari</small><span class="ad-delta" id="adDeltaPeriksa" hidden></span></div><span class="ad-mini" id="adMiniPeriksa" aria-hidden="true"></span></div><button class="ad-tile-link" type="button" data-ke="adPanelGrafik">Lihat grafik harian</button></article>
 <article class="ad-tile ad-yellow"><div class="ad-tile-top"><small>Risiko tinggi</small><span class="stat-icon yellow" aria-hidden="true">!</span></div><div class="ad-tile-mid"><div class="ad-tile-angka"><b id="stTinggi">0%</b><small id="stTinggiN">0 pemeriksaan</small><span class="ad-delta" id="adDeltaTinggi" hidden></span></div><span class="ad-mini" id="adMiniTinggi" aria-hidden="true"></span></div><button class="ad-tile-link" type="button" data-ke="adPanelRasio">Lihat perbandingan hasil</button></article></div>
-<div class="chart-grid"><article class="panel" id="adPanelGrafik"><div class="panel-head"><div><h3>Pemeriksaan 14 hari terakhir</h3><p>Jumlah pemeriksaan per hari, dibagi menurut hasil. Arahkan kursor atau pakai tombol panah untuk membaca tiap hari.</p></div><div class="legend"><span><i class="low"></i>Risiko rendah</span><span><i class="high"></i>Risiko tinggi</span></div></div><div class="bar-chart" id="chartHarian"></div></article><article class="panel" id="adPanelRasio"><div class="panel-head"><div><h3>Perbandingan hasil</h3><p>Seluruh pemeriksaan yang tersimpan.</p></div></div><div class="ratio" id="chartRasio"></div></article></div>
-<article class="panel" id="adPanelPengguna"><div class="panel-head"><div><h3>Daftar pengguna</h3><p>Klik "Riwayat" untuk melihat hasil pemeriksaan seorang pengguna.</p></div><div class="head-actions"><button class="btn outline small" id="unduhCsv" type="button">Unduh CSV</button><button class="btn outline small" id="adminRefresh" type="button">Muat ulang</button></div></div><div class="admin-tools"><div class="ad-seg" id="adSaring" role="group" aria-label="Saring status akun"><span class="ad-seg-pil" aria-hidden="true"></span><button type="button" data-saring="semua" aria-pressed="true">Semua <i data-n="semua">0</i></button><button type="button" data-saring="aktif" aria-pressed="false">Aktif <i data-n="aktif">0</i></button><button type="button" data-saring="nonaktif" aria-pressed="false">Nonaktif <i data-n="nonaktif">0</i></button></div><input type="search" id="cariPengguna" placeholder="Cari nama atau email..." autocomplete="off" aria-label="Cari pengguna"><small id="cariInfo"></small></div><p class="csv-note">File CSV berisi data kesehatan seluruh pengguna. Simpan baik-baik dan jangan disebarkan.</p>
+<div class="chart-grid">
+<article class="panel" id="adPanelGrafik"><div class="panel-head"><div>
+<h3>Pemeriksaan 14 hari terakhir</h3><p>Jumlah pemeriksaan per hari, dibagi menurut hasil. Arahkan kursor atau pakai tombol panah untuk membaca tiap hari.</p></div><div class="legend"><span><i class="low"></i>Risiko rendah</span><span><i class="high"></i>Risiko tinggi</span></div></div><div class="bar-chart" id="chartHarian"></div></article>
+<article class="panel" id="adPanelRasio"><div class="panel-head"><div>
+<h3>Perbandingan hasil</h3><p>Seluruh pemeriksaan yang tersimpan.</p></div></div><div class="ratio" id="chartRasio"></div></article></div>
+<article class="panel" id="adPanelPengguna"><div class="panel-head"><div>
+<h3>Daftar pengguna</h3><p>Klik "Riwayat" untuk melihat hasil pemeriksaan seorang pengguna.</p></div><div class="head-actions"><button class="btn outline small" id="unduhCsv" type="button">Unduh CSV</button><button class="btn outline small" id="adminRefresh" type="button">Muat ulang</button></div></div><div class="admin-tools"><div class="ad-seg" id="adSaring" role="group" aria-label="Saring status akun"><span class="ad-seg-pil" aria-hidden="true"></span><button type="button" data-saring="semua" aria-pressed="true">Semua <i data-n="semua">0</i></button><button type="button" data-saring="aktif" aria-pressed="false">Aktif <i data-n="aktif">0</i></button><button type="button" data-saring="nonaktif" aria-pressed="false">Nonaktif <i data-n="nonaktif">0</i></button></div><input type="search" id="cariPengguna" placeholder="Cari nama atau email..." autocomplete="off" aria-label="Cari pengguna"><small id="cariInfo"></small></div><p class="csv-note">File CSV berisi data kesehatan seluruh pengguna. Simpan baik-baik dan jangan disebarkan.</p>
 <div class="sandi-box" id="sandiSementara" role="status" hidden><div><small>KATA SANDI SEMENTARA UNTUK <b id="ssEmail">-</b></small><code id="ssKode">-</code><p>Berikan langsung kepada pengguna (jangan lewat grup). Sandi ini hanya ditampilkan sekali; pengguna wajib menggantinya saat masuk.</p></div><div class="head-actions"><button class="btn outline small" id="ssSalin" type="button">Salin</button><button class="btn outline small" id="ssTutup" type="button">Tutup</button></div></div>
-<div class="table-wrap"><table><thead><tr><th>Nama</th><th>Email</th><th>Peran</th><th>Status</th><th>Pemeriksaan</th><th>Terakhir</th><th>Aksi</th></tr></thead><tbody id="userBody"><tr><td colspan="7" class="empty">Memuat...</td></tr></tbody></table></div></article>
-<article class="panel admin-history" id="adminHistory" hidden><div class="panel-head"><div><h3 id="ahJudul">Riwayat pengguna</h3><p id="ahEmail"></p></div><button class="btn outline small danger" id="ahHapusSemua" type="button">Hapus semua riwayat</button></div>
-<div class="table-wrap"><table><thead><tr><th>Waktu</th><th>Usia</th><th>Gula darah</th><th>BMI</th><th>Hasil</th><th>Skor</th><th>Aksi</th></tr></thead><tbody id="ahBody"></tbody></table></div></article>
+<div class="table-wrap">
+<table><thead><tr><th>Nama</th><th>Email</th><th>Peran</th><th>Status</th><th>Pemeriksaan</th><th>Terakhir</th><th>Aksi</th></tr></thead><tbody id="userBody"><tr><td colspan="7" class="empty">Memuat...</td></tr></tbody></table></div></article>
+<article class="panel admin-history" id="adminHistory" hidden><div class="panel-head"><div>
+<h3 id="ahJudul">Riwayat pengguna</h3><p id="ahEmail"></p></div><button class="btn outline small danger" id="ahHapusSemua" type="button">Hapus semua riwayat</button></div>
+<div class="table-wrap">
+<table><thead><tr><th>Waktu</th><th>Usia</th><th>Gula darah</th><th>BMI</th><th>Hasil</th><th>Skor</th><th>Aksi</th></tr></thead><tbody id="ahBody"></tbody></table></div></article>
 <div class="error" id="adminError" hidden></div></section>
 <footer>© 2026 HealthCheck <span>Proyek edukasi · Bukan alat diagnosis medis</span></footer>
 </main></div>
 <div class="lembar-cetak" id="lembarCetak"></div>
-<script src="js/config.js"></script><script src="js/questions.js"></script><script src="js/landing.js"></script><script src="js/app.js"></script><script src="js/asisten.js"></script><script src="js/maskot-dokter.js"></script>
+<script src="js/config.js"></script><script src="js/questions.js"></script><script src="js/landing.js"></script>
+<!-- Inti website (dulu js/app.js), urutan JANGAN diubah -->
+<script src="js/app/01-inti.js"></script>
+<script src="js/app/02-navigasi.js"></script>
+<script src="js/app/03-edukasi.js"></script>
+<script src="js/app/04-riwayat.js"></script>
+<script src="js/app/05-cetak.js"></script>
+<script src="js/app/06-cek-risiko.js"></script>
+<script src="js/app/07-akun.js"></script>
+<script src="js/app/08-admin.js"></script>
+<script src="js/app/09-mulai.js"></script>
+<!-- Fitur tambahan -->
+<script src="js/asisten.js"></script><script src="js/maskot-dokter.js"></script>
 <script src="js/vendor/motion.js"></script><script src="js/animasi.js"></script><script src="js/tema-jade.js"></script></body></html>

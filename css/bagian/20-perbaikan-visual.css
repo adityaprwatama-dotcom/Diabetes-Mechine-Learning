@@ -1,0 +1,77 @@
+/* HealthCheck / css/bagian/20-perbaikan-visual.css
+   PERBAIKAN VISUAL: ikon menu, lencana hasil, kontras, spinner, riwayat kosong, transisi, toast, grafik tren
+   File di folder ini dimuat BERURUTAN (nomor kecil dulu); aturan yang di bawah mengalahkan yang di atas. */
+/* ===== Perbaikan visual 2026-11-30 (hanya tampilan) ===== */
+/* Ikon SVG menu samping dan tombol menu HP (menggantikan simbol huruf yang tampil beda di tiap perangkat) */
+.nav-link i{display:grid;place-items:center;height:20px}
+.nav-link i svg,.mobile-menu svg,.result-badge svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.nav-link i svg{width:20px;height:20px}
+.mobile-menu{padding:0;place-items:center}.mobile-menu svg{width:19px;height:19px;display:block;margin:auto}
+/* Lencana hasil: ikon SVG */
+.result-badge svg{width:30px;height:30px;stroke-width:2.1}
+.result-badge.high{color:#b4561a}
+/* Batang dan angka skor mengikuti hasil: hijau = risiko rendah, jingga = risiko tinggi */
+.scorebar.high .scorefill{background:linear-gradient(90deg,#f3b46f,#c4621f)}
+.scorebar.high{background:#fbeee4}
+.skor-angka{font-variant-numeric:tabular-nums;font-size:14px}
+.skor-angka.low{color:#117b5b}.skor-angka.high{color:#9d5d2a}
+.factor-list li::marker{color:#9d5d2a}
+/* Kontras: judul kartu Edukasi kuning/krem sebelumnya mewarisi warna ikon (#fabc00 / #c6aa68) yang sulit dibaca */
+.edu-card.yellow,.edu-isi.yellow{color:#806000}
+.edu-card.blue,.edu-isi.blue{color:#8b6c25}
+.edu-card.yellow h3,.edu-card.blue h3{color:var(--ink)}
+.edu-more{opacity:1}
+/* No. 7: tanda sedang memproses. Tombol: ikon berputar kecil. Data: kerangka abu-abu berkilau (skeleton). */
+.btn.memuat{cursor:progress}
+.btn.memuat::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:putar .7s linear infinite}
+@keyframes putar{to{transform:rotate(360deg)}}
+.kerangka{display:block;height:12px;max-width:100%;border-radius:6px;background:linear-gradient(90deg,#e9f1ed 25%,#f5f9f7 50%,#e9f1ed 75%);background-size:200% 100%;animation:kilau 1.3s ease-in-out infinite}
+@keyframes kilau{from{background-position:200% 0}to{background-position:-200% 0}}
+tbody tr.kerangka-baris:hover{background:none}
+#admin.memuat .stats b,#admin.memuat .stats small[id]{color:transparent;border-radius:6px;width:fit-content;min-width:60px;background:linear-gradient(90deg,#e9f1ed 25%,#f5f9f7 50%,#e9f1ed 75%);background-size:200% 100%;animation:kilau 1.3s ease-in-out infinite}
+#admin.memuat #chartHarian:empty,#admin.memuat #chartRasio:empty{display:block;min-height:170px;border-radius:12px;background:linear-gradient(90deg,#eef4f1 25%,#f7faf9 50%,#eef4f1 75%);background-size:200% 100%;animation:kilau 1.3s ease-in-out infinite}
+/* No. 8: Riwayat kosong yang ramah */
+.kosong{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 10px 6px}
+.kosong-ikon{width:56px;height:56px;border-radius:17px;background:var(--mint);color:var(--g);display:grid;place-items:center;margin-bottom:4px}
+.kosong-ikon svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.kosong b{font:800 15px Manrope;color:var(--ink)}
+.kosong p{margin:0 0 6px;max-width:360px;font-size:13px;line-height:1.6;color:var(--muted)}
+/* No. 10: transisi antar-halaman (View Transitions API). Hanya isi utama yang bergerak; menu samping tetap diam.
+   Browser tanpa dukungan langsung berganti seperti biasa; "kurangi gerakan" juga mematikannya (lihat js/app.js). */
+.main{view-transition-name:isi-utama}
+::view-transition-old(root),::view-transition-new(root){animation:none}
+::view-transition-old(isi-utama){animation:isiKeluar .16s ease-in both}
+::view-transition-new(isi-utama){animation:isiMasuk .28s cubic-bezier(.2,.7,.3,1) both}
+@keyframes isiKeluar{to{opacity:0;transform:translateY(-6px)}}
+@keyframes isiMasuk{from{opacity:0;transform:translateY(10px)}}
+/* No. 11: notifikasi kecil (toast) */
+.toast-wadah{position:fixed;right:20px;bottom:20px;z-index:1000;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}
+.toast{pointer-events:auto;cursor:pointer;display:flex;align-items:center;gap:10px;max-width:360px;padding:12px 15px;border-radius:12px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--g);box-shadow:0 14px 34px #123b3024;color:var(--ink);font-size:13px;line-height:1.5;animation:toastMasuk .35s cubic-bezier(.2,.8,.3,1.1)}
+.toast svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--g);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.toast.galat{border-left-color:#b34f48}.toast.galat svg{stroke:#b34f48}
+.toast.keluar{animation:toastKeluar .25s ease-in forwards}
+@keyframes toastMasuk{from{opacity:0;transform:translateY(12px) scale(.97)}}
+@keyframes toastKeluar{to{opacity:0;transform:translateY(8px)}}
+@media(max-width:740px){.toast-wadah{left:12px;right:12px;bottom:12px;align-items:stretch}.toast{max-width:none}}
+/* No. 12: grafik tren skor di halaman Riwayat */
+.tren-panel{margin-bottom:16px}
+.tren-panel .panel-head{align-items:flex-start;gap:16px;flex-wrap:wrap}
+.tren-legenda{display:flex;gap:14px;font-size:12px;color:var(--muted);padding-top:8px}
+.tren-legenda span{display:inline-flex;align-items:center;gap:6px}
+.tren-legenda svg{width:12px;height:12px}
+.tren-wadah{position:relative;margin-top:12px}
+.tren-svg{display:block;width:100%;height:auto;overflow:visible;font-family:"DM Sans",sans-serif;outline:none;border-radius:8px}
+.tren-svg:focus-visible{box-shadow:0 0 0 3px #bfe3d4}
+.tren-grid{stroke:#edf3f0;stroke-width:1}.tren-dasar{stroke:#d5e3dd;stroke-width:1}
+.tren-sumbu{font-size:11px;fill:var(--muted)}
+.tren-garis{fill:none;stroke:var(--g);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.tren-titik{stroke:#fff;stroke-width:2;transition:transform .15s ease;transform-box:fill-box;transform-origin:center}
+.tren-titik-rendah{fill:#117b5b}.tren-titik-tinggi{fill:#c4621f}
+.tren-titik.aktif{transform:scale(1.35)}
+.tren-silang{stroke:#9fb6ad;stroke-width:1;stroke-dasharray:3 3}
+.tren-nilai{font:800 12px Manrope,sans-serif;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.tren-area{fill:transparent;cursor:crosshair}
+.tren-tip{position:absolute;transform:translate(-50%,calc(-100% - 14px));pointer-events:none;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 24px #123b3020;padding:8px 11px;white-space:nowrap;z-index:2}
+.tren-tip.bawah{transform:translate(-50%,16px)}
+.tren-tip b{display:block;font:800 15px Manrope,sans-serif;color:var(--ink)}
+.tren-tip span{font-size:12px;color:var(--muted)}

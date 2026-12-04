@@ -78,7 +78,7 @@ index.html                 halaman utama (Beranda, Cek Risiko, Riwayat, Edukasi,
 css/style.css              tampilan
 js/config.js               alamat API
 js/app.js                  validasi form, hitung BMI, panggil API, hasil, login, riwayat, admin
-js/questions.js            daftar pertanyaan (saat ini belum dipakai oleh app.js)
+js/questions.js            daftar pertanyaan (saat ini belum dipakai oleh js/app/)
 app.py                     API Flask: GET /health, POST /predict (+ mendaftarkan auth.py)
 auth.py                    endpoint login, riwayat database, dan admin
 db.py                      koneksi MySQL (membaca .env)

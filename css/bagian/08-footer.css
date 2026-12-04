@@ -1,0 +1,5 @@
+/* HealthCheck / css/bagian/08-footer.css
+   FOOTER
+   File di folder ini dimuat BERURUTAN (nomor kecil dulu); aturan yang di bawah mengalahkan yang di atas. */
+.api-status{margin-top:20px;padding:11px;background:#f0f9f5;border-radius:9px;font-size:12px;color:var(--muted)}
+footer{display:flex;justify-content:space-between;padding:23px 2px 0;color:var(--muted);font-size:11px}

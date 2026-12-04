@@ -1,0 +1,25 @@
+/* HealthCheck / css/bagian/18-profil-halaman.css
+   PROFIL halaman: metrik, kinerja model
+   File di folder ini dimuat BERURUTAN (nomor kecil dulu); aturan yang di bawah mengalahkan yang di atas. */
+/* Halaman Profil */
+.prof-top{display:grid;grid-template-columns:1fr 1.15fr;gap:16px;align-items:start}
+.prof-top .step:first-of-type{margin-top:12px}
+.prof-block{margin-top:16px}
+.prof-block h3{margin-bottom:4px}
+.prof-lead{font-size:13px;color:var(--muted);line-height:1.6;margin:4px 0 14px}
+.prof-chips{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:9px}
+.prof-chips li{background:#e7f7f0;color:var(--gd);border:1px solid #d3eee2;padding:8px 13px;border-radius:30px;font-size:13px;font-weight:600}
+.prof-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.prof-metrics>div{background:#f3faf6;border:1px solid var(--line);border-radius:13px;padding:15px}
+.prof-metrics b{display:block;font:800 25px Manrope;color:var(--g);letter-spacing:-.5px}
+.prof-metrics span{display:inline-block;margin-top:4px;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.prof-metrics p{font-size:12px;line-height:1.6;color:var(--muted);margin:7px 0 0}
+.prof-metrics>div:last-child{background:#fff7dc;border-color:#ffe39a}
+.prof-metrics>div:last-child b{color:#a5790a}
+.prof-bottom{margin-top:16px}
+.prof-list{margin:10px 0 0;padding-left:18px;font-size:13px;line-height:1.7;color:#647b73}
+.prof-list li{margin-bottom:6px}
+.profile-card .api-status{text-align:left}
+@media(max-width:1000px){.prof-top{grid-template-columns:1fr}.prof-metrics{grid-template-columns:1fr 1fr}}
+@media(max-width:740px){.profile-grid{grid-template-columns:1fr}}
+@media(max-width:420px){.prof-metrics{grid-template-columns:1fr}}

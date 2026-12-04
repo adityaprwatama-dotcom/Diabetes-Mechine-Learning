@@ -1,0 +1,49 @@
+/* HealthCheck / css/bagian/04-cek-risiko.css
+   CEK RISIKO: form, BMI, hasil
+   File di folder ini dimuat BERURUTAN (nomor kecil dulu); aturan yang di bawah mengalahkan yang di atas. */
+.intro{margin:6px 0 22px}
+.intro h1{margin:8px 0}
+.intro>p:last-child{line-height:1.6}
+.form-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(230px,.8fr);gap:16px;align-items:start}
+.form-panel{padding:24px}
+.form-title{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:20px}
+.form-title>span{width:37px;height:37px;border-radius:12px;background:#e5f7ef;color:var(--g);display:grid;place-items:center;font:800 15px Manrope}
+.form-title b,.form-title small{display:block}
+.form-title b{font:800 15px Manrope}
+.form-title small{font-size:12px;color:var(--muted);margin-top:3px}
+.form-title strong{margin-left:auto;font-size:11px;letter-spacing:1px;color:var(--muted)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px 13px}
+.fields label{display:flex;flex-direction:column;gap:7px;font-size:12px;font-weight:700;color:#48655e}
+.fields input,.fields select{width:100%;height:43px;border:1px solid #e1ebe7;border-radius:9px;padding:0 12px;color:#31554e;background:#f7fbf9;font:500 13px "DM Sans";outline:none}
+.fields input:focus,.fields select:focus{border-color:#54b99a;box-shadow:0 0 0 3px #e4f6ef}
+.fields input::placeholder{color:#b1c0ba}
+.fields label small{font-size:11px;color:var(--muted);font-weight:400;line-height:1.4}
+.bmi{margin-top:20px;background:#f0f9f5;border:1px solid #e1f1e9;border-radius:11px;padding:13px;display:flex;align-items:center;gap:11px}
+.bmi>span{width:33px;height:33px;border-radius:10px;background:white;color:var(--g);display:grid;place-items:center;font-size:21px}
+.bmi small,.bmi b{display:block}
+.bmi small{font-size:11px;color:var(--muted)}
+.bmi b{font:800 15px Manrope;margin-top:3px}
+.bmi>small:last-child{margin-left:auto;text-align:right}
+.actions{display:flex;gap:9px;margin-top:18px}
+.primary{background:var(--g);color:#fff}
+.outline{background:white;border:1px solid #dce9e4;color:var(--muted)}
+.info{background:linear-gradient(160deg,#f1faf6,#fff)}
+.medical-art{height:110px;border-radius:13px;background:linear-gradient(135deg,#d8f2e7,#effaf5);display:grid;place-items:center;position:relative;margin-bottom:18px}
+.medical-art span{width:55px;height:65px;background:#ed6c76;color:white;display:grid;place-items:center;font-size:21px;clip-path:polygon(50% 0,95% 60%,90% 80%,70% 100%,30% 100%,10% 80%,5% 60%)}
+.medical-art i{position:absolute;width:13px;height:62px;border:4px solid white;border-radius:7px;right:27%;bottom:10px;background:linear-gradient(to top,#ed7b80 45%,transparent 45%)}
+.info h3{font-size:15px;line-height:1.45}
+.info ul{padding-left:16px;color:var(--muted);font-size:12px;line-height:1.8}
+.warning{background:#fff8e4;color:#7c6b38;border-radius:9px;padding:11px;font-size:11px;line-height:1.6;margin-top:15px}
+.error{margin-top:14px;background:#fff0ef;border:1px solid #f4d0cd;color:#b34f48;padding:12px;border-radius:9px;font-size:13px}
+.result{margin-top:17px;padding:24px;border-color:#d8eee5}
+.result-top{display:flex;align-items:center;gap:16px}
+.result-badge{width:60px;height:60px;border-radius:18px;display:grid;place-items:center;font-size:26px}
+.result-badge.low{background:#e4f7ed;color:#117b5b}
+.result-badge.high{background:#fff0e6;color:#d77b36}
+.result-top h3{margin:5px 0}
+.result-top p{font-size:13px;color:var(--muted);margin:0}
+.scorebar{height:9px;background:#edf3f0;border-radius:10px;overflow:hidden;margin:18px 0 7px}
+.scorefill{height:100%;background:linear-gradient(90deg,#4fc69a,#087f69);border-radius:10px}
+.scorecaption{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.result-note{font-size:12px;color:#7c6b38;background:#fffae9;padding:12px;border-radius:9px;margin-top:16px;line-height:1.6}
+.small{padding:9px 12px;font-size:12px}

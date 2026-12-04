@@ -1,0 +1,13 @@
+/* HealthCheck / css/bagian/06-edukasi.css
+   EDUKASI: kartu dasar
+   File di folder ini dimuat BERURUTAN (nomor kecil dulu); aturan yang di bawah mengalahkan yang di atas. */
+.edu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.edu-card{padding:22px;border-radius:16px;min-height:225px}
+.edu-card>span{width:44px;height:44px;border-radius:14px;background:white;display:grid;place-items:center;font-size:23px;color:var(--g);margin-bottom:22px}
+.edu-card small{font-size:11px;letter-spacing:1px;color:var(--muted);font-weight:800}
+.edu-card h3{font:800 17px Manrope;margin:9px 0}
+.edu-card p{font-size:13px;line-height:1.7;color:var(--muted)}
+.edu-card.green{background:#eaf8f1}
+.edu-card.yellow{background:#fff9e8}
+.edu-card.blue{background:#fef9ee}
+.edu-note{margin-top:16px;font-size:13px;color:var(--muted);line-height:1.7}

@@ -1,0 +1,32 @@
+/* HealthCheck / css/bagian/02-menu-samping-topbar.css
+   MENU SAMPING, BILAH ATAS, dan perpindahan halaman (.page)
+   File di folder ini dimuat BERURUTAN (nomor kecil dulu); aturan yang di bawah mengalahkan yang di atas. */
+.sidebar{position:fixed;inset:0 auto 0 0;width:245px;background:#fff;border-right:1px solid var(--line);padding:27px 18px;display:flex;flex-direction:column;z-index:5}
+.brand{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--gd);padding:0 8px 38px}
+.brand-icon{width:39px;height:39px;border-radius:13px;background:#e3f6ed;color:var(--g);display:grid;place-items:center;font-size:24px}
+.brand b,.brand small{display:block}
+.brand b{font:800 18px Manrope}
+.brand small{font-size:10px;letter-spacing:1.5px;color:var(--muted);font-weight:800}
+.side-label,.eyebrow{font-size:11px;letter-spacing:1.4px;font-weight:800;color:var(--muted)}
+.side-label{padding:0 12px 12px}
+.sidebar nav{display:grid;gap:6px}
+.nav-link{display:flex;align-items:center;gap:13px;padding:12px;border-radius:11px;text-decoration:none;color:var(--muted);font-weight:600}
+.nav-link i{font-style:normal;width:20px;text-align:center;font-size:19px}
+.nav-link.active,.nav-link:hover{background:#e9f7f1;color:var(--g)}
+.side-help{margin-top:auto;padding:17px;border-radius:15px;background:linear-gradient(145deg,#effaf5,#e0f4eb)}
+.side-help>span{display:grid;place-items:center;width:32px;height:32px;background:white;color:var(--g);border-radius:10px;margin-bottom:12px}
+.side-help b{font:700 15px Manrope}
+.side-help p{font-size:13px;line-height:1.6;color:var(--muted)}
+.side-help a{font-size:12px;color:var(--g);font-weight:800;text-decoration:none}
+.side-foot{padding:18px 4px 0;color:var(--muted);font-size:11px}
+.main{margin-left:245px;padding:0 36px 25px;max-width:1650px}
+.topbar{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+.crumb{font-size:14px;color:var(--muted)}
+.crumb span{padding:0 10px;color:#c2d0ca}
+.crumb b{color:#355c52}
+.top-right{display:flex;align-items:center;gap:17px;color:var(--muted);font-size:12px}
+.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#e0f4ea;color:var(--g);font-weight:800}
+.mobile-menu{display:none}
+.page{display:none;animation:up .3s ease}
+.page.active{display:block}
+@keyframes up{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}

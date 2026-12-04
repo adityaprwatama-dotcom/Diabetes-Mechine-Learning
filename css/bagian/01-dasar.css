@@ -1,0 +1,7 @@
+/* HealthCheck / css/bagian/01-dasar.css
+   DASAR: reset, warna dan font (:root), body
+   File di folder ini dimuat BERURUTAN (nomor kecil dulu); aturan yang di bawah mengalahkan yang di atas. */
+*{box-sizing:border-box}
+:root{--g:#087f69;--gd:#07594e;--ink:#193d39;--muted:#5d7069;--line:#e4eeea;--mint:#e7f7f0;--shadow:0 10px 30px #174d3c0c}
+body{margin:0;background:#eef7f2;color:var(--ink);font:15px "DM Sans",sans-serif}
+.shell{min-height:100vh}

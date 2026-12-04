@@ -1,0 +1,45 @@
+/* HealthCheck / css/bagian/21-cetak-data-saya.css
+   CETAK / SIMPAN PDF dan panel DATA SAYA
+   File di folder ini dimuat BERURUTAN (nomor kecil dulu); aturan yang di bawah mengalahkan yang di atas. */
+/* ===== Cetak / simpan PDF & Data saya (2026-12-01) ===== */
+.ikon-cetak{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;vertical-align:-3px;margin-right:6px}
+.sel-aksi{text-align:right;white-space:nowrap}
+.data-panel p{line-height:1.6}
+.zona-bahaya{margin-top:22px;padding:16px;border:1px solid #f1d2cf;background:#fffafa;border-radius:12px}
+.zona-bahaya h4{margin:0 0 6px;color:#a3433c;font:800 15px Manrope,sans-serif}
+.zona-bahaya p{margin:0 0 4px;font-size:14px}
+.cek-paham{display:flex;gap:9px;align-items:flex-start;margin:12px 0 4px;font-size:14px;line-height:1.5;cursor:pointer}
+.cek-paham input{margin-top:3px;width:16px;height:16px;flex:none;accent-color:#b34f48}
+.zona-bahaya .auth-form{margin-top:14px}
+.btn.danger{background:#fff;border-color:#dfa39c}
+.btn.danger:focus-visible{outline:3px solid #f1b9b3;outline-offset:2px}
+.lembar-cetak{display:none}
+@media print{
+  @page{size:A4;margin:16mm}
+  body.mencetak{background:#fff!important}
+  body.mencetak>*:not(#lembarCetak){display:none!important}
+  body.mencetak #lembarCetak{display:block!important;color:#111;font:11pt "DM Sans",Arial,sans-serif;line-height:1.45}
+  #lembarCetak *{animation:none!important;transition:none!important}
+  #lembarCetak header{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;border-bottom:2px solid #087f69;padding-bottom:10px;margin-bottom:14px}
+  #lembarCetak .lc-merek{display:flex;gap:10px;align-items:center}
+  #lembarCetak .lc-merek>span{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;border:2px solid #087f69;color:#087f69;font-size:18px}
+  #lembarCetak .lc-merek b{display:block;font:800 16pt Manrope,Arial,sans-serif;color:#07594e}
+  #lembarCetak .lc-merek small{color:#444}
+  #lembarCetak .lc-meta{display:grid;grid-template-columns:auto auto;gap:2px 12px;font-size:10pt;text-align:right}
+  #lembarCetak .lc-meta span{color:#555}
+  #lembarCetak .lc-hasil{display:flex;gap:28px;border:1.5px solid #087f69;border-radius:10px;padding:10px 14px;break-inside:avoid}
+  #lembarCetak .lc-hasil.tinggi{border-color:#b4541b}
+  #lembarCetak .lc-hasil small{display:block;color:#555;font-size:9.5pt}
+  #lembarCetak .lc-hasil b{font:800 17pt Manrope,Arial,sans-serif;color:#07594e}
+  #lembarCetak .lc-hasil.tinggi b{color:#a64a12}
+  #lembarCetak section{margin-top:14px;break-inside:avoid}
+  #lembarCetak h3{margin:0 0 6px;font:800 11.5pt Manrope,Arial,sans-serif;color:#07594e}
+  #lembarCetak table{width:100%;border-collapse:collapse}
+  #lembarCetak th,#lembarCetak td{border:1px solid #cfd8d5;padding:5px 9px;text-align:left;font-size:10.5pt}
+  #lembarCetak th{width:45%;font-weight:600;background:#f3f7f5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #lembarCetak ol,#lembarCetak ul{margin:0;padding-left:20px}
+  #lembarCetak li{margin:2px 0}
+  #lembarCetak .lc-kecil{margin:6px 0 0;font-size:9.5pt;color:#444}
+  #lembarCetak .lc-disclaimer{margin-top:16px;border:1px solid #999;border-radius:8px;padding:9px 12px;font-size:10pt;break-inside:avoid}
+  #lembarCetak footer{margin-top:18px;padding-top:8px;border-top:1px solid #ccc;font-size:8.5pt;color:#555}
+}

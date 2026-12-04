@@ -1,0 +1,11 @@
+/* HealthCheck / css/bagian/07-profil.css
+   PROFIL: kartu pengguna
+   File di folder ini dimuat BERURUTAN (nomor kecil dulu); aturan yang di bawah mengalahkan yang di atas. */
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.profile-card{text-align:center}
+.profile-logo{width:60px;height:60px;border-radius:19px;background:#e3f6ed;color:var(--g);display:grid;place-items:center;margin:auto auto 12px;font-size:28px}
+.profile-card h2{font:800 21px Manrope;margin:0}
+.profile-card>p,.profile-grid article>p:not(.eyebrow){font-size:13px;color:var(--muted);line-height:1.7}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left;padding-top:17px;margin-top:17px;border-top:1px solid var(--line)}
+.meta span{font-size:12px;color:var(--muted)}
+.meta b{font-size:12px;text-align:right}

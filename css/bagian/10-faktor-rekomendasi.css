@@ -1,0 +1,5 @@
+/* HealthCheck / css/bagian/10-faktor-rekomendasi.css
+   HASIL: faktor risiko utama dan rekomendasi
+   File di folder ini dimuat BERURUTAN (nomor kecil dulu); aturan yang di bawah mengalahkan yang di atas. */
+/* Faktor risiko utama dan rekomendasi di hasil */
+.result-section{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}.result-section .eyebrow{margin:0 0 9px}.factor-list,.rec-list{margin:0;padding-left:18px;font-size:13px;line-height:1.7;color:#48655e}.factor-list li::marker{color:#d77b36;font-weight:800}.rec-list li::marker{color:var(--g)}.factor-list li+li,.rec-list li+li{margin-top:4px}.factor-none{margin:0;font-size:13px;color:#117b5b}.factor-hint{display:block;margin-top:8px;font-size:11px;color:var(--muted)}

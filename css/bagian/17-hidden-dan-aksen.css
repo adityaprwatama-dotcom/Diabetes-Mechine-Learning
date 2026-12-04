@@ -1,0 +1,12 @@
+/* HealthCheck / css/bagian/17-hidden-dan-aksen.css
+   ATRIBUT hidden dan AKSEN PALET krem/kuning
+   File di folder ini dimuat BERURUTAN (nomor kecil dulu); aturan yang di bawah mengalahkan yang di atas. */
+/* Elemen ber-atribut hidden harus selalu tersembunyi, walau punya aturan display sendiri */
+[hidden]{display:none!important}
+
+/* Aksen palet krem #FFF8E8 & kuning #FFCA2C (hijau memakai teal asli).
+   Salinan asli lengkap ada di css/tema-asli/. */
+.welcome h1 em{color:var(--g);background:linear-gradient(transparent 62%,#ffca2c 62%)}
+.hero .tag{background:#ffca2c;color:var(--gd);border-color:#ffca2c}
+.white{background:#ffca2c;color:var(--gd)}
+.edu-card.yellow{background:#fff1c7}

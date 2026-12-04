@@ -1,0 +1,62 @@
+/* HealthCheck / css/bagian/03-beranda.css
+   BERANDA (hero, statistik, langkah) dan kartu/panel umum
+   File di folder ini dimuat BERURUTAN (nomor kecil dulu); aturan yang di bawah mengalahkan yang di atas. */
+.welcome{display:flex;justify-content:space-between;align-items:center;margin:5px 0 22px}
+.welcome h1,.intro h1{font:800 27px Manrope;letter-spacing:-.8px;margin:8px 0 5px}
+.welcome h1 em{color:#ffcc32;font-style:normal}
+.welcome p:not(.eyebrow),.intro>p:last-child{font-size:14px;color:var(--muted);margin:0}
+.date-chip{background:#fff;border:1px solid var(--line);padding:10px 13px;border-radius:10px;color:var(--muted);font-size:12px}
+.hero{min-height:285px;border-radius:21px;padding:33px 37px;color:white;background:linear-gradient(115deg,#075f53,#07866e 65%,#25b696);display:flex;align-items:center;justify-content:space-between;position:relative;overflow:hidden;box-shadow:0 15px 34px #056e5b22}
+.hero:after{content:"";position:absolute;width:330px;height:330px;border:1px solid #ffffff25;border-radius:50%;right:11%;top:-160px;box-shadow:0 0 0 35px #ffffff09,0 0 0 75px #ffffff08}
+.hero-copy{max-width:500px;position:relative;z-index:2}
+.tag{font-size:11px;letter-spacing:1px;background:#ffffff20;border:1px solid #ffffff35;padding:7px 11px;border-radius:25px;font-weight:700}
+.hero h2{font:800 31px/1.2 Manrope;letter-spacing:-1px;margin:18px 0 10px}
+.hero h2 em{font-style:normal;color:#baf1d9}
+.hero-copy>p{font-size:14px;line-height:1.7;color:#d8eee7;max-width:410px;margin:0 0 20px}
+.btn{border:0;border-radius:10px;padding:12px 17px;display:inline-flex;align-items:center;justify-content:center;gap:12px;font:700 13px "DM Sans";cursor:pointer;text-decoration:none;transition:.2s}
+.btn:hover{transform:translateY(-2px)}
+.white{background:#fff;color:var(--gd)}
+.hero-points{font-size:12px;color:#d8eee7;margin-top:18px}
+.hero-visual{width:40%;height:245px;position:relative;z-index:1}
+.orbit{position:absolute;width:215px;height:215px;right:12%;top:8%;border:1px solid #ffffff30;border-radius:50%;box-shadow:0 0 0 30px #ffffff08}
+.family{position:absolute;bottom:10px;right:23%;width:210px;height:180px}
+.person{position:absolute;bottom:0;width:85px;height:155px}
+.person i{position:absolute;top:18px;left:22px;width:44px;height:52px;background:#d89b70;border:3px solid #f5d4b5;border-radius:50%}
+.person:before{content:"";position:absolute;z-index:2;top:9px;left:17px;width:55px;height:32px;background:#293c35;border-radius:50% 50% 20% 20%}
+.person b{position:absolute;bottom:0;left:4px;width:80px;height:93px;border-radius:32px 32px 10px 10px;background:#d8f1e7}
+.p1{left:0;transform:scale(.88);transform-origin:bottom}
+.p2{left:65px;z-index:2}
+.p2 b{background:#ffca2c}
+.p3{right:0;transform:scale(.8);transform-origin:bottom}
+.p3 b{background:#eff8f3}
+.meter{position:absolute;right:1%;bottom:5px;width:105px;height:137px;border-radius:16px;background:#effaf4;color:#155e53;padding:13px;text-align:center;box-shadow:0 12px 25px #003c3040;transform:rotate(7deg)}
+.meter small{font-size:10px;letter-spacing:1px;font-weight:800}
+.meter strong{display:block;font:800 36px Manrope;margin-top:14px}
+.meter span{font-size:11px}
+.meter hr{border:0;height:5px;background:#a4d9c3;border-radius:5px;margin-top:14px}
+.plus,.heart{position:absolute;color:#b5f2d9;font-size:30px}
+.plus{right:3%;top:23%}
+.heart{left:5%;top:45%}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+.stats article,.panel{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}
+.stats article{display:flex;align-items:center;gap:13px;padding:16px}
+.stat-icon{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:21px}
+.mint{background:#e5f7ef;color:#159a79}
+.yellow{background:#fff6dd;color:#fabc00}
+.blue{background:#fef8eb;color:#c6aa68}
+.stats small{display:block;color:var(--muted);font-size:11px}
+.stats b{display:block;font:800 15px Manrope;margin:3px 0;color:#28534d}
+.two-col{display:grid;grid-template-columns:1.3fr 1fr;gap:15px}
+.panel{padding:21px}
+.panel-head{display:flex;align-items:center;justify-content:space-between}
+.panel h3{font:800 17px Manrope;margin:6px 0;color:#244b45}
+.mini-icon{width:32px;height:32px;background:#e6f7ef;color:var(--g);border-radius:10px;display:grid;place-items:center}
+.step{display:flex;gap:13px;margin-top:16px}
+.step>b{width:31px;height:31px;flex:none;border-radius:10px;background:#eff8f4;color:var(--g);display:grid;place-items:center;font:800 12px Manrope}
+.step strong{font-size:13px}
+.step p,.reminder>p:not(.eyebrow){font-size:12px;color:var(--muted);line-height:1.6;margin:4px 0}
+.reminder{background:linear-gradient(145deg,#fff,#effaf5)}
+.reminder-icon{float:right;width:55px;height:55px;border-radius:17px;background:#dff5eb;color:#099578;display:grid;place-items:center;font-size:27px}
+.reminder h3{max-width:220px;margin-top:17px}
+.reminder a{font-size:12px;color:var(--g);font-weight:800;text-decoration:none}
+.disclaimer{font-size:11px;color:var(--muted);margin:18px 2px}

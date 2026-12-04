@@ -16,8 +16,8 @@ Riwayat keputusan, metrik, desain Figma, dan daftar tugas: @docs/KONTEKS.md
 
 ## Aturan proyek (jangan dilanggar)
 1. **Fitur di form harus sesuai kolom dataset** (aturan dosen). Setiap pertanyaan di form dipetakan ke satu kolom dataset. Kolom yang tidak dipakai harus punya alasan tertulis (saat ini: `HbA1c_level`, karena butuh tes lab khusus; BELUM dikonfirmasi dosen).
-2. **Mengubah tampilan tidak boleh mengubah algoritma.** `app.py`, `auth.py`, `train_model_dpd.py`, model, dan dataset jangan disentuh saat mengerjakan HTML/CSS. Jangan ubah `id` elemen di `index.html` yang dipakai `js/app.js`.
-3. **Jangan ubah atribut `name` di form `index.html` (dan `id` di `js/questions.js`).** Nilainya = nama kolom dataset yang dikirim ke API. Form yang dipakai sekarang ditulis langsung di `index.html`; `js/app.js` membaca `name` itu.
+2. **Mengubah tampilan tidak boleh mengubah algoritma.** `app.py`, `auth.py`, `train_model_dpd.py`, model, dan dataset jangan disentuh saat mengerjakan HTML/CSS. Jangan ubah `id` elemen di `index.html` yang dipakai `js/app/`.
+3. **Jangan ubah atribut `name` di form `index.html` (dan `id` di `js/questions.js`).** Nilainya = nama kolom dataset yang dikirim ke API. Form yang dipakai sekarang ditulis langsung di `index.html`; `js/app/06-cek-risiko.js` membaca `name` itu.
 4. Bila daftar fitur berubah: ubah `FITUR` di skrip pelatihan, latih ulang, lalu uji ulang API dan form. `app.py` membaca `fitur.json`.
 5. Skor model bukan peluang pasti (`class_weight="balanced"`). Di UI pakai istilah "skor risiko model".
 6. **Wajib login** (keputusan 2026-11-06): website dibuka dengan landing page (`#landing`, sejak 2026-11-17), lalu layar Masuk/Daftar (`#gate` di `index.html`); `/predict` dan `/asisten/chat` menolak (401) bila belum login. Tidak ada mode tamu dan tidak ada riwayat di browser. Semua hasil disimpan ke MySQL dengan persetujuan saat daftar (`setuju_simpan`). Teks di halaman Riwayat/Hasil/Daftar harus selalu jujur soal tempat penyimpanan.
@@ -34,14 +34,16 @@ Riwayat keputusan, metrik, desain Figma, dan daftar tugas: @docs/KONTEKS.md
 ## Struktur proyek
 ```
 index.html                 landing page + halaman utama (Beranda, Cek Risiko, Riwayat, Edukasi, Tanya AI, Profil, Akun, Dasbor Admin); form ditulis langsung di sini
-css/style.css              warna dan font di :root
+css/bagian/               tampilan utama dipecah per bagian, dimuat berurutan di index.html (warna dan font di 01-dasar.css, :root).
+                           Mau ubah satu fitur: cari file bernomor yang sesuai (04-cek-risiko, 05-riwayat, 22-admin-corbel, dst.)
 css/tema-asli/             cadangan tema lama (salinan index.html, style.css, game.*); tidak dimuat website
 css/landing.css, js/landing.js            landing page (tampil sebelum layar login)
 css/asisten.css, js/asisten.js            menu Tanya AI (obrolan hanya di memori halaman)
 css/maskot-dokter.css, js/maskot-dokter.js  maskot dokter beranimasi (Beranda dan sambutan Tanya AI)
-js/config.js               API_URL (tidak dipakai; app.js memakai http://<host halaman>:8000)
-js/questions.js            daftar pertanyaan; dimuat tetapi SAAT INI TIDAK DIPAKAI oleh app.js
-js/app.js                  layar login pembuka, validasi, BMI, panggil API, hasil, riwayat (database), dasbor admin
+js/config.js               API_URL (tidak dipakai; js/app/01-inti.js memakai http://<host halaman>:8000)
+js/questions.js            daftar pertanyaan; dimuat tetapi SAAT INI TIDAK DIPAKAI oleh js/app/
+js/app/                    inti website per fitur (dimuat berurutan, berbagi variabel global): 01-inti (API, toast), 02-navigasi,
+                           03-edukasi, 04-riwayat, 05-cetak, 06-cek-risiko, 07-akun (login/daftar), 08-admin, 09-mulai
 app.py                     API Flask (prediksi) + mendaftarkan auth.py
 auth.py                    endpoint login, riwayat database, admin
 asisten.py                 endpoint Tanya AI (Groq; butuh GROQ_API_KEY di .env)

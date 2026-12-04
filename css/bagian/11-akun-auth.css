@@ -1,0 +1,10 @@
+/* HealthCheck / css/bagian/11-akun-auth.css
+   AKUN dan login (tata letak dasar)
+   File di folder ini dimuat BERURUTAN (nomor kecil dulu); aturan yang di bawah mengalahkan yang di atas. */
+/* Login, akun, dan dasbor admin */
+a.avatar{text-decoration:none}.side-user{display:flex;align-items:center;gap:9px;margin-top:14px;padding:11px;border:1px solid var(--line);border-radius:13px;background:#f7fbf9}.side-user b{display:block;font:700 13px Manrope;color:#28534d;max-width:95px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.side-user small{font-size:11px;color:var(--muted)}.side-user .btn{margin-left:auto}
+.auth-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(230px,.8fr);gap:16px;align-items:start}.auth-panel{padding:24px}.tabs{display:flex;gap:6px;background:#f0f6f3;padding:5px;border-radius:11px;margin-bottom:20px}.tab{flex:1;border:0;background:transparent;padding:10px;border-radius:8px;font:700 13px "DM Sans";color:var(--muted);cursor:pointer}.tab.active{background:#fff;color:var(--g);box-shadow:0 2px 8px #174d3c14}
+.fields.one{grid-template-columns:1fr}.consent{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:12px;line-height:1.6;color:#5f7a72}.consent input{margin-top:3px;accent-color:var(--g)}
+.success{margin-top:14px;background:#e9f8f0;border:1px solid #c8ead8;color:#15805f;padding:12px;border-radius:9px;font-size:13px}.actions.center{justify-content:center}.btn.danger{color:#b34f48;border-color:#f1d2cf}.btn.danger:hover{background:#fff4f3}
+.save-note{font-size:12px;color:var(--muted);margin:14px 0 0}.aksi{white-space:nowrap}.aksi .btn{margin-right:5px}.admin-history{margin-top:16px}
+@media(max-width:740px){.auth-layout{grid-template-columns:1fr}.auth-panel{padding:17px}}

@@ -1,0 +1,12 @@
+/* HealthCheck / css/bagian/05-riwayat.css
+   RIWAYAT: tabel dan lencana (pill)
+   File di folder ini dimuat BERURUTAN (nomor kecil dulu); aturan yang di bawah mengalahkan yang di atas. */
+.panel-head p{font-size:12px;color:var(--muted)}
+.table-wrap{overflow-x:auto;margin-top:17px}
+table{width:100%;border-collapse:collapse;min-width:480px}
+th{text-align:left;font-size:11px;color:var(--muted);letter-spacing:.7px;padding:12px;border-bottom:1px solid var(--line)}
+td{padding:14px 12px;font-size:13px;border-bottom:1px solid #f0f4f2;color:#526e66}
+.pill{padding:5px 9px;border-radius:20px;font-size:11px;font-weight:800}
+.pill.low{background:#e5f7ee;color:#117b5b}
+.pill.high{background:#fff1e7;color:#9d5d2a}
+.empty{text-align:center;color:var(--muted);padding:30px}
