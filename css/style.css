@@ -496,3 +496,25 @@ tbody tr.kerangka-baris:hover{background:none}
   .ad-masuk *,.ad-masuk{animation:none!important}
   #adminStats article.ad-tile:hover{translate:none}
 }
+
+/* ===== Menu samping tersembunyi (2026-12-04) =====
+   Di semua ukuran layar menu samping disembunyikan; tombol "Menu" di bilah atas membukanya sebagai laci dari kiri
+   dengan latar redup. Isi halaman memakai lebar penuh dan berada di tengah. Isi dan warna menu tidak berubah. */
+.sidebar{width:272px;transform:translateX(-105%);visibility:hidden;box-shadow:none;z-index:40;overflow-y:auto;overscroll-behavior:contain;
+  transition:transform .32s cubic-bezier(.4,0,.2,1),visibility 0s linear .32s,box-shadow .32s}
+.sidebar.open{transform:none;visibility:visible;box-shadow:18px 0 48px #123b302e;transition:transform .42s cubic-bezier(.16,1,.3,1),visibility 0s,box-shadow .42s}
+.sidebar-latar{position:fixed;inset:0;z-index:39;background:rgba(16,40,34,.3);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s linear .3s}
+.sidebar-latar.tampil{opacity:1;visibility:visible;transition:opacity .3s,visibility 0s}
+.side-tutup{position:absolute;top:24px;right:14px;width:36px;height:36px;display:grid;place-items:center;padding:0;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--gd);cursor:pointer;transition:background .2s}
+.side-tutup:hover{background:var(--mint)}
+.side-tutup svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.main{margin-left:auto;margin-right:auto}
+.topbar .mobile-menu{display:inline-flex;align-items:center;gap:8px;width:auto;height:40px;padding:0 15px 0 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--gd);font:700 14px "DM Sans",sans-serif;cursor:pointer;box-shadow:0 4px 14px -8px #174d3c40;transition:background .2s,box-shadow .2s}
+.topbar .mobile-menu:hover{background:var(--mint)}
+.topbar .mobile-menu:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.topbar .mobile-menu svg{margin:0;width:18px;height:18px}
+.topbar .mobile-menu[aria-expanded="true"]{background:var(--mint)}
+.crumb{margin-left:16px;margin-right:auto}
+@media(max-width:740px){.topbar .mobile-menu{height:38px;padding:0 13px 0 10px}.crumb{margin-left:10px}}
+@media(max-width:380px){.topbar .mobile-menu span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.topbar .mobile-menu{padding:0 10px}}
+@media(prefers-reduced-motion:reduce){.sidebar,.sidebar.open,.sidebar-latar,.sidebar-latar.tampil{transition:none}}

@@ -115,7 +115,8 @@
 </div></div></aside>
 </div></div>
 <div class="shell" id="appShell" hidden>
-<aside class="sidebar" id="sidebar">
+<aside class="sidebar" id="sidebar" aria-label="Menu utama">
+<button class="side-tutup" id="menuTutup" type="button" aria-label="Tutup menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 <a class="brand" href="#beranda"><span class="brand-icon">✚</span><span><b>HealthCheck</b><small>DIABETES CARE</small></span></a>
 <p class="side-label">MENU UTAMA</p><nav>
 <a class="nav-link active" data-nav="beranda" href="#beranda"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9v11h13V9"/><path d="M10 20v-5.5h4V20"/></svg></i>Beranda</a>
@@ -130,8 +131,9 @@
 <div class="side-user" id="sideUser" hidden><span class="avatar" id="sideAvatar">A</span><div><b id="sideNama">-</b><small id="sidePeran">-</small></div><button class="btn outline small" id="logoutBtn" type="button">Keluar</button></div>
 <div class="side-help"><span>✦</span><b>Jaga kesehatanmu</b><p>Kenali faktor risiko dan mulai langkah hidup lebih sehat.</p><a href="#edukasi">Baca tips kesehatan →</a></div>
 <div class="side-foot">● Sistem skrining siap digunakan</div></aside>
+<div class="sidebar-latar" id="sidebarLatar" aria-hidden="true"></div>
 <main class="main">
-<header class="topbar"><button class="mobile-menu" id="menuToggle" aria-label="Buka menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="crumb">HealthCheck <span>/</span> <b id="pageName">Beranda</b></div><div class="top-right"><small id="todayLabel"></small><a class="avatar" id="topAvatar" href="#akun" title="Akun">?</a></div></header>
+<header class="topbar"><button class="mobile-menu" id="menuToggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button><div class="crumb">HealthCheck <span>/</span> <b id="pageName">Beranda</b></div><div class="top-right"><small id="todayLabel"></small><a class="avatar" id="topAvatar" href="#akun" title="Akun">?</a></div></header>
 
 <section class="page active" id="beranda">
 <div class="welcome"><div><p class="eyebrow">● HEALTHY LIVING STARTS HERE</p><h1>Halo, selamat datang! <em>✦</em></h1><p>Kenali risiko diabetes lebih awal dan mulai jaga kesehatan dari sekarang.</p></div><span class="date-chip" id="dateText"></span></div>
